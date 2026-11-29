@@ -1,4 +1,4 @@
-"""Build the self-contained prototype: prototype/dist/index.html (+ the CV PDF beside it).
+"""Build the self-contained prototype: prototype/dist/index.html (+ project media beside it).
 
 Inlines CSS, fonts (base64), scripts and the portrait. Usage: python3 prototype/build.py
 """
@@ -51,10 +51,9 @@ def main():
         return "\n".join(parts)
 
     html = re.sub(r"<!-- build:inline -->(.*?)<!-- /build:inline -->", inline_block, html, flags=re.S)
-    html = html.replace("../assets/Ravin_Fredico_CV.pdf", "Ravin_Fredico_CV.pdf").replace("../media/", "media/")
+    html = html.replace("../media/", "media/")
     DIST.mkdir(exist_ok=True)
     (DIST / "index.html").write_text(html)
-    shutil.copy(ROOT / "assets/Ravin_Fredico_CV.pdf", DIST / "Ravin_Fredico_CV.pdf")
     shutil.copytree(ROOT / "media", DIST / "media", dirs_exist_ok=True)   # project screenshots and demo loop
     print(f"dist/index.html {len(html) / 1024:.0f} KB")
 

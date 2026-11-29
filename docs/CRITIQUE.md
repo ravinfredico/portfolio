@@ -57,3 +57,14 @@ Run note: Assessment A (the design review) ran in this session rather than as a 
   reserving space; the pinned track fits in 1440×900 again.
 - Ravin's answers applied: Kasatria blurb, jklkredit and TEDD shown, About line uses CV wording only,
   "graduate" kept.
+
+## Round 3 (2026-11-29): carousel, colour stack, LinkedIn, responsive pass
+
+- Projects: the approved carousel from `design/components/` (drag/swipe 1:1, trackpad swipe, keys, chips; no
+  arrow buttons, by request). Komando'45 shows "In progress" with no live link.
+- Tech stack: brand colours; the "Also: …" lines are gone.
+- "Download CV" became "LinkedIn profile" everywhere; the CV left the site and the repo history.
+- Responsive pass at 320, 375, 414, 600, 768, 1024, 1280, 1440 and 1920: no sideways overflow, no page errors,
+  the carousel drags at every size. Fixed: the name now wraps on tiny phones; the hero goes side-by-side only on
+  wide landscape screens; the brain no longer overlaps the copy at 1024×768; short phones get a smaller shape and
+  a shorter "LinkedIn" label.

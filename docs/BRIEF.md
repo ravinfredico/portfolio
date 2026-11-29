@@ -18,15 +18,15 @@ brain → face → stack logos, driven by scroll.
 ## Information architecture (one page, case-study ready)
 | # | Section | Anchor | Content | Recruiter shortcut |
 |---|---|---|---|---|
-| 0 | Nav (sticky) | — | Name, Projects, Experience, Stack, Contact, **CV** button | CV always one click |
-| 1 | Hero (pinned ~2 screens desktop) | `#top` | Name, one-line role, proof sentence, View projects + Download CV; canvas morph | both CTAs |
+| 0 | Nav (sticky) | — | Name, Projects, Experience, Stack, Contact, **LinkedIn** button | LinkedIn always one click |
+| 1 | Hero (pinned ~2 screens desktop) | `#top` | Name, one-line role, proof sentence, View projects + LinkedIn profile; canvas morph | both CTAs |
 | 2 | About | `#about` | Short factual paragraph, education, CGPA, Dean's List | — |
-| 3 | Projects | `#projects` | 9 projects; desktop pinned horizontal track, mobile vertical list. Each card: title, role/date, 1–2 line blurb, stack tags, links. Slug per project for future `/projects/<slug>` | — |
+| 3 | Projects | `#projects` | 9 projects in a carousel: drag/swipe/keys/chips; a screen with status light per project, details below. Slug per project for future `/projects/<slug>` | chips list every project |
 | 4 | Experience | `#experience` | Aivion internship (3 bullets from CV), education | — |
 | 5 | Tech stack | `#stack` | Bento of 4 groups from the CV (Languages, AI & ML, Frameworks, Tools) with real logos | — |
 | 6 | Leadership | `#leadership` | Komando'45 Treasurer, Komando Cup 2025 PM | — |
 | 7 | Work with me | `#work` | Two offers: websites, AI agents. Evidence links. Email CTA | — |
-| 8 | CV + Contact | `#contact` | Download CV, copy email (toast), LinkedIn, GitHub | — |
+| 8 | Contact | `#contact` | Copy email (toast), LinkedIn profile, GitHub | — |
 
 ## States and ranges
 - Projects: 9 now; the track must handle 6–15. Blurbs 1–2 lines; private repos show "Private repo" instead

@@ -15,15 +15,15 @@ web
 ## Users
 
 1. **Recruiters and hiring engineers** for AI and software roles. They skim on a laptop or phone between
-   other tabs. Their job: confirm fit in under a minute, then open the CV or a project. They must find
-   Projects and the CV within seconds.
+   other tabs. Their job: confirm fit in under a minute, then open LinkedIn or a project. They must find
+   Projects and LinkedIn within seconds.
 2. **Freelance clients** who want a website or an AI agent built. Their job: see proof of similar work and
    find a way to get in touch.
 
 ## Product Purpose
 
 Ravin Fredico's personal portfolio. It shows who he is, what he has built, and how to hire him (job or
-freelance). Success: a recruiter downloads the CV or opens a project; a client sends an email.
+freelance). Success: a recruiter opens LinkedIn or a project; a client sends an email.
 
 ## Positioning
 
@@ -48,7 +48,8 @@ also mapped client workflows and wrote requirements before building.
 
 ## Evidence on Hand
 
-- `Ravin_Fredico_CV.pdf`: the only source for experience, projects, skills, numbers and leadership.
+- Ravin's CV (kept out of the repo; it holds his phone number): the only source for experience, projects, skills,
+  numbers and leadership. The site links to LinkedIn instead of offering a CV download (decision 2026-11-29).
 - Portrait photo: `prototype/assets/portrait.jpg`.
 - Repo READMEs for agent-orchestra, scribe-and-critic, jklkredit, Komando-45-Web, ihsg-smart-system
   (private, show without a code link).

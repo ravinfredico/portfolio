@@ -7,8 +7,9 @@ until the design is approved.
 
 | Path | What |
 |---|---|
-| `prototype/dist/index.html` | The self-contained prototype (Three.js, GSAP, Lenis, fonts and portrait inlined) + the CV beside it |
-| `prototype/src/` | Prototype source: `index.html`, `styles.css`, `app.js` (motion), `particles.js` (brain → face → stack), `icons.js` (generated) |
+| `prototype/dist/index.html` | The self-contained prototype (Three.js, GSAP, Lenis, fonts and portrait inlined) + `media/` beside it |
+| `prototype/src/` | Prototype source: `index.html`, `styles.css`, `app.js` (motion, carousel), `particles.js` (brain → face → stack), `projects.js` (project data), `icons.js` (generated) |
+| `design/components/` | The component sheet (carousel, status lights, chips) built and approved before porting |
 | `prototype/build.py` | Inlines everything into `dist/index.html` |
 | `prototype/tools/prep_assets.py` | Regenerates `icons.js` (Simple Icons) and the self-hosted fonts |
 | `PRODUCT.md` | Product record (Impeccable init) |
@@ -18,6 +19,7 @@ until the design is approved.
 | `docs/screenshots/` | Screenshots at 375 / 768 / 1440, hero morph states, reduced motion, and screen recordings |
 | `design/directions/` | The design directions A–D that were compared |
 | `scripts/shoot.mjs` | Playwright: screenshots and recordings |
+| `scripts/responsive.js` | Playwright: overflow, errors and carousel check at 9 sizes (320–1920) |
 
 ## Run it
 

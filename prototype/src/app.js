@@ -3,28 +3,119 @@
   'use strict';
   const root = document.documentElement;
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const desktop = matchMedia('(min-width: 1024px)').matches;
+  // Side-by-side hero needs a wide, landscape screen; keep in sync with styles.css and particles.js
+  const STACKED_QUERY = '(max-width: 859px), (max-aspect-ratio: 6/5)';
+  const lowPower = matchMedia('(max-width: 859px), (pointer: coarse) and (max-width: 1279px)').matches;   // fewer particles
   const finePointer = matchMedia('(hover: hover) and (pointer: fine)').matches;
   const webgl = (() => { try { const c = document.createElement('canvas'); return !!(c.getContext('webgl') || c.getContext('experimental-webgl')); } catch (e) { return false; } })();
   const motion = !reduce && webgl && !!window.gsap;
 
-  root.classList.toggle('is-desktop', desktop);
   root.classList.add(motion ? 'is-motion' : 'is-static');
   if (motion) root.classList.add('js-anim');
 
-  /* Stack bento: real logos from icons.js */
+  /* Stack bento: real logos in brand colour; logos that are black by brand use light ink */
+  const lum = (h) => [1, 3, 5].map((k) => parseInt(h.slice(k, k + 2), 16) / 255)
+    .map((v) => v <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4).reduce((a, v, k) => a + v * [.2126, .7152, .0722][k], 0);
   document.querySelectorAll('.cell').forEach((cell) => {
     const h = document.createElement('h3'); h.textContent = cell.dataset.group; cell.appendChild(h);
     const ul = document.createElement('ul'); ul.className = 'icons';
     cell.dataset.icons.split(',').forEach((slug) => {
       const ic = window.ICONS[slug]; if (!ic) return;
-      const li = document.createElement('li'); li.className = 'icon';
-      li.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${ic.path}"/></svg><span>${ic.name}</span>`;
+      const li = document.createElement('li'); li.className = 'chip';
+      li.style.setProperty('--c', lum(ic.hex) < .08 ? '#E6ECE7' : ic.hex);
+      li.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${ic.path}"/></svg>`;
+      li.appendChild(document.createTextNode(ic.name));
       ul.appendChild(li);
     });
     cell.appendChild(ul);
-    if (cell.dataset.extra) { const p = document.createElement('p'); p.className = 'extra'; p.textContent = 'Also: ' + cell.dataset.extra; cell.appendChild(p); }
   });
+
+  /* Projects carousel (M7). Drag or swipe tracks 1:1; release snaps on the drawer curve.
+     A long drag OR a quick flick advances. Trackpad swipes and keyboard arrows work too. */
+  {
+    const P = window.PROJECTS, N = P.length;
+    const esc = (v) => String(v).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    const status = (p) => `<span class="status ${p.st[1]}"><i></i>${esc(p.st[0])}</span>`;
+    const media = (p) => {
+      if (!p.media) return '<div class="ph">Screenshot coming once Aivion approves</div>';
+      if (p.media === 'video') return `<video src="../media/agent-orchestra.mp4" poster="../media/agent-orchestra.webp" muted loop playsinline preload="none" aria-label="Agent Orchestra demo: the orchestrator plans a task and creates its own agents"></video>`;
+      const img = `<img src="../media/${p.media}.webp" alt="${esc(p.t)} screenshot" width="1280" height="800" loading="lazy" decoding="async">`;
+      return p.wip ? `<div class="wip">${img}</div><div class="wip-label"><strong>In progress</strong><span>Launching soon</span></div>` : img;
+    };
+    const info = (p) => `<div class="pinfo" id="pi-${p.slug}" role="tabpanel"><div class="pi-a"><p class="pmeta">${esc(p.meta)}</p><h3>${esc(p.t)}</h3><p class="blurb">${esc(p.blurb)}</p></div>
+      <div class="pi-b"><ul class="hl">${p.hl.map((x) => `<li>${esc(x)}</li>`).join('')}</ul><ul class="tags">${p.tags.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
+      <p class="plinks">${p.links.map(([l, u]) => u ? `<a href="${u}" target="_blank" rel="noopener">${esc(l)}</a>` : `<span>${esc(l)}</span>`).join('')}</p></div></div>`;
+    const track = document.getElementById('car-track'), pick = document.getElementById('car-pick'), infoBox = document.getElementById('car-info');
+    track.innerHTML = P.map((p) => `<div class="slide" data-slug="${p.slug}"><div class="screen"><div class="chrome"><div class="dots"><i></i><i></i><i></i></div><div class="url">${esc(p.url)}</div>${status(p)}</div><div class="view">${media(p)}</div></div></div>`).join('');
+    pick.innerHTML = P.map((p) => `<button role="tab" aria-controls="pi-${p.slug}" aria-current="false">${esc(p.t)}</button>`).join('');
+    infoBox.innerHTML = P.map(info).join('');
+    const slides = [...track.children], chips = [...pick.children], infos = [...infoBox.children];
+    let i = 1, drag = null, onScreen = false;
+    const wrap = (d) => { while (d > N / 2) d -= N; while (d < -N / 2) d += N; return d; };
+    function layout(pos) {
+      slides.forEach((el, k) => {
+        const d = wrap(k - pos), a = Math.abs(d), c = Math.min(a, 1);
+        el.style.transform = `translateX(calc(-50% + ${d * 64}%)) scale(${1 - c * .2}) rotateY(${Math.max(-1, Math.min(1, -d)) * 16}deg)`;
+        el.style.opacity = a <= 1 ? 1 : Math.max(0, 1 - (a - 1) * 2);
+        el.style.zIndex = String(100 - Math.round(a * 10));
+        el.style.setProperty('--dim', String(c * .55));
+      });
+    }
+    const playActive = () => slides.forEach((el, k) => { const v = el.querySelector('video'); if (!v) return;
+      if (k === i && onScreen && !reduce) { v.preload = 'auto'; v.play().catch(() => {}); } else v.pause(); });
+    function go(n) {
+      i = ((n % N) + N) % N;
+      layout(i);
+      slides.forEach((el, k) => el.setAttribute('aria-hidden', String(k !== i)));
+      chips.forEach((b, k) => b.setAttribute('aria-current', String(k === i)));
+      pick.scrollTo({ left: chips[i].offsetLeft - pick.clientWidth / 2 + chips[i].offsetWidth / 2, behavior: reduce ? 'auto' : 'smooth' });
+      infos.forEach((el, k) => el.classList.toggle('on', k === i));
+      document.getElementById('car-count').textContent = `${i + 1} / ${N}`;
+      playActive();
+    }
+    const fitHeight = () => { track.style.height = slides[i].offsetHeight + 'px'; };   // the track is exactly one screen tall
+    new ResizeObserver(fitHeight).observe(slides[0]);
+    new IntersectionObserver(([e]) => { onScreen = e.isIntersecting; playActive(); }, { threshold: .35 }).observe(track);
+    go(i);
+    chips.forEach((b, k) => { b.onclick = () => go(k); });
+    track.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowLeft') { e.preventDefault(); go(i - 1); }
+      if (e.key === 'ArrowRight') { e.preventDefault(); go(i + 1); }
+    });
+    // pointer drag (mouse and touch)
+    track.addEventListener('pointerdown', (e) => {
+      if (e.button !== 0) return;
+      drag = { x0: e.clientX, x: e.clientX, t: performance.now(), v: 0, w: slides[0].offsetWidth * .64, moved: false, target: e.target.closest('.slide') };
+      track.setPointerCapture(e.pointerId);
+    });
+    track.addEventListener('pointermove', (e) => {
+      if (!drag) return;
+      const now = performance.now(), dx = e.clientX - drag.x0;
+      drag.v = (e.clientX - drag.x) / Math.max(1, now - drag.t); drag.x = e.clientX; drag.t = now;
+      if (!drag.moved && Math.abs(dx) > 4) { drag.moved = true; track.classList.add('dragging'); }
+      if (drag.moved) layout(i - dx / drag.w);
+    });
+    const end = () => {
+      if (!drag) return;
+      const d = drag, dx = d.x - d.x0; drag = null; track.classList.remove('dragging');
+      if (!d.moved) { const k = slides.indexOf(d.target); if (k >= 0 && k !== i) go(k); return; }   // tap a side screen to bring it forward
+      const steps = Math.abs(dx) > d.w * .35 || Math.abs(d.v) > .45 ? Math.max(1, Math.round(Math.abs(dx) / d.w)) * -Math.sign(dx) : 0;
+      go(i + steps);
+    };
+    track.addEventListener('pointerup', end);
+    track.addEventListener('pointercancel', end);
+    // trackpad two-finger swipe / shift+wheel: one project per gesture
+    let wheelAcc = 0, wheelLock = 0;
+    track.addEventListener('wheel', (e) => {
+      const dx = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : (e.shiftKey ? e.deltaY : 0);
+      if (!dx) return;
+      e.preventDefault();
+      const now = performance.now();
+      if (now < wheelLock) return;
+      wheelAcc += dx;
+      if (Math.abs(wheelAcc) > 60) { go(i + Math.sign(wheelAcc)); wheelAcc = 0; wheelLock = now + 450; }
+    }, { passive: false });
+  }
 
   /* Email copy + toast (M11) */
   const toast = document.getElementById('toast');
@@ -59,9 +150,11 @@
   nameEl.setAttribute('aria-label', finalName);
   let slots = null, decoding = false;
   function makeSlots() {                                // one fixed-width span per letter: no line shift while decoding
-    nameEl.innerHTML = [...finalName].map((c) => `<span class="ch" aria-hidden="true">${c === ' ' ? '&nbsp;' : c}</span>`).join('');
-    slots = [...nameEl.children];
-    slots.forEach((s) => { s.style.width = s.getBoundingClientRect().width + 'px'; });
+    // a real space between words lets the name wrap on small phones; slots[i] is null for spaces
+    nameEl.innerHTML = [...finalName].map((c) => c === ' ' ? ' ' : `<span class="ch" aria-hidden="true">${c}</span>`).join('');
+    const spans = [...nameEl.children]; let k = 0;
+    slots = [...finalName].map((c) => c === ' ' ? null : spans[k++]);
+    spans.forEach((sp) => { sp.style.width = sp.getBoundingClientRect().width + 'px'; });
   }
   function decode(duration) {
     if (decoding) return;
@@ -84,25 +177,19 @@
     })(start);
   }
 
-  /* Demo videos: play only while on screen, never under reduced motion (poster stays) */
-  if (!reduce) {
-    const vio = new IntersectionObserver((es) => es.forEach((e) => { e.isIntersecting ? e.target.play().catch(() => {}) : e.target.pause(); }), { threshold: 0.35 });
-    document.querySelectorAll('video[data-autoplay]').forEach((v) => { v.preload = 'auto'; vio.observe(v); });
-  }
-
   /* Static mode: draw the face once and stop */
   const faceStatic = document.getElementById('static-face');
   const particlesCanvas = document.getElementById('particles');
   if (!motion) {
     particlesCanvas.hidden = true; faceStatic.hidden = false;
-    window.Particles.drawStatic(faceStatic, !desktop);
+    window.Particles.drawStatic(faceStatic, lowPower, STACKED_QUERY);
     return;
   }
 
   /* Smooth scroll (M13), desktop only */
   gsap.registerPlugin(ScrollTrigger);
   let lenis = null;
-  if (desktop && window.Lenis) {
+  if (finePointer && window.Lenis) {
     lenis = new Lenis({ lerp: 0.1, smoothWheel: true });
     lenis.on('scroll', ScrollTrigger.update);
     gsap.ticker.add((t) => lenis.raf(t * 1000));
@@ -121,7 +208,7 @@
 
   /* Particles (M1-M3) */
   const stage = document.getElementById('stage');
-  window.Particles.init({ canvas: particlesCanvas, stage, mobile: !desktop }).then((ps) => {
+  window.Particles.init({ canvas: particlesCanvas, stage, mobile: lowPower, stackedQuery: STACKED_QUERY }).then((ps) => {
     if (!ps) return;
     window.__particles = ps;
     ScrollTrigger.create({ trigger: stage, start: 'top top', end: 'bottom bottom', onUpdate: (s) => ps.setProgress(s.progress) });
@@ -130,7 +217,7 @@
   });
 
   /* Cursor spotlight on the stage grid (M6), desktop pointers only */
-  if (finePointer && desktop) {
+  if (finePointer && !matchMedia(STACKED_QUERY).matches) {
     const spot = document.getElementById('spot');
     let mx = innerWidth / 2, my = innerHeight / 2, x = mx, y = my, on = false;
     addEventListener('pointermove', (e) => { mx = e.clientX; my = e.clientY; if (!on) { on = true; root.classList.add('has-pointer'); } }, { passive: true });
@@ -149,31 +236,6 @@
   gsap.set('.cell', { opacity: 0.001, y: 16 });
   ScrollTrigger.create({ trigger: '#bento', start: 'top 80%', once: true, onEnter: () => gsap.to('.cell', { opacity: 1, y: 0, duration: 0.5, ease: 'power4.out', stagger: 0.04 }) });
 
-  /* Projects: pinned horizontal track (M7), desktop only */
-  const track = document.getElementById('track');
-  const bar = document.getElementById('proj-bar');
-  const idx = document.getElementById('proj-idx');
-  const cards = [...track.children];
-  if (desktop) {
-    const dist = () => Math.max(0, track.scrollWidth - innerWidth);
-    gsap.to(track, {
-      x: () => -dist(), ease: 'none',
-      scrollTrigger: {
-        trigger: '.projects', start: 'top top', end: () => '+=' + dist(), pin: '.projects-pin', scrub: 0.8, invalidateOnRefresh: true, anticipatePin: 1,
-        onUpdate: (s) => { bar.style.transform = `scaleX(${s.progress})`; },
-      },
-    });
-    // keyboard: focusing a card scrolls it into view along the track
-    cards.forEach((card, i) => card.addEventListener('focusin', () => {
-      const st = ScrollTrigger.getAll().find((t) => t.pin && t.trigger.classList.contains('projects'));
-      if (!st) return;
-      const p = i / (cards.length - 1), y = st.start + (st.end - st.start) * p;
-      lenis ? lenis.scrollTo(y, { immediate: true }) : scrollTo(0, y);
-    }));
-  } else {
-    gsap.utils.toArray('.card').forEach((c) => gsap.from(c, { opacity: 0.001, y: 16, duration: 0.6, ease: 'power4.out', scrollTrigger: { trigger: c, start: 'top 90%', once: true } }));
-  }
-  idx.textContent = cards.length;
 
   addEventListener('load', () => ScrollTrigger.refresh());
 })();

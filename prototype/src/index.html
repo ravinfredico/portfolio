@@ -27,9 +27,9 @@
         <li><a href="#contact">Contact</a></li>
       </ul>
     </nav>
-    <a class="btn btn-sm btn-ghost" href="../assets/Ravin_Fredico_CV.pdf" download>
-      <svg aria-hidden="true" viewBox="0 0 16 16" width="14" height="14"><path d="M8 2v8m0 0 3.2-3.2M8 10 4.8 6.8M3 13h10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      CV
+    <a class="btn btn-sm btn-ghost" href="https://www.linkedin.com/in/ravinfredico" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" aria-hidden="true" class="ico"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>
+      LinkedIn
     </a>
   </div>
 </header>
@@ -54,7 +54,7 @@
             <p class="lead" data-enter>I build AI agents and the software around them. At Aivion Technologies I was the primary developer of <strong>AgentCX</strong>, an AI-agent customer operations platform: <strong>85% of commits</strong> and <strong>1,657 automated tests</strong>.</p>
             <div class="ctas" data-enter>
               <a class="btn btn-primary" href="#projects">View projects</a>
-              <a class="btn btn-ghost" href="../assets/Ravin_Fredico_CV.pdf" download>Download CV</a>
+              <a class="btn btn-ghost" href="https://www.linkedin.com/in/ravinfredico" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" class="ico"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>LinkedIn<span class="lbl-more"> profile</span></a>
             </div>
           </div>
         </div>
@@ -78,184 +78,18 @@
     </section>
   </div>
 
-  <section class="projects" id="projects" aria-labelledby="projects-h">
-    <div class="projects-pin">
-      <div class="wrap projects-head">
-        <h2 id="projects-h">Projects</h2>
-        <p class="projects-count"><span id="proj-idx">9</span> projects<span class="desk-only"> · scroll to move along</span></p>
+  <section class="projects section" id="projects" aria-labelledby="projects-h">
+    <div class="wrap">
+      <div class="projects-head">
+        <h2 id="projects-h" data-reveal>Projects</h2>
+        <p class="projects-hint" data-reveal><span class="count" id="car-count" aria-live="polite"></span><span class="hint-text">Drag or swipe to explore</span></p>
       </div>
-      <div class="track-viewport">
-        <ol class="track" id="track">
-          <li class="card" id="p-agentcx" data-slug="agentcx">
-            <figure class="shot shot-empty"><span class="ph">Placeholder: screenshot needs Aivion's OK</span></figure>
-            <div class="card-top">
-              <p class="meta">Aivion Technologies · Jun–Aug 2026</p>
-              <h3>AgentCX</h3>
-              <p class="blurb">Multi-tenant AI-agent customer operations platform: CRM, customer data platform, an omnichannel inbox (Facebook, Instagram, TikTok, LINE, Lazada, Shopee) and a bulk file loader. Now in client UAT.</p>
-            </div>
-            <div class="reveal-layer">
-              <ul class="hl">
-                <li>Primary developer: 473 of 556 commits (85%)</li>
-                <li>1,657 automated tests, 11,800+ assertions</li>
-                <li>High-risk agent actions queue for human approval</li>
-              </ul>
-            </div>
-            <div class="card-foot">
-              <ul class="tags"><li>PHP 8.3</li><li>Laravel</li><li>MySQL</li><li>OpenRouter</li></ul>
-              <p class="links"><span class="link-private">Private (company)</span></p>
-            </div>
-          </li>
-          <li class="card" id="p-agent-orchestra" data-slug="agent-orchestra">
-            <figure class="shot"><video muted loop playsinline preload="none" poster="../media/agent-orchestra.webp" data-autoplay aria-label="Demo: the orchestrator plans a task and creates its own agents"><source src="../media/agent-orchestra.mp4" type="video/mp4"></video></figure>
-            <div class="card-top">
-              <p class="meta">Personal project</p>
-              <h3>Agent Orchestra</h3>
-              <p class="blurb">Give it any task: an orchestrator agent plans it, creates its own specialist agents, and keeps looping until an independent checker verifies every piece. ChaCha PA is the web app around it.</p>
-            </div>
-            <div class="reveal-layer">
-              <ul class="hl">
-                <li>The orchestrator writes each worker's prompt and picks its tools from a catalog</li>
-                <li>Worker → checker → retry, then replan on failure</li>
-                <li>Outward actions always wait for approval</li>
-              </ul>
-            </div>
-            <div class="card-foot">
-              <ul class="tags"><li>Python</li><li>Claude Agent SDK</li><li>FastAPI</li><li>React</li></ul>
-              <p class="links"><a href="https://github.com/ravinfredico/agent-orchestra" target="_blank" rel="noopener">Code ↗</a></p>
-            </div>
-          </li>
-          <li class="card" id="p-scribe" data-slug="scribe-and-critic">
-            <figure class="shot"><img src="../media/scribe-and-critic.webp" alt="Scribe &amp; Critic meeting screen: live transcript, minutes and critic panels" width="1280" height="800" loading="lazy" decoding="async"></figure>
-            <div class="card-top">
-              <p class="meta">Jun–Jul 2026</p>
-              <h3>Scribe &amp; Critic</h3>
-              <p class="blurb">Live meeting assistant. Transcribes mixed Mandarin–English meetings in real time, keeps rolling minutes, and runs a critic agent that challenges weak reasoning and fact-checks claims.</p>
-            </div>
-            <div class="reveal-layer">
-              <ul class="hl">
-                <li>Zero-dependency Node.js server</li>
-                <li>Off-main-thread audio capture (AudioWorklet)</li>
-                <li>Failed clips come back as retry-able segments, not silent gaps</li>
-              </ul>
-            </div>
-            <div class="card-foot">
-              <ul class="tags"><li>Node.js</li><li>Gemini API</li><li>Web Audio</li></ul>
-              <p class="links"><a href="https://github.com/ravinfredico/scribe-and-critic" target="_blank" rel="noopener">Code ↗</a></p>
-            </div>
-          </li>
-          <li class="card" id="p-tedd" data-slug="tedd">
-            <figure class="shot"><img src="../media/tedd.webp" alt="TEDD sign-in screen with the T.E.D.D. logo" width="1280" height="800" loading="lazy" decoding="async"></figure>
-            <div class="card-top">
-              <p class="meta">Final-year capstone (team) · Dec 2025–Apr 2026</p>
-              <h3>TEDD</h3>
-              <p class="blurb">The Email Dangers Detector. A hybrid phishing detector that fuses a fine-tuned BERT text model with XGBoost over URL features, reaching ~80% accuracy on a 60,000+ email Kaggle dataset.</p>
-            </div>
-            <div class="reveal-layer">
-              <ul class="hl">
-                <li>Per-email threat score</li>
-                <li>Plain-language reasons a non-technical user can act on</li>
-              </ul>
-            </div>
-            <div class="card-foot">
-              <ul class="tags"><li>PyTorch</li><li>BERT</li><li>XGBoost</li><li>Hugging Face</li></ul>
-              <p class="links"><a href="https://github.com/rraif/TEDD-capstone" target="_blank" rel="noopener">Code ↗</a></p>
-            </div>
-          </li>
-          <li class="card" id="p-ihsg" data-slug="ihsg-smart-system">
-            <figure class="shot"><img src="../media/ihsg-smart-system.webp" alt="IHSG Analyzer dashboard with signals, candidates and logs panels" width="1280" height="800" loading="lazy" decoding="async"></figure>
-            <div class="card-top">
-              <p class="meta">Personal project</p>
-              <h3>IHSG Smart System</h3>
-              <p class="blurb">Analysis and signal system for the Indonesian Stock Exchange. It produces watchlists, signals and briefings; it never places trades.</p>
-            </div>
-            <div class="reveal-layer">
-              <ul class="hl">
-                <li>Six-gate signal pipeline, from market regime to risk</li>
-                <li>LLM news sentiment from Indonesian outlets</li>
-                <li>Backtests over five years with IDX fees</li>
-              </ul>
-            </div>
-            <div class="card-foot">
-              <ul class="tags"><li>Python</li><li>FastAPI</li><li>React</li><li>TypeScript</li></ul>
-              <p class="links"><span class="link-private">Private repo</span></p>
-            </div>
-          </li>
-          <li class="card" id="p-signify" data-slug="signify">
-            <figure class="shot"><img src="../media/signify.webp" alt="Signify forum screen on a phone: popular sign-language topics and posts" width="1280" height="800" loading="lazy" decoding="async"></figure>
-            <div class="card-top">
-              <p class="meta">Nov 2025–Jan 2026</p>
-              <h3>Signify</h3>
-              <p class="blurb">AI and XR sign-language learning platform. Designed the end-to-end journey, 30+ high-fidelity Figma screens across 10+ interactive learning modules, and scaffolded the React front-end.</p>
-            </div>
-            <div class="reveal-layer">
-              <ul class="hl">
-                <li>30+ high-fidelity screens</li>
-                <li>10+ interactive learning modules</li>
-              </ul>
-            </div>
-            <div class="card-foot">
-              <ul class="tags"><li>Figma</li><li>React</li><li>TypeScript</li></ul>
-              <p class="links"><a href="https://github.com/ravinfredico/react-Signify" target="_blank" rel="noopener">Code ↗</a></p>
-            </div>
-          </li>
-          <li class="card" id="p-komando" data-slug="komando-45-web">
-            <figure class="shot"><img src="../media/komando-45-web.webp" alt="Komando'45 website hero: the society's group photo with the site title" width="1280" height="800" loading="lazy" decoding="async"></figure>
-            <div class="card-top">
-              <p class="meta">Komando'45 student society</p>
-              <h3>Komando'45 website</h3>
-              <p class="blurb">The society's website, rebuilt from Flask into Next.js 16 and React 19, with GSAP scroll animations, a preloader and a contact form.</p>
-            </div>
-            <div class="reveal-layer">
-              <ul class="hl">
-                <li>Next.js App Router, static generation</li>
-                <li>GSAP ScrollTrigger animations</li>
-              </ul>
-            </div>
-            <div class="card-foot">
-              <ul class="tags"><li>Next.js</li><li>React</li><li>GSAP</li><li>Tailwind CSS</li></ul>
-              <p class="links"><a href="https://komando45.com" target="_blank" rel="noopener">Live ↗</a> <a href="https://github.com/ravinfredico/Komando-45-Web" target="_blank" rel="noopener">Code ↗</a></p>
-            </div>
-          </li>
-          <li class="card" id="p-jklkredit" data-slug="jklkredit">
-            <figure class="shot"><img src="../media/jklkredit.webp" alt="Berkas Kredit JKL approvals screen for a marketing supervisor, with status counts" width="1280" height="800" loading="lazy" decoding="async"></figure>
-            <div class="card-top">
-              <p class="meta">Coding test · 2025 past paper</p>
-              <h3>Berkas Kredit JKL</h3>
-              <p class="blurb">A vehicle-credit application workflow, from draft to disbursement, built for a BCA Finance PDP Technology coding-test question.</p>
-            </div>
-            <div class="reveal-layer">
-              <ul class="hl">
-                <li>Role, ownership and maker-checker rules on every status change</li>
-                <li>Optimistic locking stops double approvals</li>
-                <li>33 workflow tests</li>
-              </ul>
-            </div>
-            <div class="card-foot">
-              <ul class="tags"><li>PHP 8</li><li>PDO</li><li>MySQL</li></ul>
-              <p class="links"><a href="https://github.com/ravinfredico/jklkredit" target="_blank" rel="noopener">Code ↗</a></p>
-            </div>
-          </li>
-          <li class="card" id="p-kasatria" data-slug="kasatria">
-            <figure class="shot"><img src="../media/kasatria.webp" alt="Kasatria 3D helix of data cards rendered with Three.js" width="1280" height="800" loading="lazy" decoding="async"><span class="shot-tag">Sample data</span></figure>
-            <div class="card-top">
-              <p class="meta">Three.js</p>
-              <h3>Kasatria</h3>
-              <p class="blurb">3D data visualisation with Three.js. Rows from a Google Sheet become cards you can arrange as a table, sphere, helix, grid or pyramid, behind a Google sign-in.</p>
-            </div>
-            <div class="reveal-layer">
-              <ul class="hl">
-                <li>Five Three.js layouts with animated transitions</li>
-                <li>Google Sheets API with OAuth sign-in</li>
-              </ul>
-            </div>
-            <div class="card-foot">
-              <ul class="tags"><li>Three.js</li><li>JavaScript</li><li>Google Sheets API</li></ul>
-              <p class="links"><a href="https://ravinfredico.github.io/kasatria" target="_blank" rel="noopener">Live ↗</a> <a href="https://github.com/ravinfredico/kasatria" target="_blank" rel="noopener">Code ↗</a></p>
-            </div>
-          </li>
-        </ol>
+      <div class="car" role="region" aria-roledescription="carousel" aria-label="Projects">
+        <div class="car-track" id="car-track" tabindex="0" aria-label="Project screens. Use the left and right arrow keys to move."></div>
+        <div class="pick" id="car-pick" role="tablist" aria-label="Choose a project"></div>
+        <div class="car-info" id="car-info"></div>
       </div>
-      <div class="wrap"><div class="progress" aria-hidden="true"><span id="proj-bar"></span></div></div>
+      <noscript><p class="section-lead">Projects: AgentCX, Agent Orchestra, Scribe &amp; Critic, TEDD, IHSG Smart System, Signify, Komando'45 website, Berkas Kredit JKL, Kasatria. See github.com/ravinfredico.</p></noscript>
     </div>
   </section>
 
@@ -298,10 +132,10 @@
     <div class="wrap">
       <h2 id="stack-h" data-reveal>Tech stack</h2>
       <div class="bento" id="bento">
-        <div class="cell cell-ai" data-group="AI &amp; ML" data-icons="pytorch,huggingface,scikitlearn,tensorflow,googlegemini,openai" data-extra="LLM agents and tool calling · agent governance and guardrails · NLP · BERT fine-tuning · XGBoost"></div>
-        <div class="cell cell-lang" data-group="Languages" data-icons="python,php,typescript,javascript,openjdk,cplusplus,mysql" data-extra="SQL"></div>
-        <div class="cell cell-fw" data-group="Frameworks" data-icons="laravel,nodedotjs,react,nextdotjs,flask,tailwindcss" data-extra="Multi-tenant SaaS · RBAC"></div>
-        <div class="cell cell-tools" data-group="Tools" data-icons="git,github,claude,figma,supabase,auth0" data-extra="PHPUnit"></div>
+        <div class="cell cell-ai" data-group="AI &amp; ML" data-icons="pytorch,huggingface,scikitlearn,tensorflow,googlegemini,openai"></div>
+        <div class="cell cell-lang" data-group="Languages" data-icons="python,php,typescript,javascript,openjdk,cplusplus,mysql"></div>
+        <div class="cell cell-fw" data-group="Frameworks" data-icons="laravel,nodedotjs,react,nextdotjs,flask,tailwindcss"></div>
+        <div class="cell cell-tools" data-group="Tools" data-icons="git,github,claude,figma,supabase,auth0"></div>
       </div>
     </div>
   </section>
@@ -354,7 +188,7 @@
           <span class="mono">ravinfredico1005@gmail.com</span>
           <span class="email-act">Copy</span>
         </button>
-        <a class="btn btn-primary" href="../assets/Ravin_Fredico_CV.pdf" download>Download CV</a>
+        <a class="btn btn-primary" href="https://www.linkedin.com/in/ravinfredico" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" class="ico"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>LinkedIn<span class="lbl-more"> profile</span></a>
       </div>
       <ul class="socials" data-reveal>
         <li><a href="https://www.linkedin.com/in/ravinfredico" target="_blank" rel="noopener">LinkedIn ↗</a></li>
@@ -380,6 +214,7 @@
 <script src="../vendor/ScrollTrigger.min.js"></script>
 <script src="../vendor/lenis.min.js"></script>
 <script src="icons.js"></script>
+<script src="projects.js"></script>
 <script src="particles.js"></script>
 <script src="app.js"></script>
 <!-- /build:inline -->

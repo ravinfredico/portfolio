@@ -47,7 +47,8 @@ Mono is only for data: dates, stack tags, numbers, the email address. The body t
 - Radius: 14px cards, 10px buttons and inputs, 999px only for small tags.
 - Elevation: borders only (`1px solid --line`); hover raises the border to `--line-strong`. No shadows
   or glows. The primary button lightens to `#6BE597` on hover.
-- Breakpoints: 768 (tablet), 1024 (desktop features: pinning, horizontal track, cursor effects).
+- Breakpoints: 380 (tiny phones: short button labels), 480 (name may wrap), 760 (project details stack), 860 (nav links).
+  Hero is side-by-side only on wide landscape screens: not `(max-width: 859px), (max-aspect-ratio: 6/5)`.
 
 ## 4. Motion tokens
 
@@ -71,10 +72,8 @@ Each animation has one purpose. Frequent interactions get almost none.
 | M4 | Hero entrance | Prevents a jarring first paint | Load, once | Name: text decode; lead and buttons: `opacity` 0→1 + `translateY(12px→0)`, 60ms stagger | `--ease-out` | Decode 900ms; fade 700ms | Final state, no decode | Same |
 | M5 | Text decode on name and role | Delight on first visit | Load once; also on hover over the name (desktop) | Characters cycle through `A–Z 0–9 / _` and resolve left to right | Linear per character, 28ms per frame | 900ms | Off | Load only |
 | M6 | Cursor spotlight on grid | Shows the page responds to the pointer | Pointer move, desktop, hero and contact grounds only | `background` radial mask position via `transform` on a fixed layer | Lerp 0.12 per frame | Continuous | Off | Off (no hover) |
-| M7 | Projects pinned horizontal scroll | Spatial: a row of work you move along | Scroll through `#projects`, ≥1024 | `transform: translateX` on the track | `none` (scrubbed), scrub 0.8 | Tied to scroll | Vertical list | Vertical list |
-| M8 | Project card hover reveal | Shows more without a click | Hover or focus on the card | Highlights panel slides up over the screenshot: `clip-path: inset(100% 0 0 0 → 0)`, `opacity`, `translateY(6px → 0)`; card border colour | `--ease-out` | 240ms in, 160ms out | Instant show/hide, no clip | Details always visible |
-| M8b | Project screenshot zoom | Shows the card is live and clickable | Hover on the card | `transform: scale(1.025)` inside the clipped frame | `--ease-out` | 400ms | Off | Off |
-| M8c | Demo loop (Agent Orchestra) | Explanation: shows the product working | Card is 35% on screen | Video play/pause | — | 12s loop | Poster image only | Same |
+| M7 | Projects carousel | Spatial: one project centre stage, neighbours at the sides | Drag/swipe (tracks 1:1), trackpad swipe, ← → keys, chips, tap a side screen | `transform` (translateX, scale, rotateY), `opacity`, dim overlay `opacity` | Release and jumps: `--ease-drawer` | 500ms; info crossfade 240ms in / 160ms out | 1ms (instant) | Same, swipe |
+| M8 | Demo loop (Agent Orchestra) | Explanation: shows the product working | Its slide is in front and the carousel is 35% on screen | Video play/pause | — | 12s loop | Poster image only | Same |
 | M9 | Section reveal | Prevents a jarring change on fast scroll | Section enters 80% of the viewport, once | `opacity` .001→1, `translateY(16px→0)`, 50ms stagger per container | `--ease-out` | 600ms | Opacity only, 200ms | Same |
 | M10 | Stack bento | Spatial order of the stack | Enter, once | Cells stagger in from the formation the particles left | `--ease-out` | 500ms, 40ms stagger | Opacity only | Same |
 | M11 | Email copied toast | Feedback | Click "Copy email" | `transform: translateY(100%→0)`, `opacity`; leaves the way it entered | `--ease-drawer` | 400ms in, 2.2s hold, 300ms out | Opacity only | Same |
@@ -102,9 +101,14 @@ What's ruled out: cursor tilt or parallax on the face, a scroll-linked marquee, 
 
 ## 7. Components
 
-- **Button:** primary (accent fill, `--accent-ink` text), secondary (border). 44px minimum height.
+- **Button:** primary (accent fill, `--accent-ink` text), secondary (border). 44px minimum height. "LinkedIn profile"
+  replaces the CV download everywhere.
   Press M12.
 - **Tag:** mono 12px, border `--line`, radius 999px. `Placeholder` tags use a dashed `--warn` border.
-- **Project card:** surface, 14px radius, a 16:10 screenshot frame (real captures, see README), title, meta line (role · dates or "Personal"), blurb, tags,
+- **Carousel slide:** a screen frame (browser chrome, URL, status light) around a 16:10 real capture; details below
+  (meta, title, blurb | highlights, tags, links). Status lights: Live (pulses), Demo, In progress (amber), Private, Sample data.
+- **In progress block:** dimmed, blurred screenshot with an "In progress" label and no live link.
+- **Stack chip:** logo in its brand colour (black brands use `--text`), 9% brand tint, 30% brand border.
+- **Project card (old):** surface, 14px radius, title, meta line (role · dates or "Personal"), blurb, tags,
   links (Code / Live / Private repo). Hover M8 reveals highlights.
 - **Toast:** bottom centre, `--surface-2`, `role="status"`.

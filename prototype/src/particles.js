@@ -184,11 +184,13 @@
       camera.aspect = w / h; camera.updateProjectionMatrix();
       const visH = 2 * 6 * Math.tan((35 / 2) * Math.PI / 180), visW = visH * camera.aspect;
       let scale, ox, oy;
-      if (w >= 1024) { scale = Math.min(visH * 0.72, visW * 0.42); ox = visW * 0.24; oy = -visH * 0.01; }
-      else { scale = Math.min(visH * 0.4, visW * 0.82); ox = 0; oy = visH * 0.25; }
+      const side = !matchMedia(opts.stackedQuery).matches;   // side-by-side hero (wide, landscape)
+      // side-by-side: the shape lives in the right ~45% and never reaches the copy column
+      if (side) { scale = Math.min(visH * 0.72, visW * (w < 1200 ? 0.34 : 0.42)); ox = visW * (w < 1200 ? 0.28 : 0.24); oy = -visH * 0.01; }
+      else { const short = h < 700; scale = Math.min(visH * (short ? 0.3 : 0.4), visW * 0.82); ox = 0; oy = visH * (short ? 0.31 : 0.25); }   // short phones: smaller, higher
       uniforms.uScale.value = scale; uniforms.uOffset.value.set(ox, oy, 0);
       // stack offset is in shape units (multiplied by uScale in the shader)
-      if (w >= 1024) { uniforms.uStackK.value = 0.9; uniforms.uStackOff.value.set(-0.04, 0, 0); }
+      if (side) { uniforms.uStackK.value = 0.9; uniforms.uStackOff.value.set(-0.04, 0, 0); }
       else { uniforms.uStackK.value = 0.72; uniforms.uStackOff.value.set(0, (visH * 0.33 - oy) / scale, 0); }
       uniforms.uPR.value = pr;
       // dot diameter ~ sample spacing in CSS px
@@ -219,7 +221,7 @@
   }
 
   // Static fallback: the same sampling drawn once on a 2D canvas, face only.
-  async function drawStatic(canvas, mobile) {
+  async function drawStatic(canvas, mobile, stackedQuery) {
     const img = await loadImage(PORTRAIT);
     const step = mobile ? 1.4 : 1;
     const pts = sampleFace(img, step).pts;
@@ -227,7 +229,7 @@
     canvas.width = w * pr; canvas.height = h * pr;
     const g = canvas.getContext('2d'); g.scale(pr, pr);
     let size, cx, cy;
-    if (w >= 1024) { size = Math.min(h * 0.72, w * 0.42); cx = w * 0.72; cy = h * 0.5; }
+    if (!matchMedia(stackedQuery).matches) { size = Math.min(h * 0.72, w * 0.42); cx = w * 0.72; cy = h * 0.5; }
     else { size = Math.min(h * 0.4, w * 0.82); cx = w / 2; cy = h * 0.27; }
     const dot = size / img.naturalHeight * step;
     for (const p of pts) {
