@@ -92,52 +92,37 @@ h3{font:600 20px/1.2 var(--f-head);letter-spacing:-.02em}
 .concept-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
 .tagline{font-size:15px;color:var(--text-2);margin-top:8px;max-width:60ch}
 
-/* Concept A: projector */
-.pa{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,4vw,48px);align-items:center;margin-top:28px}
-.pa-info{display:grid}.pa-info>.pinfo{grid-area:1/1;transition:opacity 220ms ease,transform 320ms var(--ease-out)}
-.pa-info>.pinfo:not(.on){opacity:0;transform:translateY(10px);visibility:hidden;pointer-events:none}
-.pa-stage{position:relative;overflow:visible}
-.pa{overflow-x:clip}
-.beam{position:absolute;inset:-60px -40px auto -40px;height:120%;pointer-events:none;opacity:.5;transition:opacity 500ms ease;
-  background:radial-gradient(ellipse 60% 50% at 50% 0%,rgba(74,222,128,.10),transparent 70%)}
-.pa-stage.flash .beam{opacity:1}
-.pa .view>*{transition:clip-path 520ms var(--ease-in-out),filter 520ms ease}
-.pa .view>.out{clip-path:inset(0 0 0 0)}
-.pa .view>.enter{clip-path:inset(0 100% 0 0);filter:brightness(1.8)}
-.pa .view>.shown{clip-path:inset(0 0 0 0);filter:brightness(1)}
-.pa-foot{margin-top:24px;display:flex;flex-direction:column;gap:14px}
-@media (max-width:860px){.pa{grid-template-columns:1fr}.pa-stage{order:-1}}
+/* Projects carousel (final) */
+.car{margin-top:28px;overflow-x:clip}
+.car-track{position:relative;height:clamp(220px,46vw,520px);perspective:1400px;touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:grab;outline:none}
+.car-track.dragging{cursor:grabbing}
+.car-track:focus-visible{outline:2px solid var(--accent);outline-offset:8px;border-radius:14px}
+.slide{position:absolute;left:50%;top:0;width:min(84%,740px);}
+@media (max-width:600px){.slide{width:90%}}
+.slide{will-change:transform;transition:transform 500ms var(--ease-drawer),opacity 500ms var(--ease-drawer)}
+.car-track.dragging .slide{transition:none}
+.slide .screen::after{content:"";position:absolute;inset:0;background:var(--bg);opacity:var(--dim,0);pointer-events:none;transition:opacity 500ms var(--ease-drawer)}
+.car-track.dragging .slide .screen::after{transition:none}
+.slide img,.slide video{-webkit-user-drag:none;pointer-events:none}
+.car-bar{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:22px;flex-wrap:wrap}
+.car-bar .pick{flex:1 1 320px}
+.car-info{display:grid;margin-top:28px}
+.car-info>.pinfo{grid-area:1/1;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);column-gap:48px;align-content:start;
+  transition:opacity 240ms var(--ease-out),transform 240ms var(--ease-out)}
+.car-info>.pinfo:not(.on){opacity:0;transform:translateY(8px);visibility:hidden;transition-duration:160ms}
+.car-info .pi-b{padding-top:30px}
+.car-info .pi-b .hl{margin-top:0}
+@media (max-width:760px){.car-info>.pinfo{grid-template-columns:1fr}.car-info .pi-b{padding-top:18px}.car-bar{display:grid;grid-template-columns:minmax(0,1fr)}.car-bar .pick{grid-row:2;flex:none}.car-bar .ctrl{grid-row:1;justify-content:space-between}}
 
-/* Concept B: carousel stage */
-.pb{margin-top:28px;overflow-x:clip}
-.pb-track{overflow:clip}
-.pb-track{position:relative;height:clamp(240px,48vw,470px);perspective:1400px;touch-action:pan-y}
-.pb-slide{position:absolute;left:50%;top:0;width:min(86%,720px);transform-origin:50% 50%;transition:transform 600ms var(--ease-out),opacity 400ms ease,filter 400ms ease;cursor:pointer}
-.pb-slide .screen{box-shadow:none}
-.pb-info{display:grid;margin-top:28px;max-width:760px;margin-inline:auto;text-align:center}
-.pb-info>.pinfo{grid-area:1/1;transition:opacity 220ms ease,transform 320ms var(--ease-out)}
-.pb-info>.pinfo:not(.on){opacity:0;transform:translateY(10px);visibility:hidden}
-.pb-info .tags,.pb-info .plinks{justify-content:center}
-.pb-info .hl{display:inline-block;text-align:left}
-.pb .ctrl{justify-content:center;margin-top:20px}
 
-/* Concept C: monitor + list */
-.pc{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(20px,3vw,40px);margin-top:28px;align-items:start}
-.pc-list{display:flex;flex-direction:column;border-top:1px solid var(--line)}
-.pc-list button{display:flex;justify-content:space-between;align-items:center;gap:12px;text-align:left;padding:16px 4px;border:0;border-bottom:1px solid var(--line);background:transparent;color:var(--text-2);font:500 17px/1.3 var(--f-head);cursor:pointer;transition:color 200ms ease,padding-left 0ms}
-.pc-list button .status{transform:scale(.92);transform-origin:right}
-.pc-list button[aria-current=true]{color:var(--text)}
-.pc-list button[aria-current=true]::before{content:"";width:8px;height:8px;border-radius:2px;background:var(--accent);flex:none;margin-right:-4px}
-.pc-list button .t{flex:1}
-@media (hover:hover) and (pointer:fine){.pc-list button:hover{color:var(--text)}}
-.pc-mon .view>*{transform-origin:50% 50%}
-.pc-mon .view .tv{animation:tvon 560ms var(--ease-out) both}
-@keyframes tvon{0%{transform:scale(1,.006);filter:brightness(3)}45%{transform:scale(1,.006);filter:brightness(3)}100%{transform:none;filter:none}}
-.onair{display:inline-flex;align-items:center;gap:8px;font:500 12px/1 var(--f-mono);color:var(--accent)}
-.onair i{width:8px;height:8px;border-radius:50%;background:var(--accent);animation:pulse 2s var(--ease-out) infinite}
-.pc-mon .pinfo{margin-top:22px}
-@media (max-width:860px){.pc{grid-template-columns:1fr}.pc-list{flex-direction:row;overflow-x:auto;border:0;gap:8px}.pc-list button{flex:none;border:1px solid var(--line);border-radius:999px;padding:9px 14px;font-size:14px}.pc-list button .status,.pc-list button[aria-current=true]::before{display:none}.pc-list button[aria-current=true]{border-color:var(--accent);color:var(--text)}}
-
+/* Nav + contact previews */
+.navp{display:flex;align-items:center;justify-content:space-between;gap:20px;height:64px;padding:0 20px;border:1px solid var(--line);border-radius:14px;background:rgba(6,8,7,.86)}
+.navp b{font:600 16px/1 var(--f-head)}
+.navp ul{display:flex;gap:24px;font-size:14px;color:var(--text-2)}
+@media (max-width:860px){.navp ul{display:none}}
+.contactp h4{margin:0;font:600 clamp(36px,5vw,56px)/1.05 var(--f-head);letter-spacing:-.03em}
+.contactp p{margin-top:12px;color:var(--text-2)}
+.contactp .row{margin-top:24px}
 /* Toast */
 .email{display:inline-flex;align-items:center;gap:14px;min-height:48px;padding:0 8px 0 16px;border:1px solid var(--line-strong);border-radius:10px;background:var(--surface);cursor:pointer;color:var(--text);transition:transform 200ms var(--ease-out)}
 .email:active{transform:scale(.97);transition-duration:140ms}
@@ -157,51 +142,21 @@ h3{font:600 20px/1.2 var(--f-head);letter-spacing:-.02em}
 <section class="band" style="border-top:0">
   <div class="in">
     <h1>Portfolio components</h1>
-    <p class="lede">The building blocks for the site in direction D, plus three working concepts for the Projects slideshow. Try each concept, then pick A, B or C (or mix them). Every screenshot is a real capture.</p>
+    <p class="lede">The parts of the site in direction D, built and checked here before they go into the code. Every screenshot is a real capture.</p>
   </div>
 </section>
 
 <section class="band">
   <div class="in">
-    <h2>Projects: three slideshow concepts</h2>
-
-    <!-- A -->
-    <div class="concept" style="margin-top:40px">
-      <div class="concept-head">
-        <div><h3>A · Projector</h3><p class="tagline">Info on the left, a big screen on the right. Switching wipes the new project on like a projector changing slides. On the site, scrolling moves through the projects.</p></div>
-        <div class="ctrl"><span class="count" id="a-count"></span><button class="btn btn-icon btn-sm" id="a-prev" aria-label="Previous project">←</button><button class="btn btn-icon btn-sm" id="a-next" aria-label="Next project">→</button></div>
+    <h2>Projects</h2>
+    <p class="lede">Final carousel. Drag or swipe the screens, use the arrows or your keyboard's ← → keys, or jump straight to a project with the chips.</p>
+    <div class="car" role="region" aria-roledescription="carousel" aria-label="Projects">
+      <div class="car-track" id="car-track" tabindex="0" aria-label="Project screens. Use the left and right arrow keys to move."></div>
+      <div class="car-bar">
+        <div class="pick" id="car-pick" role="tablist" aria-label="Choose a project"></div>
+        <div class="ctrl"><button class="btn btn-icon btn-sm" id="car-prev" aria-label="Previous project">←</button><span class="count" id="car-count" aria-live="polite"></span><button class="btn btn-icon btn-sm" id="car-next" aria-label="Next project">→</button></div>
       </div>
-      <div class="pa">
-        <div class="pa-info" id="a-info"></div>
-        <div class="pa-stage" id="a-stage"><div class="beam"></div><div class="screen"><div class="chrome"><div class="dots"><i></i><i></i><i></i></div><div class="url" id="a-url"></div><span id="a-status"></span></div><div class="view" id="a-view"></div></div></div>
-      </div>
-      <div class="pa-foot"><div class="pick" id="a-pick" role="tablist" aria-label="Projects"></div></div>
-    </div>
-
-    <!-- B -->
-    <div class="concept" style="margin-top:88px">
-      <div class="concept-head">
-        <div><h3>B · Carousel stage</h3><p class="tagline">The current project sits centre stage with its neighbours peeking in at the sides. Swipe, click a neighbour or use the arrows.</p></div>
-      </div>
-      <div class="pb">
-        <div class="pb-track" id="b-track"></div>
-        <div class="ctrl"><button class="btn btn-icon btn-sm" id="b-prev" aria-label="Previous project">←</button><span class="count" id="b-count"></span><button class="btn btn-icon btn-sm" id="b-next" aria-label="Next project">→</button></div>
-        <div class="pb-info" id="b-info"></div>
-      </div>
-    </div>
-
-    <!-- C -->
-    <div class="concept" style="margin-top:88px">
-      <div class="concept-head">
-        <div><h3>C · Monitor + list</h3><p class="tagline">A list of every project on the left, so recruiters see all of them at once. Choosing one switches the monitor on with an "on air" light.</p></div>
-      </div>
-      <div class="pc">
-        <div class="pc-list" id="c-list"></div>
-        <div class="pc-mon">
-          <div class="screen"><div class="chrome"><div class="dots"><i></i><i></i><i></i></div><div class="url" id="c-url"></div><span class="onair"><i></i>ON AIR</span></div><div class="view" id="c-view"></div></div>
-          <div id="c-info"></div>
-        </div>
-      </div>
+      <div class="car-info" id="car-info"></div>
     </div>
   </div>
 </section>
@@ -241,6 +196,19 @@ h3{font:600 20px/1.2 var(--f-head);letter-spacing:-.02em}
         <button class="email" id="copy" type="button"><b>ravinfredico1005@gmail.com</b><span>Copy</span></button>
         <p class="note">Click to copy; a toast confirms.</p>
       </div>
+    </div>
+
+    <h3 style="margin-top:56px">Nav bar</h3>
+    <div class="navp" style="margin-top:16px"><b>Ravin Fredico</b><ul><li>Projects</li><li>Experience</li><li>Stack</li><li>Work with me</li><li>Contact</li></ul>
+      <a class="btn btn-sm" href="https://www.linkedin.com/in/ravinfredico" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="li"/></svg>LinkedIn</a></div>
+    <p class="note">On phones the links hide and only the name and LinkedIn stay.</p>
+
+    <h3 style="margin-top:56px">Contact block</h3>
+    <div class="panel contactp" style="margin-top:16px">
+      <h4>Let's talk</h4>
+      <p>Hiring for an AI or software role, or need something built? Email is fastest.</p>
+      <div class="row"><button class="email" type="button" data-copy><b>ravinfredico1005@gmail.com</b><span>Copy</span></button>
+        <a class="btn btn-primary" href="https://www.linkedin.com/in/ravinfredico" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="li"/></svg>LinkedIn profile</a></div>
     </div>
 
     <h3 style="margin-top:56px">Tech stack: in colour</h3>
@@ -308,75 +276,69 @@ const mediaHTML = (p, cls = '') => {
   const img = `<img class="${cls}" src="media/${p.media}.webp" alt="${esc(p.t)} screenshot" loading="lazy">`;
   return p.wip ? `<div class="${cls}" style="position:absolute;inset:0" ><div class="wip" style="position:absolute;inset:0">${img.replace(cls, '')}</div><div class="wip-label"><strong>In progress</strong><span>Launching soon</span></div></div>` : img;
 };
-const info = (p, on) => `<div class="pinfo${on ? ' on' : ''}"><p class="pmeta">${esc(p.meta)}</p><h3>${esc(p.t)}</h3><p class="blurb">${esc(p.blurb)}</p>
-  <ul class="hl">${p.hl.map((h) => `<li>${esc(h)}</li>`).join('')}</ul>
+const info = (p, on) => `<div class="pinfo${on ? ' on' : ''}"><div class="pi-a"><p class="pmeta">${esc(p.meta)}</p><h3>${esc(p.t)}</h3><p class="blurb">${esc(p.blurb)}</p></div>
+  <div class="pi-b"><ul class="hl">${p.hl.map((h) => `<li>${esc(h)}</li>`).join('')}</ul>
   <ul class="tags">${p.tags.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>
-  <p class="plinks">${p.links.map(([l, u]) => u ? `<a href="${u}" target="_blank" rel="noopener">${esc(l)}</a>` : `<span>${esc(l)}</span>`).join('')}</p></div>`;
+  <p class="plinks">${p.links.map(([l, u]) => u ? `<a href="${u}" target="_blank" rel="noopener">${esc(l)}</a>` : `<span>${esc(l)}</span>`).join('')}</p></div></div>`;
 const $ = (id) => document.getElementById(id);
 const swipe = (el, fn) => { let x0 = null; el.addEventListener('pointerdown', (e) => { x0 = e.clientX; }); el.addEventListener('pointerup', (e) => { if (x0 === null) return; const dx = e.clientX - x0; x0 = null; if (Math.abs(dx) > 40) fn(dx < 0 ? 1 : -1); }); };
 
-/* A: projector */
+/* Projects carousel: drag tracks 1:1, release snaps with the drawer curve; distance OR velocity advances */
 {
-  let i = 0;
-  $('a-info').innerHTML = P.map((p, k) => info(p, k === 0)).join('');
-  $('a-pick').innerHTML = P.map((p, k) => `<button role="tab" aria-current="${k === 0}">${esc(p.t)}</button>`).join('');
-  const view = $('a-view'), stage = $('a-stage');
-  function show(n, first) {
-    i = (n + N) % N; const p = P[i];
-    [...$('a-info').children].forEach((el, k) => el.classList.toggle('on', k === i));
-    [...$('a-pick').children].forEach((b, k) => b.setAttribute('aria-current', k === i));
-    $('a-pick').children[i].scrollIntoView({ block: 'nearest', inline: 'nearest' });
-    $('a-url').textContent = p.url; $('a-status').innerHTML = status(p); $('a-count').textContent = `${i + 1} / ${N}`;
-    const old = [...view.children];
-    view.insertAdjacentHTML('beforeend', mediaHTML(p, first ? 'shown' : 'enter'));
-    const nu = view.lastElementChild;
-    if (!first) { requestAnimationFrame(() => requestAnimationFrame(() => { nu.classList.replace('enter', 'shown'); })); stage.classList.add('flash'); setTimeout(() => stage.classList.remove('flash'), 500); }
-    setTimeout(() => old.forEach((o) => o.remove()), first ? 0 : 560);
-  }
-  show(1, true);
-  $('a-prev').onclick = () => show(i - 1); $('a-next').onclick = () => show(i + 1);
-  [...$('a-pick').children].forEach((b, k) => { b.onclick = () => show(k); });
-  swipe(stage, (d) => show(i + d));
-}
-
-/* B: carousel */
-{
-  let i = 0;
-  $('b-track').innerHTML = P.map((p) => `<div class="pb-slide"><div class="screen"><div class="chrome"><div class="dots"><i></i><i></i><i></i></div><div class="url">${esc(p.url)}</div>${status(p)}</div><div class="view">${mediaHTML(p)}</div></div></div>`).join('');
-  $('b-info').innerHTML = P.map((p, k) => info(p, k === 0)).join('');
-  const slides = [...$('b-track').children];
-  function show(n) {
-    i = (n + N) % N;
+  const track = $('car-track'), pick = $('car-pick'), infoBox = $('car-info');
+  track.innerHTML = P.map((p) => `<div class="slide"><div class="screen"><div class="chrome"><div class="dots"><i></i><i></i><i></i></div><div class="url">${esc(p.url)}</div>${status(p)}</div><div class="view">${mediaHTML(p)}</div></div></div>`).join('');
+  pick.innerHTML = P.map((p, k) => `<button role="tab" aria-current="false">${esc(p.t)}</button>`).join('');
+  infoBox.innerHTML = P.map((p) => info(p, false)).join('');
+  const slides = [...track.children], chips = [...pick.children], infos = [...infoBox.children];
+  let i = 1, drag = null;
+  const wrap = (d) => { while (d > N / 2) d -= N; while (d < -N / 2) d += N; return d; };
+  function layout(pos) {
     slides.forEach((s, k) => {
-      let d = k - i; if (d > N / 2) d -= N; if (d < -N / 2) d += N;
-      const a = Math.abs(d);
-      s.style.transform = `translateX(calc(-50% + ${d * 62}%)) scale(${a ? .78 : 1}) rotateY(${d ? (d > 0 ? -18 : 18) : 0}deg)`;
-      s.style.opacity = a > 1 ? 0 : a ? .45 : 1; s.style.filter = a ? 'grayscale(.5) brightness(.7)' : 'none';
-      s.style.zIndex = 10 - a; s.style.pointerEvents = a > 1 ? 'none' : 'auto';
-      s.setAttribute('aria-hidden', a ? 'true' : 'false');
-      s.onclick = a === 1 ? () => show(k) : null;
+      const d = wrap(k - pos), a = Math.abs(d), c = Math.min(a, 1);
+      s.style.transform = `translateX(calc(-50% + ${d * 64}%)) scale(${1 - c * .2}) rotateY(${Math.max(-1, Math.min(1, -d)) * 16}deg)`;
+      s.style.opacity = a <= 1 ? 1 : Math.max(0, 1 - (a - 1) * 2);
+      s.style.zIndex = String(100 - Math.round(a * 10));
+      s.style.setProperty('--dim', String(c * .55));
     });
-    [...$('b-info').children].forEach((el, k) => el.classList.toggle('on', k === i));
-    $('b-count').textContent = `${i + 1} / ${N}`;
   }
-  show(1);
-  $('b-prev').onclick = () => show(i - 1); $('b-next').onclick = () => show(i + 1);
-  swipe($('b-track'), (d) => show(i + d));
-}
-
-/* C: monitor + list */
-{
-  let i = 0;
-  $('c-list').innerHTML = P.map((p, k) => `<button aria-current="${k === 0}"><span class="t">${esc(p.t)}</span>${status(p)}</button>`).join('');
-  function show(n) {
-    i = n; const p = P[i];
-    [...$('c-list').children].forEach((b, k) => b.setAttribute('aria-current', k === i));
-    $('c-url').textContent = p.url;
-    $('c-view').innerHTML = mediaHTML(p, 'tv');
-    $('c-info').innerHTML = info(p, true);
+  function go(n) {
+    i = ((n % N) + N) % N;
+    layout(i);
+    slides.forEach((s, k) => { s.setAttribute('aria-hidden', String(k !== i)); const v = s.querySelector('video'); if (v) { k === i && !reduce ? v.play().catch(() => {}) : v.pause(); } });
+    chips.forEach((b, k) => b.setAttribute('aria-current', String(k === i)));
+    chips[i].scrollIntoView({ block: 'nearest', inline: 'nearest' });
+    infos.forEach((el, k) => el.classList.toggle('on', k === i));
+    $('car-count').textContent = `${i + 1} / ${N}`;
   }
-  show(1);
-  [...$('c-list').children].forEach((b, k) => { b.onclick = () => show(k); });
+  const fitHeight = () => { track.style.height = slides[i].offsetHeight + 'px'; };   // track is exactly one screen tall
+  new ResizeObserver(fitHeight).observe(slides[0]);
+  go(i);
+  $('car-prev').onclick = () => go(i - 1);
+  $('car-next').onclick = () => go(i + 1);
+  chips.forEach((b, k) => { b.onclick = () => go(k); });
+  track.addEventListener('keydown', (e) => { if (e.key === 'ArrowLeft') { e.preventDefault(); go(i - 1); } if (e.key === 'ArrowRight') { e.preventDefault(); go(i + 1); } });
+  track.addEventListener('pointerdown', (e) => {
+    if (e.button !== 0) return;
+    drag = { x0: e.clientX, x: e.clientX, t: performance.now(), v: 0, w: slides[0].offsetWidth * .64, moved: false, target: e.target.closest('.slide') };
+    track.setPointerCapture(e.pointerId);
+  });
+  track.addEventListener('pointermove', (e) => {
+    if (!drag) return;
+    const now = performance.now(), dx = e.clientX - drag.x0;
+    drag.v = (e.clientX - drag.x) / Math.max(1, now - drag.t); drag.x = e.clientX; drag.t = now;
+    if (!drag.moved && Math.abs(dx) > 4) { drag.moved = true; track.classList.add('dragging'); }
+    if (drag.moved) layout(i - dx / drag.w);
+  });
+  const end = () => {
+    if (!drag) return;
+    const dx = drag.x - drag.x0, d = drag;
+    drag = null; track.classList.remove('dragging');
+    if (!d.moved) { const k = slides.indexOf(d.target); if (k >= 0 && k !== i) go(k); return; }   // a tap on a side screen brings it forward
+    const steps = Math.abs(dx) > d.w * .35 || Math.abs(d.v) > .45 ? Math.max(1, Math.round(Math.abs(dx) / d.w)) * -Math.sign(dx) : 0;
+    go(i + steps);
+  };
+  track.addEventListener('pointerup', end);
+  track.addEventListener('pointercancel', end);
 }
 
 /* LinkedIn icon from simple-icons isn't in the stack set: drawn path */
@@ -396,10 +358,10 @@ $('sw').innerHTML = [['bg', '#060807'], ['surface', '#0D110E'], ['line', '#2A352
 
 /* Copy + toast */
 const toast = $('toast'); let tt;
-$('copy').onclick = async () => {
+document.querySelectorAll('#copy,[data-copy]').forEach((btn) => btn.onclick = async () => {
   let msg = 'Email copied';
   try { await navigator.clipboard.writeText('ravinfredico1005@gmail.com'); } catch (e) { msg = 'Copy blocked here: ravinfredico1005@gmail.com'; }
   toast.textContent = msg; toast.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => toast.classList.remove('on'), 2200);
-};
+});
 }
 </script>
