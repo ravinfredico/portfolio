@@ -39,3 +39,14 @@ and review).
 
 Next.js App Router + React + TypeScript, React Three Fiber for the particles, GSAP + Motion, Tailwind.
 Self-hosted on a VPS (Docker, or Node + Nginx).
+
+## Project media
+
+Every card shows a real capture of the project running locally (`scripts/capture_projects.js`, then
+`prototype/tools/make_media.py`). Notes:
+- Agent Orchestra: a 12 s loop from its demo-mode video (scripted run, no model calls).
+- Kasatria: the real Three.js engine. Its Google Sheet is private, so the capture uses fake sample rows,
+  and the card says "Sample data".
+- TEDD and IHSG: TEDD shows its sign-in screen (the inbox needs Google sign-in and the ML services);
+  IHSG shows its dashboard before any pipeline run. Better captures need Ravin's own runs.
+- AgentCX: no screenshot until Aivion agrees (it's a client platform).

@@ -72,7 +72,9 @@ Each animation has one purpose. Frequent interactions get almost none.
 | M5 | Text decode on name and role | Delight on first visit | Load once; also on hover over the name (desktop) | Characters cycle through `A–Z 0–9 / _` and resolve left to right | Linear per character, 28ms per frame | 900ms | Off | Load only |
 | M6 | Cursor spotlight on grid | Shows the page responds to the pointer | Pointer move, desktop, hero and contact grounds only | `background` radial mask position via `transform` on a fixed layer | Lerp 0.12 per frame | Continuous | Off | Off (no hover) |
 | M7 | Projects pinned horizontal scroll | Spatial: a row of work you move along | Scroll through `#projects`, ≥1024 | `transform: translateX` on the track | `none` (scrubbed), scrub 0.8 | Tied to scroll | Vertical list | Vertical list |
-| M8 | Project card hover reveal | Shows more without a click | Hover or focus on the card | Details layer `clip-path: inset(100% 0 0 0 → 0)`; card border colour | `--ease-out` | 240ms in, 160ms out | Instant show/hide, no clip | Details always visible |
+| M8 | Project card hover reveal | Shows more without a click | Hover or focus on the card | Highlights panel slides up over the screenshot: `clip-path: inset(100% 0 0 0 → 0)`, `opacity`, `translateY(6px → 0)`; card border colour | `--ease-out` | 240ms in, 160ms out | Instant show/hide, no clip | Details always visible |
+| M8b | Project screenshot zoom | Shows the card is live and clickable | Hover on the card | `transform: scale(1.025)` inside the clipped frame | `--ease-out` | 400ms | Off | Off |
+| M8c | Demo loop (Agent Orchestra) | Explanation: shows the product working | Card is 35% on screen | Video play/pause | — | 12s loop | Poster image only | Same |
 | M9 | Section reveal | Prevents a jarring change on fast scroll | Section enters 80% of the viewport, once | `opacity` .001→1, `translateY(16px→0)`, 50ms stagger per container | `--ease-out` | 600ms | Opacity only, 200ms | Same |
 | M10 | Stack bento | Spatial order of the stack | Enter, once | Cells stagger in from the formation the particles left | `--ease-out` | 500ms, 40ms stagger | Opacity only | Same |
 | M11 | Email copied toast | Feedback | Click "Copy email" | `transform: translateY(100%→0)`, `opacity`; leaves the way it entered | `--ease-drawer` | 400ms in, 2.2s hold, 300ms out | Opacity only | Same |
@@ -103,6 +105,6 @@ What's ruled out: cursor tilt or parallax on the face, a scroll-linked marquee, 
 - **Button:** primary (accent fill, `--accent-ink` text), secondary (border). 44px minimum height.
   Press M12.
 - **Tag:** mono 12px, border `--line`, radius 999px. `Placeholder` tags use a dashed `--warn` border.
-- **Project card:** surface, 14px radius, title, meta line (role · dates or "Personal"), blurb, tags,
+- **Project card:** surface, 14px radius, a 16:10 screenshot frame (real captures, see README), title, meta line (role · dates or "Personal"), blurb, tags,
   links (Code / Live / Private repo). Hover M8 reveals highlights.
 - **Toast:** bottom centre, `--surface-2`, `role="status"`.

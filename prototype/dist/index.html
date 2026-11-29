@@ -125,13 +125,20 @@ h3{font:600 24px/1.15 var(--f-head);letter-spacing:-.02em}
 /* Projects (M7 horizontal track, M8 hover reveal) */
 .projects{position:relative;border-top:1px solid var(--line)}
 .projects-pin{padding:var(--sec) 0 64px}
+.is-motion.is-desktop .projects-pin{padding:104px 0 40px;min-height:100vh}
 .projects-head{display:flex;justify-content:space-between;align-items:baseline;gap:24px;margin-bottom:40px}
 .projects-count{font:400 13px/1 var(--f-mono);color:var(--text-3)}
 .track-viewport{overflow:hidden}
 .track{display:flex;gap:20px;padding:0 var(--gutter);padding-left:max(var(--gutter),calc((100vw - var(--maxw))/2));will-change:transform}
-.card{position:relative;flex:0 0 400px;display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-card);padding:28px;
+.card{position:relative;flex:0 0 420px;display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-card);padding:28px;
   transition:border-color var(--dur-hover) ease,background-color var(--dur-hover) ease}
 .card:first-child{flex-basis:480px}
+.shot{position:relative;margin:-12px -12px 22px;aspect-ratio:16/10;border-radius:10px;overflow:hidden;background:var(--bg);border:1px solid var(--line)}
+.shot img,.shot video{display:block;width:100%;height:100%;object-fit:cover;transition:transform 400ms var(--ease-out)}
+.shot-empty{display:flex;align-items:center;justify-content:center;border-style:dashed}
+.shot-tag{position:absolute;left:10px;top:10px;font:500 12px/1 var(--f-mono);padding:6px 8px;border-radius:6px;background:rgba(6,8,7,.82);color:var(--text-2);border:1px solid var(--line-strong)}
+@media (hover:hover) and (pointer:fine){.card:hover .shot img,.card:hover .shot video{transform:scale(1.025)}}
+@media (prefers-reduced-motion:reduce){.shot img,.shot video{transition:none}.card:hover .shot img{transform:none}}
 .card .meta{font:400 12px/1.4 var(--f-mono);color:var(--text-3);letter-spacing:.02em}
 .card h3{margin-top:14px}
 .card .blurb{margin-top:12px;color:var(--text-2);font-size:15px;line-height:1.6}
@@ -154,7 +161,10 @@ h3{font:600 24px/1.15 var(--f-head);letter-spacing:-.02em}
 /* Desktop with motion: horizontal track, hover reveal */
 .is-motion.is-desktop .desk-only{display:inline}
 @media (hover:hover) and (pointer:fine){
-  .is-motion .card .reveal-layer{clip-path:inset(0 0 100% 0);opacity:0;transform:translateY(-6px);
+  /* highlights slide over the screenshot instead of reserving space under it */
+  .is-motion .card .reveal-layer{position:absolute;top:16px;left:16px;right:16px;aspect-ratio:16/10;margin:0;padding:24px;border:0;border-radius:10px;
+    display:flex;flex-direction:column;justify-content:flex-end;background:linear-gradient(to top,rgba(6,8,7,.96) 55%,rgba(6,8,7,.72));z-index:1;
+    clip-path:inset(100% 0 0 0);opacity:0;transform:translateY(6px);
     transition:clip-path 160ms var(--ease-out),opacity 160ms var(--ease-out),transform 160ms var(--ease-out)}
   .is-motion .card:hover .reveal-layer,.is-motion .card:focus-within .reveal-layer{clip-path:inset(0 0 0 0);opacity:1;transform:none;transition-duration:var(--dur-ui)}
   .card:hover,.card:focus-within{border-color:var(--line-strong);background:var(--surface-2)}
@@ -165,6 +175,9 @@ html:not(.is-desktop) .card,.is-static .card{min-height:0}
 html:not(.is-desktop) .progress,.is-static .progress{display:none}
 @media (max-width:767px){html:not(.is-desktop) .track,.is-static .track{grid-template-columns:1fr}.card{padding:22px}}
 .is-static.is-desktop .track{grid-template-columns:repeat(3,minmax(0,1fr))}
+.is-motion.is-desktop .projects-head{margin-bottom:28px}
+.is-motion.is-desktop .card .blurb{font-size:14.5px}
+.is-motion.is-desktop .progress{margin-top:28px}
 
 /* Experience */
 .xp{display:grid;grid-template-columns:260px 1fr;gap:40px;margin-top:56px}
@@ -291,7 +304,7 @@ html:not(.is-desktop) .progress,.is-static .progress{display:none}
         <div class="about-copy" data-reveal>
           <h2 id="about-h">From analysis to shipped agents</h2>
           <p>I study Computer Science with a specialisation in AI and a minor in Fintech at Taylor's University, Malaysia. My internship began on the analysis side, mapping a client's warehouse workflows and writing requirements, and ended with me building the platform they fed into.</p>
-          <p>I like agents that are safe to run for real: human approval for risky actions, audit trails, and test suites that catch what a green build can hide.</p>
+          <p>On AgentCX, every AI agent ran under graduated autonomy: high-risk actions queued for human approval, a QC gate screened every draft before sending, and each agent action was audit-trailed.</p>
           <dl class="facts">
             <div><dt>CGPA</dt><dd>3.56 / 4.00</dd></div>
             <div><dt>Dean's List</dt><dd>5 semesters</dd></div>
@@ -311,6 +324,7 @@ html:not(.is-desktop) .progress,.is-static .progress{display:none}
       <div class="track-viewport">
         <ol class="track" id="track">
           <li class="card" id="p-agentcx" data-slug="agentcx">
+            <figure class="shot shot-empty"><span class="ph">Placeholder: screenshot needs Aivion's OK</span></figure>
             <div class="card-top">
               <p class="meta">Aivion Technologies · Jun–Aug 2026</p>
               <h3>AgentCX</h3>
@@ -329,6 +343,7 @@ html:not(.is-desktop) .progress,.is-static .progress{display:none}
             </div>
           </li>
           <li class="card" id="p-agent-orchestra" data-slug="agent-orchestra">
+            <figure class="shot"><video muted loop playsinline preload="none" poster="media/agent-orchestra.webp" data-autoplay aria-label="Demo: the orchestrator plans a task and creates its own agents"><source src="media/agent-orchestra.mp4" type="video/mp4"></video></figure>
             <div class="card-top">
               <p class="meta">Personal project</p>
               <h3>Agent Orchestra</h3>
@@ -347,6 +362,7 @@ html:not(.is-desktop) .progress,.is-static .progress{display:none}
             </div>
           </li>
           <li class="card" id="p-scribe" data-slug="scribe-and-critic">
+            <figure class="shot"><img src="media/scribe-and-critic.webp" alt="Scribe &amp; Critic meeting screen: live transcript, minutes and critic panels" width="1280" height="800" loading="lazy" decoding="async"></figure>
             <div class="card-top">
               <p class="meta">Jun–Jul 2026</p>
               <h3>Scribe &amp; Critic</h3>
@@ -365,8 +381,9 @@ html:not(.is-desktop) .progress,.is-static .progress{display:none}
             </div>
           </li>
           <li class="card" id="p-tedd" data-slug="tedd">
+            <figure class="shot"><img src="media/tedd.webp" alt="TEDD sign-in screen with the T.E.D.D. logo" width="1280" height="800" loading="lazy" decoding="async"></figure>
             <div class="card-top">
-              <p class="meta">Final-year capstone · Dec 2025–Apr 2026</p>
+              <p class="meta">Final-year capstone (team) · Dec 2025–Apr 2026</p>
               <h3>TEDD</h3>
               <p class="blurb">The Email Dangers Detector. A hybrid phishing detector that fuses a fine-tuned BERT text model with XGBoost over URL features, reaching ~80% accuracy on a 60,000+ email Kaggle dataset.</p>
             </div>
@@ -378,10 +395,11 @@ html:not(.is-desktop) .progress,.is-static .progress{display:none}
             </div>
             <div class="card-foot">
               <ul class="tags"><li>PyTorch</li><li>BERT</li><li>XGBoost</li><li>Hugging Face</li></ul>
-              <p class="links"><a href="https://github.com/rraif/TEDD-capstone" target="_blank" rel="noopener">Code ↗</a> <span class="ph">Placeholder: confirm link</span></p>
+              <p class="links"><a href="https://github.com/rraif/TEDD-capstone" target="_blank" rel="noopener">Code ↗</a></p>
             </div>
           </li>
           <li class="card" id="p-ihsg" data-slug="ihsg-smart-system">
+            <figure class="shot"><img src="media/ihsg-smart-system.webp" alt="IHSG Analyzer dashboard with signals, candidates and logs panels" width="1280" height="800" loading="lazy" decoding="async"></figure>
             <div class="card-top">
               <p class="meta">Personal project</p>
               <h3>IHSG Smart System</h3>
@@ -400,6 +418,7 @@ html:not(.is-desktop) .progress,.is-static .progress{display:none}
             </div>
           </li>
           <li class="card" id="p-signify" data-slug="signify">
+            <figure class="shot"><img src="media/signify.webp" alt="Signify forum screen on a phone: popular sign-language topics and posts" width="1280" height="800" loading="lazy" decoding="async"></figure>
             <div class="card-top">
               <p class="meta">Nov 2025–Jan 2026</p>
               <h3>Signify</h3>
@@ -417,6 +436,7 @@ html:not(.is-desktop) .progress,.is-static .progress{display:none}
             </div>
           </li>
           <li class="card" id="p-komando" data-slug="komando-45-web">
+            <figure class="shot"><img src="media/komando-45-web.webp" alt="Komando'45 website hero: the society's group photo with the site title" width="1280" height="800" loading="lazy" decoding="async"></figure>
             <div class="card-top">
               <p class="meta">Komando'45 student society</p>
               <h3>Komando'45 website</h3>
@@ -434,6 +454,7 @@ html:not(.is-desktop) .progress,.is-static .progress{display:none}
             </div>
           </li>
           <li class="card" id="p-jklkredit" data-slug="jklkredit">
+            <figure class="shot"><img src="media/jklkredit.webp" alt="Berkas Kredit JKL approvals screen for a marketing supervisor, with status counts" width="1280" height="800" loading="lazy" decoding="async"></figure>
             <div class="card-top">
               <p class="meta">Coding test · 2025 past paper</p>
               <h3>Berkas Kredit JKL</h3>
@@ -448,18 +469,19 @@ html:not(.is-desktop) .progress,.is-static .progress{display:none}
             </div>
             <div class="card-foot">
               <ul class="tags"><li>PHP 8</li><li>PDO</li><li>MySQL</li></ul>
-              <p class="links"><a href="https://github.com/ravinfredico/jklkredit" target="_blank" rel="noopener">Code ↗</a> <span class="ph">Placeholder: OK to show?</span></p>
+              <p class="links"><a href="https://github.com/ravinfredico/jklkredit" target="_blank" rel="noopener">Code ↗</a></p>
             </div>
           </li>
           <li class="card" id="p-kasatria" data-slug="kasatria">
+            <figure class="shot"><img src="media/kasatria.webp" alt="Kasatria 3D helix of data cards rendered with Three.js" width="1280" height="800" loading="lazy" decoding="async"><span class="shot-tag">Sample data</span></figure>
             <div class="card-top">
               <p class="meta">Three.js</p>
               <h3>Kasatria</h3>
-              <p class="blurb"><span class="ph">Placeholder</span> Data from Google Sheets shown in 3D as a table, a grid and a helix, behind a Google sign-in. Purpose to be confirmed by Ravin.</p>
+              <p class="blurb">3D data visualisation with Three.js. Rows from a Google Sheet become cards you can arrange as a table, sphere, helix, grid or pyramid, behind a Google sign-in.</p>
             </div>
             <div class="reveal-layer">
               <ul class="hl">
-                <li>Three.js layouts: table, grid, helix</li>
+                <li>Five Three.js layouts with animated transitions</li>
                 <li>Google Sheets API with OAuth sign-in</li>
               </ul>
             </div>
@@ -951,6 +973,12 @@ window.ICONS = {"python":{"name":"Python","path":"M14.25.18l.9.2.73.26.59.3.45.3
       if (p < 1) requestAnimationFrame(tick);
       else { slots.forEach((s, i) => { if (finalName[i] !== ' ') s.textContent = finalName[i]; }); decoding = false; }
     })(start);
+  }
+
+  /* Demo videos: play only while on screen, never under reduced motion (poster stays) */
+  if (!reduce) {
+    const vio = new IntersectionObserver((es) => es.forEach((e) => { e.isIntersecting ? e.target.play().catch(() => {}) : e.target.pause(); }), { threshold: 0.35 });
+    document.querySelectorAll('video[data-autoplay]').forEach((v) => { v.preload = 'auto'; vio.observe(v); });
   }
 
   /* Static mode: draw the face once and stop */

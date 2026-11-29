@@ -51,10 +51,11 @@ def main():
         return "\n".join(parts)
 
     html = re.sub(r"<!-- build:inline -->(.*?)<!-- /build:inline -->", inline_block, html, flags=re.S)
-    html = html.replace("../assets/Ravin_Fredico_CV.pdf", "Ravin_Fredico_CV.pdf")
+    html = html.replace("../assets/Ravin_Fredico_CV.pdf", "Ravin_Fredico_CV.pdf").replace("../media/", "media/")
     DIST.mkdir(exist_ok=True)
     (DIST / "index.html").write_text(html)
     shutil.copy(ROOT / "assets/Ravin_Fredico_CV.pdf", DIST / "Ravin_Fredico_CV.pdf")
+    shutil.copytree(ROOT / "media", DIST / "media", dirs_exist_ok=True)   # project screenshots and demo loop
     print(f"dist/index.html {len(html) / 1024:.0f} KB")
 
 

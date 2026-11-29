@@ -49,3 +49,11 @@ Run note: Assessment A (the design review) ran in this session rather than as a 
 1. The About line "I like agents that are safe to run for real…" is a framing of CV facts (approval
    queues, audit trails, offline tests). Keep it, or stick strictly to CV wording?
 2. Is "graduate" right for now, or should it say "final-year" until Feb 2027?
+
+## Round 2 (2026-11-29): project screenshots
+
+- Every project card now has a 16:10 frame with a real capture; Agent Orchestra plays a demo loop.
+- Cards grew taller than the screen, so the hover highlights now slide over the screenshot instead of
+  reserving space; the pinned track fits in 1440×900 again.
+- Ravin's answers applied: Kasatria blurb, jklkredit and TEDD shown, About line uses CV wording only,
+  "graduate" kept.

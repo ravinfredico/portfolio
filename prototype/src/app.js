@@ -84,6 +84,12 @@
     })(start);
   }
 
+  /* Demo videos: play only while on screen, never under reduced motion (poster stays) */
+  if (!reduce) {
+    const vio = new IntersectionObserver((es) => es.forEach((e) => { e.isIntersecting ? e.target.play().catch(() => {}) : e.target.pause(); }), { threshold: 0.35 });
+    document.querySelectorAll('video[data-autoplay]').forEach((v) => { v.preload = 'auto'; vio.observe(v); });
+  }
+
   /* Static mode: draw the face once and stop */
   const faceStatic = document.getElementById('static-face');
   const particlesCanvas = document.getElementById('particles');
