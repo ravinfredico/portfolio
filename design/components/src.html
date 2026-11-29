@@ -125,6 +125,43 @@ h3{font:600 20px/1.2 var(--f-head);letter-spacing:-.02em}
 .contactp h4{margin:0;font:600 clamp(36px,5vw,56px)/1.05 var(--f-head);letter-spacing:-.03em}
 .contactp p{margin-top:12px;color:var(--text-2)}
 .contactp .row{margin-top:24px}
+
+/* GitHub panel */
+.ghp{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:16px;margin-top:28px}
+@media (max-width:900px){.ghp{grid-template-columns:1fr}}
+.statcard{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:24px;display:flex;flex-direction:column;gap:18px}
+.statcard .big{font:600 clamp(48px,6vw,64px)/1 var(--f-head);letter-spacing:-.035em}
+.statcard .big small{font-size:.38em;color:var(--text-2);letter-spacing:0;margin-left:6px}
+.statrow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;border-top:1px solid var(--line);padding-top:16px}
+.statrow b{display:block;font:500 20px/1.2 var(--f-head)}.statrow span{font-size:13px;color:var(--text-3)}
+.heat{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:24px;min-width:0}
+.heat-head{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:baseline}
+.heat-scroll{overflow-x:auto;margin-top:16px;padding-bottom:4px}
+.cal{display:grid;grid-auto-flow:column;grid-template-rows:repeat(7,11px);gap:3px;width:max-content}
+.cal i{width:11px;height:11px;border-radius:2px;background:#151b17}
+.cal i[data-l="1"]{background:#14532d}.cal i[data-l="2"]{background:#15803d}.cal i[data-l="3"]{background:#22c55e}.cal i[data-l="4"]{background:#4ADE80}
+.feed{margin-top:20px;border-top:1px solid var(--line)}
+.feed li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;padding:12px 0;border-bottom:1px solid var(--line)}
+.feed .msg{font-size:14px}.feed .repo{font:400 12px/1.4 var(--f-mono);color:var(--text-3)}.feed time{font:400 12px/1.4 var(--f-mono);color:var(--text-3);grid-row:1/span 2;grid-column:2;align-self:center}
+
+/* Case study */
+.cs{margin-top:28px;background:var(--surface);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.cs-hero{padding:clamp(24px,4vw,48px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,48px);align-items:center;border-bottom:1px solid var(--line)}
+@media (max-width:860px){.cs-hero{grid-template-columns:1fr}}
+.cs-hero h4{margin:10px 0 0;font:600 clamp(36px,5vw,56px)/1.02 var(--f-head);letter-spacing:-.035em}
+.cs-hero p{margin-top:14px;color:var(--text-2);max-width:52ch}
+.cs-meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:16px;margin-top:24px}
+.cs-meta dt{font-size:12px;color:var(--text-3)}.cs-meta dd{margin:4px 0 0;font-size:14px}
+.cs-body{padding:clamp(24px,4vw,48px);display:grid;grid-template-columns:200px minmax(0,1fr);gap:24px 48px}
+@media (max-width:860px){.cs-body{grid-template-columns:1fr}}
+.cs-body h5{margin:0;font:600 18px/1.3 var(--f-head)}
+.cs-body .txt p,.cs-body .txt li{color:var(--text-2);max-width:68ch}.cs-body .txt li+li{margin-top:8px}.cs-body .txt ul{list-style:disc;padding-left:18px}
+.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px}
+.nums div{border:1px solid var(--line);border-radius:12px;padding:16px}.nums b{display:block;font:600 28px/1 var(--f-head);letter-spacing:-.02em}.nums span{display:block;margin-top:6px;font-size:13px;color:var(--text-3)}
+.flow{position:relative;min-height:240px}
+.flow svg{width:100%;height:auto;display:block}
+.ph-box{border:1px dashed var(--warn);border-radius:12px;padding:16px;color:var(--text-2)}
+.ph-box b{color:var(--warn);font:500 12px/1 var(--f-mono)}
 /* Toast */
 .email{display:inline-flex;align-items:center;gap:14px;min-height:48px;padding:0 8px 0 16px;border:1px solid var(--line-strong);border-radius:10px;background:var(--surface);cursor:pointer;color:var(--text);transition:transform 200ms var(--ease-out)}
 .email:active{transform:scale(.97);transition-duration:140ms}
@@ -160,6 +197,80 @@ h3{font:600 20px/1.2 var(--f-head);letter-spacing:-.02em}
       </div>
       <div class="car-info" id="car-info"></div>
     </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="in">
+    <h2>GitHub panel</h2>
+    <p class="lede">Real data, snapshot taken 29 Nov 2026: only commits you authored. AgentCX is a private company repo, so its numbers come from your CV until you turn on private contributions on GitHub. In the real site this refreshes hourly.</p>
+    <div class="ghp">
+      <div class="statcard">
+        <p class="pmeta">AgentCX · Aivion Technologies · Jun–Aug 2026</p>
+        <div class="big">473<small>of 556 commits</small></div>
+        <p style="color:var(--text-2);font-size:15px">Primary developer of a multi-tenant AI-agent platform, in seven weeks.</p>
+        <div class="statrow"><div><b>~150</b><span>pull requests</span></div><div><b>1,657</b><span>automated tests</span></div><div><b>85%</b><span>of all commits</span></div></div>
+      </div>
+      <div class="heat">
+        <div class="heat-head"><h3 id="gh-total"></h3><a class="btn btn-sm" href="https://github.com/ravinfredico" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="gh"/></svg>github.com/ravinfredico</a></div>
+        <div class="heat-scroll"><div class="cal" id="gh-cal" role="img" aria-label="Commit calendar for the last 12 months"></div></div>
+        <ul class="feed" id="gh-feed"></ul>
+      </div>
+    </div>
+    <p class="note">The calendar is mostly empty for now because most of your 2026 work was AgentCX. Once private contributions count, Jun–Aug fills in (numbers only, no repo names).</p>
+  </div>
+</section>
+
+<section class="band">
+  <div class="in">
+    <h2>Case study page (template)</h2>
+    <p class="lede">One page per top project: AgentCX, Agent Orchestra, TEDD. Opened from a "Read the case study" link on its carousel slide. Example below uses only facts from your CV; the amber box is for you to write.</p>
+    <article class="cs">
+      <div class="cs-hero">
+        <div>
+          <p class="pmeta">Case study · Aivion Technologies · Jun–Aug 2026</p>
+          <h4>AgentCX</h4>
+          <p>A multi-tenant platform where AI agents handle customer operations: CRM, a customer data platform, an omnichannel inbox and a bulk file loader. Now in client UAT.</p>
+          <dl class="cs-meta"><div><dt>Role</dt><dd>Primary developer (85% of commits)</dd></div><div><dt>Stack</dt><dd>PHP 8.3, Laravel, MySQL</dd></div><div><dt>AI</dt><dd>OpenRouter, Gemini, OpenAI</dd></div><div><dt>Status</dt><dd>Client UAT</dd></div></dl>
+        </div>
+        <div class="screen"><div class="chrome"><div class="dots"><i></i><i></i><i></i></div><div class="url">agentcx · client platform</div><span class="status"><i></i>Private</span></div><div class="view"><div class="ph">Screenshot coming once Aivion approves</div></div></div>
+      </div>
+      <div class="cs-body">
+        <h5>The problem</h5>
+        <div class="txt"><p>The client's support team answers customers across Facebook, Instagram, TikTok, LINE, Lazada and Shopee. AI agents could draft and send replies, but some actions, like large refunds or cancelling after shipping, are too risky to automate fully.</p></div>
+        <h5>How it works</h5>
+        <div class="txt flow"><svg viewBox="0 0 760 230" role="img" aria-label="Messages from six channels go to one inbox, an AI agent drafts a reply with tools, a QC gate checks it, high-risk actions wait for human approval, then the reply is sent and audit-trailed.">
+          <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#4ADE80"/></marker></defs>
+          <g font-family="Inter,system-ui" font-size="13" fill="#E6ECE7">
+            <rect x="0" y="66" width="140" height="98" rx="12" fill="#131915" stroke="#2A352D"/><text x="70" y="102" text-anchor="middle" font-weight="600">6 channels</text><text x="70" y="122" text-anchor="middle" fill="#97A29A" font-size="11.5">FB · IG · TikTok</text><text x="70" y="140" text-anchor="middle" fill="#97A29A" font-size="11.5">LINE · Lazada</text><text x="70" y="156" text-anchor="middle" fill="#97A29A" font-size="11.5">Shopee</text>
+            <rect x="165" y="85" width="110" height="60" rx="12" fill="#131915" stroke="#2A352D"/><text x="220" y="120" text-anchor="middle" font-weight="600">Inbox</text>
+            <rect x="310" y="70" width="140" height="90" rx="12" fill="#0f2418" stroke="#4ADE80"/><text x="380" y="108" text-anchor="middle" font-weight="600">AI agent</text><text x="380" y="128" text-anchor="middle" fill="#97A29A" font-size="12">tool-calling loop</text>
+            <rect x="485" y="85" width="100" height="60" rx="12" fill="#131915" stroke="#2A352D"/><text x="535" y="120" text-anchor="middle" font-weight="600">QC gate</text>
+            <rect x="620" y="85" width="140" height="60" rx="12" fill="#131915" stroke="#2A352D"/><text x="690" y="113" text-anchor="middle" font-weight="600">Send</text><text x="690" y="131" text-anchor="middle" fill="#97A29A" font-size="12">audit-trailed</text>
+            <rect x="460" y="180" width="150" height="46" rx="12" fill="#1f1a0e" stroke="#E9B44C"/><text x="535" y="208" text-anchor="middle" font-weight="600" fill="#E9B44C">Human approval</text>
+            <text x="440" y="56" text-anchor="middle" fill="#808C84" font-size="12">high-risk: large refunds, cancel after ship, legal</text>
+          </g>
+          <g stroke="#4ADE80" stroke-width="1.6" fill="none" marker-end="url(#ar)"><path d="M140 115H163"/><path d="M275 115H308"/><path d="M450 115H483"/><path d="M585 115H618"/><path d="M420 160C430 195 440 203 458 203"/><path d="M610 203C640 203 680 190 690 147"/></g>
+        </svg></div>
+        <h5>What I built</h5>
+        <div class="txt"><ul>
+          <li>One native tool-calling loop for every support agent, under graduated autonomy: high-risk actions queue for human approval and every agent action is audit-trailed.</li>
+          <li>The customer data platform's backbone: a typed identity-resolution graph with merge audit, an indexed event spine with retroactive reattribution, RFM segmentation and an AND/OR segment builder (22 fields, 18 operators).</li>
+          <li>A multi-trigger workflow engine with a visual builder and AI prompt-to-workflow.</li>
+          <li>A bulk loader that re-imports the client's real 1,687-row file with zero duplicates.</li>
+        </ul></div>
+        <h5>Results</h5>
+        <div class="nums"><div><b>473 / 556</b><span>commits (85%)</span></div><div><b>~150</b><span>pull requests in seven weeks</span></div><div><b>1,657</b><span>automated tests, 11,800+ assertions</span></div><div><b>0</b><span>duplicates on the 1,687-row re-import</span></div></div>
+        <h5>Decisions</h5>
+        <div class="txt"><ul>
+          <li>Every merge verified by an automated test suite pinned fully offline from live AI providers.</li>
+          <li>Hardened against failures a green test suite can hide, including a gateway bug that silently disabled live AI.</li>
+          <li>Spec first: day-zero blueprints and build plans, then implementation with Claude Code.</li>
+        </ul></div>
+        <h5>What I'd do differently</h5>
+        <div class="ph-box"><b>FOR RAVIN TO WRITE</b><p style="margin-top:8px">One or two honest sentences. Recruiters read this part closely; I won't invent it.</p></div>
+      </div>
+    </article>
   </div>
 </section>
 
@@ -360,6 +471,21 @@ const swipe = (el, fn) => { let x0 = null; el.addEventListener('pointerdown', (e
   track.addEventListener('pointercancel', end);
 }
 
+
+/* GitHub panel (snapshot; the real site refreshes hourly from the GitHub API) */
+{
+  const GH = {"days": {"2026-02-10": 1, "2026-01-31": 7, "2026-01-26": 1, "2026-01-21": 3, "2026-02-05": 3, "2026-02-04": 1, "2026-01-30": 2, "2026-01-29": 1, "2025-12-10": 1, "2026-11-23": 1, "2026-10-21": 2, "2026-09-08": 1, "2026-03-08": 1, "2026-03-07": 1, "2026-02-25": 1, "2026-02-11": 1, "2026-01-18": 1, "2026-08-05": 10, "2026-08-03": 8, "2026-08-02": 12}, "feed": [{"repo": "scribe-and-critic", "date": "2026-11-23", "msg": "Initial release v0.0.0: Scribe & Critic live meeting assistant"}, {"repo": "jklkredit", "date": "2026-10-21", "msg": "Make the app deployable on Vercel"}, {"repo": "jklkredit", "date": "2026-10-21", "msg": "Berkas Kredit JKL: credit application workflow app"}, {"repo": "TEDD-capstone", "date": "2026-09-08", "msg": "fix: include devDependencies in Docker build to resolve tailwindcss/vite missing error"}], "snapshot": "2026-11-29", "total": 59};
+  const end = new Date(GH.snapshot + 'T00:00:00'); const start = new Date(end); start.setDate(start.getDate() - 7 * 52 - end.getDay());
+  const cells = []; let total = 0;
+  for (let d = new Date(start); d <= end; d.setDate(d.getDate() + 1)) {
+    const k = d.toISOString().slice(0, 10), n = GH.days[k] || 0; total += n;
+    const l = n === 0 ? 0 : n < 2 ? 1 : n < 4 ? 2 : n < 7 ? 3 : 4;
+    cells.push(`<i data-l="${l}" title="${n} commit${n === 1 ? '' : 's'} on ${k}"></i>`);
+  }
+  $('gh-cal').innerHTML = cells.join('');
+  $('gh-total').textContent = `${total} commits in the last year`;
+  $('gh-feed').innerHTML = GH.feed.map((f) => `<li><span class="msg">${esc(f.msg)}</span><span class="repo">${esc(f.repo)}</span><time datetime="${f.date}">${new Date(f.date + 'T00:00:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'short' })}</time></li>`).join('');
+}
 /* LinkedIn icon from simple-icons isn't in the stack set: drawn path */
 const LI = 'M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z';
 document.querySelectorAll('#li-path,.li').forEach((p) => p.setAttribute('d', LI));

@@ -10,7 +10,9 @@ until the design is approved.
 | `prototype/dist/index.html` | The self-contained prototype (Three.js, GSAP, Lenis, fonts and portrait inlined) + `media/` beside it |
 | `prototype/src/` | Prototype source: `index.html`, `styles.css`, `app.js` (motion, carousel), `particles.js` (brain → face → stack), `projects.js` (project data), `icons.js` (generated) |
 | `design/components/` | The component sheet (carousel, status lights, chips) built and approved before porting |
-| `prototype/build.py` | Inlines everything into `dist/index.html` |
+| `prototype/build.py` | Inlines everything into `dist/index.html` and `dist/case/*.html`; copies media, share image, CV (if present) |
+| `prototype/tools/make_cases.py` | Generates the case-study pages (AgentCX, Agent Orchestra, TEDD) from one template |
+| `prototype/src/github.js` | GitHub snapshot (Ravin's own commits); phase 2 fetches it hourly from the GitHub API |
 | `prototype/tools/prep_assets.py` | Regenerates `icons.js` (Simple Icons) and the self-hosted fonts |
 | `PRODUCT.md` | Product record (Impeccable init) |
 | `DESIGN.md` | Design tokens and the full motion spec |
@@ -57,3 +59,15 @@ Every card shows a real capture of the project running locally (`scripts/capture
 
 The CV holds a phone number, so it is never committed. Put it at `prototype/assets/private/Ravin_Fredico_CV.pdf`
 (gitignored); `build.py` copies it into `dist/` when present. Copy it to the VPS separately at deploy.
+
+## GitHub panel
+
+`src/github.js` is a snapshot of commits Ravin authored (from git history; AI-authored and portfolio commits are
+excluded). Phase 2: a server route fetches the contribution calendar from the GitHub GraphQL API hourly with a
+read-only token kept on the VPS. Turn on GitHub → Settings → Public profile → "Include private contributions" so
+AgentCX work counts (numbers only).
+
+## Phase 2 checklist from the research
+- Self-hosted analytics (Umami or Plausible) on the VPS.
+- Absolute `og:image` and canonical URL once the domain is known; sitemap.xml, robots.txt, 404 page.
+- Load the 3D after first paint with the still face as the first image; Lighthouse 90+.

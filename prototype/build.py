@@ -32,9 +32,8 @@ def font_css():
     return "\n".join(out)
 
 
-def main():
-    html = (SRC / "index.html").read_text()
-
+def inline_page(html, base):
+    """Inline the build:inline blocks of one page; paths are relative to `base`."""
     def inline_block(m):
         parts = []
         for tag in re.findall(r"<(?:link|script)[^>]+>", m.group(1)):
@@ -42,15 +41,19 @@ def main():
             if ref.endswith("fonts.css"):
                 parts.append(f"<style>{font_css()}</style>")
             elif ref.endswith(".css"):
-                parts.append(f"<style>{(SRC / ref).read_text()}</style>")
+                parts.append(f"<style>{(base / ref).read_text()}</style>")
             else:
-                js = (SRC / ref).resolve().read_text()
+                js = (base / ref).resolve().read_text()
                 if ref == "particles.js":
                     js = js.replace("'../assets/portrait.jpg'", "'data:image/jpeg;base64," + b64(ROOT / "assets/portrait.jpg") + "'")
                 parts.append("<script>" + js.replace("</script", "<\\/script") + "</script>")
         return "\n".join(parts)
 
-    html = re.sub(r"<!-- build:inline -->(.*?)<!-- /build:inline -->", inline_block, html, flags=re.S)
+    return re.sub(r"<!-- build:inline -->(.*?)<!-- /build:inline -->", inline_block, html, flags=re.S)
+
+
+def main():
+    html = inline_page((SRC / "index.html").read_text(), SRC)
     html = html.replace("../media/", "media/").replace("../assets/private/Ravin_Fredico_CV.pdf", "Ravin_Fredico_CV.pdf")
     DIST.mkdir(exist_ok=True)
     (DIST / "index.html").write_text(html)
@@ -62,7 +65,14 @@ def main():
         shutil.copy(cv, DIST / "Ravin_Fredico_CV.pdf")
     else:
         print("note: assets/private/Ravin_Fredico_CV.pdf missing; the Download CV links will 404")
-    print(f"dist/index.html {len(html) / 1024:.0f} KB")
+    # case-study pages (dist/case/<slug>.html) and the share image
+    (DIST / "case").mkdir(exist_ok=True)
+    for page in sorted((SRC / "case").glob("*.html")):
+        out = inline_page(page.read_text(), SRC / "case").replace("../../media/", "../media/")
+        (DIST / "case" / page.name).write_text(out)
+    if (ROOT / "assets/og.png").exists():
+        shutil.copy(ROOT / "assets/og.png", DIST / "og.png")
+    print(f"dist/index.html {len(html) / 1024:.0f} KB, {len(list((DIST / 'case').glob('*.html')))} case pages")
 
 
 if __name__ == "__main__":

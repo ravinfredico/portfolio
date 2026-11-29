@@ -238,5 +238,51 @@ h3{font:600 24px/1.15 var(--f-head);letter-spacing:-.02em}
   .toast{transform:translate(-50%,0)}
 }
 .ico-copy{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linejoin:round}
+
+/* GitHub panel */
+.ghp{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:16px;margin-top:48px}
+@media (max-width:900px){.ghp{grid-template-columns:1fr}}
+.statcard{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-card);padding:28px;display:flex;flex-direction:column;gap:18px}
+.statcard .big{font:600 clamp(48px,6vw,64px)/1 var(--f-head);letter-spacing:-.035em}
+.statcard .big small{font-size:.38em;color:var(--text-2);letter-spacing:0;margin-left:6px}
+.statcard>p:not(.pmeta){color:var(--text-2);font-size:15px}
+.statrow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;border-top:1px solid var(--line);padding-top:16px;margin-top:auto}
+.statrow b{display:block;font:500 20px/1.2 var(--f-head)}.statrow span{font-size:13px;color:var(--text-3)}
+.heat{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-card);padding:28px;min-width:0}
+.heat-head{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center}
+.heat-head h3{font-size:20px}
+.heat-scroll{overflow-x:auto;margin-top:18px;padding-bottom:4px}
+.cal{display:grid;grid-auto-flow:column;grid-template-rows:repeat(7,11px);gap:3px;width:max-content}
+.cal i{width:11px;height:11px;border-radius:2px;background:#151b17}
+.cal i[data-l="1"]{background:#14532d}.cal i[data-l="2"]{background:#15803d}.cal i[data-l="3"]{background:#22c55e}.cal i[data-l="4"]{background:var(--accent)}
+.feed{margin-top:20px;border-top:1px solid var(--line)}
+.feed li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;padding:12px 0;border-bottom:1px solid var(--line)}
+.feed .msg{font-size:14px;overflow-wrap:anywhere}.feed .repo{font:400 12px/1.4 var(--f-mono);color:var(--text-3)}
+.feed time{font:400 12px/1.4 var(--f-mono);color:var(--text-3);grid-row:1/span 2;grid-column:2;align-self:center;white-space:nowrap}
+.gh-note{margin-top:14px;font-size:13px;color:var(--text-3)}
+.plinks .cs-link{color:var(--accent);text-decoration-color:rgba(74,222,128,.4)}
+
+/* Case pages */
+.case-main{padding-top:100px;padding-bottom:64px}
+.cs{background:var(--surface);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.cs-hero{padding:clamp(24px,4vw,48px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,48px);align-items:center;border-bottom:1px solid var(--line)}
+@media (max-width:860px){.cs-hero{grid-template-columns:1fr}}
+.cs-title{margin-top:10px;font:600 clamp(40px,5.5vw,64px)/1.02 var(--f-head);letter-spacing:-.035em}
+.cs-lead{margin-top:14px;color:var(--text-2);max-width:52ch;font-size:17px}
+.cs-meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:16px;margin:24px 0 0}
+.cs-meta dt{font-size:12px;color:var(--text-3)}.cs-meta dd{margin:4px 0 0;font-size:14px}
+.cs-body{padding:clamp(24px,4vw,48px);display:grid;grid-template-columns:200px minmax(0,1fr);gap:28px 48px}
+@media (max-width:860px){.cs-body{grid-template-columns:1fr;gap:12px}.cs-body>h2:not(:first-child){margin-top:20px}}
+.cs-body>h2{font:600 18px/1.3 var(--f-head);letter-spacing:-.01em}
+.cs-body .txt p,.cs-body .txt li{color:var(--text-2);max-width:68ch}
+.cs-body .txt ul{list-style:disc;padding-left:18px}.cs-body .txt li+li{margin-top:8px}
+.flow{overflow-x:auto}.flow svg{width:100%;min-width:560px;height:auto;display:block}
+.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.nums div{border:1px solid var(--line);border-radius:12px;padding:16px}.nums b{display:block;font:600 28px/1 var(--f-head);letter-spacing:-.02em}
+.nums span{display:block;margin-top:6px;font-size:13px;color:var(--text-3)}
+.ph-box{border:1px dashed var(--warn);border-radius:12px;padding:16px;color:var(--text-2)}
+.ph-box b{color:var(--warn);font:500 12px/1 var(--f-mono)}.ph-box p{margin-top:8px}
+.case-back{margin-top:32px}
+
 /* Tiny phones (after the base rules so they win) */
 @media (max-width:379px){.email{padding-left:12px;gap:8px}.email .mono{font-size:12px}.email-act{padding:7px}.email-act .t{display:none}}

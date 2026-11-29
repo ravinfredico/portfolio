@@ -44,7 +44,7 @@
     };
     const info = (p) => `<div class="pinfo" id="pi-${p.slug}" role="tabpanel"><div class="pi-a"><p class="pmeta">${esc(p.meta)}</p><h3>${esc(p.t)}</h3><p class="blurb">${esc(p.blurb)}</p></div>
       <div class="pi-b"><ul class="hl">${p.hl.map((x) => `<li>${esc(x)}</li>`).join('')}</ul><ul class="tags">${p.tags.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
-      <p class="plinks">${p.links.map(([l, u]) => u ? `<a href="${u}" target="_blank" rel="noopener">${esc(l)}</a>` : `<span>${esc(l)}</span>`).join('')}</p></div></div>`;
+      <p class="plinks">${p.cs ? `<a class="cs-link" href="case/${p.slug}.html">Read the case study →</a>` : ''}${p.links.map(([l, u]) => u ? `<a href="${u}" target="_blank" rel="noopener">${esc(l)}</a>` : `<span>${esc(l)}</span>`).join('')}</p></div></div>`;
     const track = document.getElementById('car-track'), pick = document.getElementById('car-pick'), infoBox = document.getElementById('car-info');
     track.innerHTML = P.map((p) => `<div class="slide" data-slug="${p.slug}"><div class="screen"><div class="chrome"><div class="dots"><i></i><i></i><i></i></div><div class="url">${esc(p.url)}</div>${status(p)}</div><div class="view">${media(p)}</div></div></div>`).join('');
     pick.innerHTML = P.map((p) => `<button role="tab" aria-controls="pi-${p.slug}" aria-current="false">${esc(p.t)}</button>`).join('');
@@ -115,6 +115,22 @@
       wheelAcc += dx;
       if (Math.abs(wheelAcc) > 60) { go(i + Math.sign(wheelAcc)); wheelAcc = 0; wheelLock = now + 450; }
     }, { passive: false });
+  }
+
+  /* GitHub panel: calendar of the last 53 weeks + latest commits (snapshot now, hourly API fetch in phase 2) */
+  if (window.GH) {
+    const GH = window.GH, end = new Date(GH.snapshot + 'T00:00:00'), start = new Date(end);
+    start.setDate(start.getDate() - 7 * 52 - end.getDay());
+    const cells = []; let total = 0;
+    for (let d = new Date(start); d <= end; d.setDate(d.getDate() + 1)) {
+      const k = d.toISOString().slice(0, 10), n = GH.days[k] || 0; total += n;
+      cells.push(`<i data-l="${n === 0 ? 0 : n < 2 ? 1 : n < 4 ? 2 : n < 7 ? 3 : 4}" title="${n} commit${n === 1 ? '' : 's'} on ${k}"></i>`);
+    }
+    document.getElementById('gh-cal').innerHTML = cells.join('');
+    const hs = document.querySelector('.heat-scroll'); hs.scrollLeft = hs.scrollWidth;   // phones: start at the recent end
+    document.getElementById('gh-total').textContent = `${total} commits in the last year`;
+    const escH = (v) => String(v).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    document.getElementById('gh-feed').innerHTML = GH.feed.map((f) => `<li><span class="msg">${escH(f.msg)}</span><span class="repo">${escH(f.repo)}</span><time datetime="${f.date}">${new Date(f.date + 'T00:00:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'short' })}</time></li>`).join('');
   }
 
   /* Email copy + toast (M11) */

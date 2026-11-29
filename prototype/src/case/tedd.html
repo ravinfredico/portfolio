@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>TEDD case study · Ravin Fredico</title>
+<meta name="description" content="The Email Dangers Detector: a hybrid phishing detector that fuses a fine-tuned BERT text model with XGBoost over URL features, with a threat score and plain-language reasons for each email.">
+<meta name="theme-color" content="#060807">
+<!-- build:inline -->
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<link rel="stylesheet" href="../styles.css">
+<!-- /build:inline -->
+</head>
+<body class="case-page">
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav is-scrolled"><div class="wrap nav-in"><a class="brand" href="../index.html#projects">← Ravin Fredico</a>
+  <a class="btn btn-sm btn-ghost" href="../index.html#contact">Contact</a></div></header>
+<main id="main" class="wrap case-main">
+<article class="cs">
+  <div class="cs-hero">
+    <div>
+      <p class="pmeta">Case study · Final-year capstone (team) · Dec 2025–Apr 2026</p>
+      <h1 class="cs-title">TEDD</h1>
+      <p class="cs-lead">The Email Dangers Detector: a hybrid phishing detector that fuses a fine-tuned BERT text model with XGBoost over URL features, with a threat score and plain-language reasons for each email.</p>
+      <dl class="cs-meta"><div><dt>Team</dt><dd>Capstone team project</dd></div><div><dt>Models</dt><dd>BERT (fine-tuned), XGBoost</dd></div><div><dt>Stack</dt><dd>Python, PyTorch, scikit-learn, Hugging Face</dd></div><div><dt>Data</dt><dd>60,000+ emails (Kaggle)</dd></div></dl>
+      <p class="plinks"><a href="https://github.com/rraif/TEDD-capstone" target="_blank" rel="noopener">Code ↗</a></p>
+    </div>
+    <div class="screen"><div class="chrome"><div class="dots"><i></i><i></i><i></i></div><div class="url">tedd · email dangers detector</div><span class="status "><i></i>Private</span></div><div class="view"><img src="../../media/tedd.webp" alt="TEDD screenshot" width="1280" height="800"></div></div>
+  </div>
+  <div class="cs-body">
+    <h2>The problem</h2><div class="txt"><p>Phishing emails get past people who are not security experts. A detector is only useful to them if it explains its verdict in words they can act on.</p></div>
+    <h2>How it works</h2><div class="txt flow"><svg viewBox="0 0 760 232" role="img" aria-label="An email is split into its text and its URLs; a fine-tuned BERT model scores the text and XGBoost scores the URL features; the scores are fused into one threat score with plain-language reasons."><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#4ADE80"/></marker></defs><g font-family="Inter,system-ui" font-size="13"><rect x="0" y="85" width="110" height="60" rx="12" fill="#131915" stroke="#2A352D"/><text x="55.0" y="120.0" text-anchor="middle" font-weight="600" fill="#E6ECE7">Email</text><rect x="150" y="30" width="170" height="60" rx="12" fill="#0f2418" stroke="#4ADE80"/><text x="235.0" y="57.0" text-anchor="middle" font-weight="600" fill="#E6ECE7">Text</text><text x="235.0" y="75.0" text-anchor="middle" fill="#97A29A" font-size="11.5">fine-tuned BERT</text><rect x="150" y="140" width="170" height="60" rx="12" fill="#0f2418" stroke="#4ADE80"/><text x="235.0" y="167.0" text-anchor="middle" font-weight="600" fill="#E6ECE7">URLs</text><text x="235.0" y="185.0" text-anchor="middle" fill="#97A29A" font-size="11.5">XGBoost on features</text><rect x="370" y="85" width="140" height="60" rx="12" fill="#131915" stroke="#2A352D"/><text x="440.0" y="120.0" text-anchor="middle" font-weight="600" fill="#E6ECE7">Fusion</text><rect x="560" y="75" width="200" height="80" rx="12" fill="#131915" stroke="#2A352D"/><text x="660.0" y="112.0" text-anchor="middle" font-weight="600" fill="#E6ECE7">Threat score</text><text x="660.0" y="130.0" text-anchor="middle" fill="#97A29A" font-size="11.5">+ plain-language reasons</text></g><g stroke="#4ADE80" stroke-width="1.6" fill="none" marker-end="url(#ar)"><path d="M110 105C130 80 130 60 148 60"/><path d="M110 125C130 150 130 170 148 170"/><path d="M320 60C350 60 350 100 368 105"/><path d="M320 170C350 170 350 130 368 125"/><path d="M510 115H558"/></g></svg></div>
+    <h2>My part</h2><div class="ph-box"><b>FOR RAVIN TO WRITE</b><p>Which parts of TEDD were yours (models, API, client, data)? The repo shows 7 commits by you; I won't guess the rest.</p></div>
+    <h2>What was built</h2><div class="txt"><ul><li>A hybrid model: a fine-tuned BERT text model and XGBoost over URL features, fused into one score.</li><li>An explainability layer that turns model output into a per-email threat score with plain-language reasons.</li><li>A web client with Google sign-in, an inbox view, stats and training pages, backed by separate ML and generative-AI services (Docker Compose).</li></ul></div>
+    <h2>Results</h2><div class="nums"><div><b>~80%</b><span>accuracy</span></div><div><b>60,000+</b><span>emails in the Kaggle dataset</span></div><div><b>2</b><span>models fused: BERT + XGBoost</span></div></div>
+    
+    <h2>What I'd do differently</h2><div class="ph-box"><b>FOR RAVIN TO WRITE</b><p>One or two honest sentences. Recruiters read this part closely, so it should be yours.</p></div>
+  </div>
+</article>
+<p class="case-back"><a class="btn btn-ghost" href="../index.html#projects">← All projects</a></p>
+</main>
+<!-- build:inline -->
+<script src="../case.js"></script>
+<!-- /build:inline -->
+</body>
+</html>

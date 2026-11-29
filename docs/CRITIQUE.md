@@ -89,3 +89,10 @@ Copy, checked against the humanizer patterns and the Taste/Impeccable rules:
 Buttons: LinkedIn in LinkedIn blue, once; GitHub and Download CV with logos; the CV is back but never committed
 (`prototype/assets/private/`, gitignored; copied to the VPS at deploy). Tiny phones (320): nav name no longer wraps,
 hero buttons fit, the email box shows a copy icon.
+
+## Round 5 (2026-11-29): research-led additions
+
+Added: "Shipping record" (AgentCX card from the CV + real commit calendar + latest commits), three case-study pages
+(problem, how it works diagram, what was built, results, decisions; "what I'd do differently" and TEDD's "my part"
+left for Ravin), share image (`og.png`) and meta tags. Reduced: strongest projects first (AgentCX, Agent Orchestra,
+Scribe & Critic, Kasatria, jklkredit); Experience bullets shortened. Checked at 9 sizes and on all case pages.

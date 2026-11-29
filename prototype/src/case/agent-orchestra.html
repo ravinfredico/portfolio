@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Agent Orchestra case study · Ravin Fredico</title>
+<meta name="description" content="Give it any task: an orchestrator agent plans it, creates its own specialist agents, and keeps looping until an independent checker verifies every piece. ChaCha PA is the web app around it, for laptop and phone.">
+<meta name="theme-color" content="#060807">
+<!-- build:inline -->
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<link rel="stylesheet" href="../styles.css">
+<!-- /build:inline -->
+</head>
+<body class="case-page">
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav is-scrolled"><div class="wrap nav-in"><a class="brand" href="../index.html#projects">← Ravin Fredico</a>
+  <a class="btn btn-sm btn-ghost" href="../index.html#contact">Contact</a></div></header>
+<main id="main" class="wrap case-main">
+<article class="cs">
+  <div class="cs-hero">
+    <div>
+      <p class="pmeta">Case study · Personal project · 2026</p>
+      <h1 class="cs-title">Agent Orchestra</h1>
+      <p class="cs-lead">Give it any task: an orchestrator agent plans it, creates its own specialist agents, and keeps looping until an independent checker verifies every piece. ChaCha PA is the web app around it, for laptop and phone.</p>
+      <dl class="cs-meta"><div><dt>Role</dt><dd>Designer and builder, with Claude Code</dd></div><div><dt>Stack</dt><dd>Python, Claude Agent SDK, FastAPI</dd></div><div><dt>Web</dt><dd>React 19, Vite, TypeScript</dd></div><div><dt>Status</dt><dd>Working; tested offline</dd></div></dl>
+      <p class="plinks"><a href="https://github.com/ravinfredico/agent-orchestra" target="_blank" rel="noopener">Code ↗</a></p>
+    </div>
+    <div class="screen"><div class="chrome"><div class="dots"><i></i><i></i><i></i></div><div class="url">agent-orchestra · demo mode</div><span class="status st-demo"><i></i>Demo</span></div><div class="view"><video src="../../media/agent-orchestra.mp4" poster="../../media/agent-orchestra.webp" muted loop playsinline preload="metadata" data-autoplay aria-label="Agent Orchestra demo"></video></div></div>
+  </div>
+  <div class="cs-body">
+    <h2>The problem</h2><div class="txt"><p>A single model working through a long task can stop early, skip a step or call unfinished work done. Agent Orchestra splits the task and makes every piece pass an independent check before it counts.</p></div>
+    <h2>How it works</h2><div class="txt flow"><svg viewBox="0 0 760 232" role="img" aria-label="A task goes to the orchestrator, which creates worker agents with tools from a catalog; each worker attempt goes to a checker; failed checks retry with feedback; the orchestrator can only finish when every task has passed."><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#4ADE80"/></marker></defs><g font-family="Inter,system-ui" font-size="13"><rect x="0" y="85" width="110" height="60" rx="12" fill="#131915" stroke="#2A352D"/><text x="55.0" y="120.0" text-anchor="middle" font-weight="600" fill="#E6ECE7">Task</text><rect x="140" y="70" width="150" height="90" rx="12" fill="#0f2418" stroke="#4ADE80"/><text x="215.0" y="112.0" text-anchor="middle" font-weight="600" fill="#E6ECE7">Orchestrator</text><text x="215.0" y="130.0" text-anchor="middle" fill="#97A29A" font-size="11.5">plans, creates agents</text><rect x="320" y="85" width="130" height="60" rx="12" fill="#131915" stroke="#2A352D"/><text x="385.0" y="112.0" text-anchor="middle" font-weight="600" fill="#E6ECE7">Worker</text><text x="385.0" y="130.0" text-anchor="middle" fill="#97A29A" font-size="11.5">catalog tools</text><rect x="480" y="85" width="120" height="60" rx="12" fill="#131915" stroke="#2A352D"/><text x="540.0" y="112.0" text-anchor="middle" font-weight="600" fill="#E6ECE7">Checker</text><text x="540.0" y="130.0" text-anchor="middle" fill="#97A29A" font-size="11.5">read-only</text><rect x="630" y="85" width="130" height="60" rx="12" fill="#131915" stroke="#2A352D"/><text x="695.0" y="112.0" text-anchor="middle" font-weight="600" fill="#E6ECE7">Finish</text><text x="695.0" y="130.0" text-anchor="middle" fill="#97A29A" font-size="11.5">all tasks passed</text><rect x="410" y="180" width="160" height="46" rx="12" fill="#1f1a0e" stroke="#E9B44C"/><text x="490.0" y="208.0" text-anchor="middle" font-weight="600" fill="#E9B44C">Feedback, retry</text></g><g stroke="#4ADE80" stroke-width="1.6" fill="none" marker-end="url(#ar)"><path d="M110 115H138"/><path d="M290 115H318"/><path d="M450 115H478"/><path d="M600 115H628"/><path d="M540 145C540 175 530 190 572 203"/><path d="M410 203C380 203 385 170 385 147"/></g></svg></div>
+    
+    <h2>What was built</h2><div class="txt"><ul><li>An orchestrator that writes each worker&#x27;s system prompt and picks its tools from a catalog; it cannot invent tools, and workers can never create agents.</li><li>Three loops: the agent loop, a worker → checker → retry loop with feedback, and an outer loop that replans on failure and refuses to finish while tasks are open.</li><li>ChaCha PA: a FastAPI server and React app to start a task and watch the team work live, with approvals, history and saved teams that run on a schedule.</li><li>Outward actions (send, post, book) always wait for the user&#x27;s approval; shell access is off by default and sandboxed when on.</li></ul></div>
+    <h2>Results</h2><div class="nums"><div><b>144</b><span>engine and server tests, offline</span></div><div><b>42</b><span>web tests</span></div><div><b>3</b><span>loops: agent, inner, outer</span></div><div><b>0</b><span>model calls in the test suite</span></div></div>
+    <h2>Decisions</h2><div class="txt"><ul><li>Tests never call a model: the runner is faked, so the suite is fast, free and repeatable.</li><li>The run log (one JSON line per event) is the source of truth; everything else can be rebuilt from it.</li><li>It never handles logins: it runs the installed Claude Code with whatever sign-in the user already has.</li><li>Built spec-first with Claude Code, which authored most commits under my direction.</li></ul></div>
+    <h2>What I'd do differently</h2><div class="ph-box"><b>FOR RAVIN TO WRITE</b><p>One or two honest sentences. Recruiters read this part closely, so it should be yours.</p></div>
+  </div>
+</article>
+<p class="case-back"><a class="btn btn-ghost" href="../index.html#projects">← All projects</a></p>
+</main>
+<!-- build:inline -->
+<script src="../case.js"></script>
+<!-- /build:inline -->
+</body>
+</html>
