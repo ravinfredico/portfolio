@@ -1,0 +1,405 @@
+<title>Portfolio Components</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a component sheet for Ravin's portfolio, direction D
+   IDEA the site's own parts laid out like a spec sheet, then three working slideshow concepts
+   PICTURE each concept is a live mini slideshow with the real project captures
+   COLOUR near-black green ground, ink #E6ECE7, accent #4ADE80, amber only for "in progress"
+   TYPE Space Grotesk headings + Inter body, JetBrains Mono for data only
+   LAYOUT laptop: wide bands, concepts full width; phone: one column, controls under each stage */
+:root{color-scheme:dark;--bg:#060807;--surface:#0D110E;--surface-2:#131915;--line:#1C231E;--line-strong:#2A352D;--text:#E6ECE7;--text-2:#97A29A;--text-3:#808C84;--accent:#4ADE80;--accent-ink:#04210F;--warn:#E9B44C;
+--f-head:'Space Grotesk',system-ui,sans-serif;--f-body:'Inter',system-ui,sans-serif;--f-mono:'JetBrains Mono',ui-monospace,monospace;
+--ease-out:cubic-bezier(0.23,1,0.32,1);--ease-in-out:cubic-bezier(0.77,0,0.175,1);--ease-drawer:cubic-bezier(0.32,0.72,0,1)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 var(--f-body);-webkit-font-smoothing:antialiased;overflow-x:clip}
+::selection{background:var(--accent);color:var(--accent-ink)}
+h1,h2,h3,p,ul{margin:0}ul{padding:0;list-style:none}a{color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
+.band{padding-block:clamp(40px,6vw,88px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px));border-top:1px solid var(--line)}
+.in{max-width:1200px;margin:0 auto}
+h1{font:600 clamp(36px,5vw,56px)/1.05 var(--f-head);letter-spacing:-.03em}
+h2{font:600 clamp(28px,3.4vw,40px)/1.1 var(--f-head);letter-spacing:-.03em}
+h3{font:600 20px/1.2 var(--f-head);letter-spacing:-.02em}
+.lede{margin-top:14px;color:var(--text-2);max-width:62ch}
+.grid{display:grid;gap:16px;margin-top:28px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:24px}
+.panel>h3{margin-bottom:16px}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.note{font-size:14px;color:var(--text-3);margin-top:14px}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 20px;border-radius:10px;font:600 15px/1 var(--f-body);border:1px solid var(--line-strong);background:transparent;color:var(--text);cursor:pointer;text-decoration:none;transition:transform 200ms var(--ease-out),background-color 200ms ease,border-color 200ms ease}
+.btn:active{transform:scale(.97);transition-duration:140ms}
+.btn-primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn-sm{min-height:40px;padding:0 14px;font-size:14px}
+.btn-icon{width:44px;padding:0;justify-content:center}
+.btn svg{width:16px;height:16px;fill:currentColor;flex:none}
+@media (hover:hover) and (pointer:fine){.btn:hover{border-color:var(--text-2);background:var(--surface-2)}.btn-primary:hover{background:#6BE597;border-color:#6BE597}}
+
+/* Status lights */
+.status{display:inline-flex;align-items:center;gap:8px;font:500 12px/1 var(--f-mono);padding:7px 10px;border-radius:999px;border:1px solid var(--line-strong);color:var(--text-2);background:var(--bg);white-space:nowrap}
+.status i{width:7px;height:7px;border-radius:50%;background:var(--text-3)}
+.st-live i,.st-demo i{background:var(--accent)}
+.st-live i{animation:pulse 2s var(--ease-out) infinite}
+.st-progress{color:var(--warn);border-color:rgba(233,180,76,.45)}.st-progress i{background:var(--warn)}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(74,222,128,.6)}70%,100%{box-shadow:0 0 0 7px rgba(74,222,128,0)}}
+
+/* Stack chips (colour) */
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{--c:#fff;display:inline-flex;align-items:center;gap:10px;padding:10px 14px 10px 12px;border-radius:10px;font-size:14px;font-weight:500;color:var(--text);
+  background:color-mix(in srgb,var(--c) 9%,var(--bg));border:1px solid color-mix(in srgb,var(--c) 30%,var(--line));transition:border-color 200ms ease,background-color 200ms ease}
+.chip svg{width:18px;height:18px;fill:var(--c);flex:none}
+@media (hover:hover) and (pointer:fine){.chip:hover{border-color:color-mix(in srgb,var(--c) 70%,var(--line));background:color-mix(in srgb,var(--c) 16%,var(--bg))}}
+.bento{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px;margin-top:28px}
+.cell{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:24px;display:flex;flex-direction:column;gap:18px}
+.c4{grid-column:span 4}.c2{grid-column:span 2}.c3{grid-column:span 3}
+@media (max-width:900px){.c4,.c2,.c3{grid-column:span 6}}
+
+/* Screen frame (shared by the concepts) */
+.screen{position:relative;border-radius:12px;overflow:hidden;background:#000;border:1px solid var(--line-strong)}
+.chrome{display:flex;align-items:center;gap:12px;height:38px;padding:0 12px;background:var(--surface-2);border-bottom:1px solid var(--line)}
+.dots{display:flex;gap:6px}.dots i{width:9px;height:9px;border-radius:50%;background:var(--line-strong)}
+.url{flex:1;font:400 12px/1 var(--f-mono);color:var(--text-3);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.view{position:relative;aspect-ratio:16/10;background:#000}
+.view img,.view video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.view .ph{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:24px;color:var(--text-2);font-size:14px;background:var(--surface)}
+.wip::after{content:"";position:absolute;inset:0;background:rgba(6,8,7,.62);backdrop-filter:blur(3px) grayscale(.6);-webkit-backdrop-filter:blur(3px) grayscale(.6)}
+.wip-label{position:absolute;z-index:2;left:50%;top:50%;transform:translate(-50%,-50%);text-align:center}
+.wip-label strong{display:block;font:600 22px/1.2 var(--f-head);color:var(--text)}
+.wip-label span{font-size:14px;color:var(--text-2)}
+
+/* Shared project info */
+.pmeta{font:400 12px/1.4 var(--f-mono);color:var(--text-3)}
+.pinfo h3{font-size:clamp(24px,2.6vw,32px);margin-top:10px}
+.pinfo .blurb{margin-top:12px;color:var(--text-2);font-size:15px}
+.hl{margin-top:16px}.hl li{position:relative;padding-left:18px;font-size:14px}.hl li+li{margin-top:6px}
+.hl li::before{content:"";position:absolute;left:0;top:.6em;width:6px;height:6px;border-radius:2px;background:var(--accent)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:18px}
+.tags li{font:400 12px/1 var(--f-mono);padding:6px 10px;border:1px solid var(--line-strong);border-radius:999px;color:var(--text-2)}
+.plinks{display:flex;flex-wrap:wrap;gap:16px;margin-top:18px;font-size:14px;font-weight:500}
+.plinks a{text-decoration:underline;text-decoration-color:var(--line-strong);text-underline-offset:4px}
+.plinks a:hover{color:var(--accent);text-decoration-color:var(--accent)}
+.plinks span{color:var(--text-3)}
+.ctrl{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.count{font:500 13px/1 var(--f-mono);color:var(--text-3);min-width:4.5ch}
+.pick{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;scrollbar-width:thin}
+.pick button{flex:none;font:500 13px/1 var(--f-body);color:var(--text-2);background:transparent;border:1px solid var(--line);border-radius:999px;padding:9px 14px;cursor:pointer;transition:color 200ms ease,border-color 200ms ease,background-color 200ms ease}
+.pick button[aria-current=true]{color:var(--accent-ink);background:var(--accent);border-color:var(--accent)}
+@media (hover:hover) and (pointer:fine){.pick button:not([aria-current=true]):hover{color:var(--text);border-color:var(--line-strong)}}
+.concept-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
+.tagline{font-size:15px;color:var(--text-2);margin-top:8px;max-width:60ch}
+
+/* Concept A: projector */
+.pa{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,4vw,48px);align-items:center;margin-top:28px}
+.pa-info{display:grid}.pa-info>.pinfo{grid-area:1/1;transition:opacity 220ms ease,transform 320ms var(--ease-out)}
+.pa-info>.pinfo:not(.on){opacity:0;transform:translateY(10px);visibility:hidden;pointer-events:none}
+.pa-stage{position:relative;overflow:visible}
+.pa{overflow-x:clip}
+.beam{position:absolute;inset:-60px -40px auto -40px;height:120%;pointer-events:none;opacity:.5;transition:opacity 500ms ease;
+  background:radial-gradient(ellipse 60% 50% at 50% 0%,rgba(74,222,128,.10),transparent 70%)}
+.pa-stage.flash .beam{opacity:1}
+.pa .view>*{transition:clip-path 520ms var(--ease-in-out),filter 520ms ease}
+.pa .view>.out{clip-path:inset(0 0 0 0)}
+.pa .view>.enter{clip-path:inset(0 100% 0 0);filter:brightness(1.8)}
+.pa .view>.shown{clip-path:inset(0 0 0 0);filter:brightness(1)}
+.pa-foot{margin-top:24px;display:flex;flex-direction:column;gap:14px}
+@media (max-width:860px){.pa{grid-template-columns:1fr}.pa-stage{order:-1}}
+
+/* Concept B: carousel stage */
+.pb{margin-top:28px;overflow-x:clip}
+.pb-track{overflow:clip}
+.pb-track{position:relative;height:clamp(240px,48vw,470px);perspective:1400px;touch-action:pan-y}
+.pb-slide{position:absolute;left:50%;top:0;width:min(86%,720px);transform-origin:50% 50%;transition:transform 600ms var(--ease-out),opacity 400ms ease,filter 400ms ease;cursor:pointer}
+.pb-slide .screen{box-shadow:none}
+.pb-info{display:grid;margin-top:28px;max-width:760px;margin-inline:auto;text-align:center}
+.pb-info>.pinfo{grid-area:1/1;transition:opacity 220ms ease,transform 320ms var(--ease-out)}
+.pb-info>.pinfo:not(.on){opacity:0;transform:translateY(10px);visibility:hidden}
+.pb-info .tags,.pb-info .plinks{justify-content:center}
+.pb-info .hl{display:inline-block;text-align:left}
+.pb .ctrl{justify-content:center;margin-top:20px}
+
+/* Concept C: monitor + list */
+.pc{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(20px,3vw,40px);margin-top:28px;align-items:start}
+.pc-list{display:flex;flex-direction:column;border-top:1px solid var(--line)}
+.pc-list button{display:flex;justify-content:space-between;align-items:center;gap:12px;text-align:left;padding:16px 4px;border:0;border-bottom:1px solid var(--line);background:transparent;color:var(--text-2);font:500 17px/1.3 var(--f-head);cursor:pointer;transition:color 200ms ease,padding-left 0ms}
+.pc-list button .status{transform:scale(.92);transform-origin:right}
+.pc-list button[aria-current=true]{color:var(--text)}
+.pc-list button[aria-current=true]::before{content:"";width:8px;height:8px;border-radius:2px;background:var(--accent);flex:none;margin-right:-4px}
+.pc-list button .t{flex:1}
+@media (hover:hover) and (pointer:fine){.pc-list button:hover{color:var(--text)}}
+.pc-mon .view>*{transform-origin:50% 50%}
+.pc-mon .view .tv{animation:tvon 560ms var(--ease-out) both}
+@keyframes tvon{0%{transform:scale(1,.006);filter:brightness(3)}45%{transform:scale(1,.006);filter:brightness(3)}100%{transform:none;filter:none}}
+.onair{display:inline-flex;align-items:center;gap:8px;font:500 12px/1 var(--f-mono);color:var(--accent)}
+.onair i{width:8px;height:8px;border-radius:50%;background:var(--accent);animation:pulse 2s var(--ease-out) infinite}
+.pc-mon .pinfo{margin-top:22px}
+@media (max-width:860px){.pc{grid-template-columns:1fr}.pc-list{flex-direction:row;overflow-x:auto;border:0;gap:8px}.pc-list button{flex:none;border:1px solid var(--line);border-radius:999px;padding:9px 14px;font-size:14px}.pc-list button .status,.pc-list button[aria-current=true]::before{display:none}.pc-list button[aria-current=true]{border-color:var(--accent);color:var(--text)}}
+
+/* Toast */
+.email{display:inline-flex;align-items:center;gap:14px;min-height:48px;padding:0 8px 0 16px;border:1px solid var(--line-strong);border-radius:10px;background:var(--surface);cursor:pointer;color:var(--text);transition:transform 200ms var(--ease-out)}
+.email:active{transform:scale(.97);transition-duration:140ms}
+.email{max-width:100%}.email b{font:400 14px/1.3 var(--f-mono);overflow-wrap:anywhere;text-align:left}.email span{font-size:13px;font-weight:600;padding:8px 12px;border-radius:8px;background:var(--surface-2)}
+.toast{position:fixed;left:50%;bottom:max(24px,env(safe-area-inset-bottom,0px));z-index:9;transform:translate(-50%,calc(100% + 32px));opacity:0;background:var(--surface-2);border:1px solid var(--line-strong);padding:12px 16px;border-radius:12px;font-size:14px;font-weight:500;display:flex;gap:10px;align-items:center;transition:transform 300ms var(--ease-drawer),opacity 300ms var(--ease-drawer)}
+.toast.on{transform:translate(-50%,0);opacity:1;transition-duration:400ms}
+
+.swatches{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:10px}
+.sw{border:1px solid var(--line);border-radius:10px;overflow:hidden;font:400 12px/1.4 var(--f-mono);color:var(--text-2)}
+.sw i{display:block;height:48px}.sw span{display:block;padding:8px 10px}
+.type-row{display:flex;flex-direction:column;gap:12px}
+.type-row .d{font:600 48px/1 var(--f-head);letter-spacing:-.035em}
+
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:1ms!important}}
+</style>
+
+<section class="band" style="border-top:0">
+  <div class="in">
+    <h1>Portfolio components</h1>
+    <p class="lede">The building blocks for the site in direction D, plus three working concepts for the Projects slideshow. Try each concept, then pick A, B or C (or mix them). Every screenshot is a real capture.</p>
+  </div>
+</section>
+
+<section class="band">
+  <div class="in">
+    <h2>Projects: three slideshow concepts</h2>
+
+    <!-- A -->
+    <div class="concept" style="margin-top:40px">
+      <div class="concept-head">
+        <div><h3>A · Projector</h3><p class="tagline">Info on the left, a big screen on the right. Switching wipes the new project on like a projector changing slides. On the site, scrolling moves through the projects.</p></div>
+        <div class="ctrl"><span class="count" id="a-count"></span><button class="btn btn-icon btn-sm" id="a-prev" aria-label="Previous project">←</button><button class="btn btn-icon btn-sm" id="a-next" aria-label="Next project">→</button></div>
+      </div>
+      <div class="pa">
+        <div class="pa-info" id="a-info"></div>
+        <div class="pa-stage" id="a-stage"><div class="beam"></div><div class="screen"><div class="chrome"><div class="dots"><i></i><i></i><i></i></div><div class="url" id="a-url"></div><span id="a-status"></span></div><div class="view" id="a-view"></div></div></div>
+      </div>
+      <div class="pa-foot"><div class="pick" id="a-pick" role="tablist" aria-label="Projects"></div></div>
+    </div>
+
+    <!-- B -->
+    <div class="concept" style="margin-top:88px">
+      <div class="concept-head">
+        <div><h3>B · Carousel stage</h3><p class="tagline">The current project sits centre stage with its neighbours peeking in at the sides. Swipe, click a neighbour or use the arrows.</p></div>
+      </div>
+      <div class="pb">
+        <div class="pb-track" id="b-track"></div>
+        <div class="ctrl"><button class="btn btn-icon btn-sm" id="b-prev" aria-label="Previous project">←</button><span class="count" id="b-count"></span><button class="btn btn-icon btn-sm" id="b-next" aria-label="Next project">→</button></div>
+        <div class="pb-info" id="b-info"></div>
+      </div>
+    </div>
+
+    <!-- C -->
+    <div class="concept" style="margin-top:88px">
+      <div class="concept-head">
+        <div><h3>C · Monitor + list</h3><p class="tagline">A list of every project on the left, so recruiters see all of them at once. Choosing one switches the monitor on with an "on air" light.</p></div>
+      </div>
+      <div class="pc">
+        <div class="pc-list" id="c-list"></div>
+        <div class="pc-mon">
+          <div class="screen"><div class="chrome"><div class="dots"><i></i><i></i><i></i></div><div class="url" id="c-url"></div><span class="onair"><i></i>ON AIR</span></div><div class="view" id="c-view"></div></div>
+          <div id="c-info"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="in">
+    <h2>Components</h2>
+    <div class="grid g2">
+      <div class="panel">
+        <h3>Buttons</h3>
+        <div class="row">
+          <a class="btn btn-primary" href="#">View projects</a>
+          <a class="btn" href="https://www.linkedin.com/in/ravinfredico"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="li-path"/></svg>LinkedIn profile</a>
+          <a class="btn btn-sm" href="https://www.linkedin.com/in/ravinfredico"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="li"/></svg>LinkedIn</a>
+        </div>
+        <p class="note">"Download CV" is now "LinkedIn profile" everywhere: nav, hero and contact. Buttons shrink slightly when pressed.</p>
+      </div>
+      <div class="panel">
+        <h3>Status lights</h3>
+        <div class="row">
+          <span class="status st-live"><i></i>Live</span>
+          <span class="status st-demo"><i></i>Demo</span>
+          <span class="status st-progress"><i></i>In progress</span>
+          <span class="status"><i></i>Private</span>
+          <span class="status"><i></i>Sample data</span>
+        </div>
+        <p class="note">Each project screen shows one. Only "Live" pulses.</p>
+      </div>
+      <div class="panel">
+        <h3>In progress block</h3>
+        <div class="screen"><div class="chrome"><div class="dots"><i></i><i></i><i></i></div><div class="url">komando45.com</div><span class="status st-progress"><i></i>In progress</span></div>
+          <div class="view wip"><img src="media/komando-45-web.webp" alt="Komando'45 website, in progress" loading="lazy"><div class="wip-label"><strong>In progress</strong><span>Launching soon</span></div></div></div>
+        <p class="note">Used for the Komando'45 website: dimmed screenshot and no live link.</p>
+      </div>
+      <div class="panel">
+        <h3>Email copy</h3>
+        <button class="email" id="copy" type="button"><b>ravinfredico1005@gmail.com</b><span>Copy</span></button>
+        <p class="note">Click to copy; a toast confirms.</p>
+      </div>
+    </div>
+
+    <h3 style="margin-top:56px">Tech stack: in colour</h3>
+    <p class="lede">Real brand colours. The "Also: …" lines are gone. Logos that are black by brand (Next.js, GitHub, Flask, Java, OpenAI) use light ink so they show on dark.</p>
+    <div class="bento" id="bento"></div>
+
+    <h3 style="margin-top:56px">Colour and type</h3>
+    <div class="grid g2">
+      <div class="panel"><div class="swatches" id="sw"></div></div>
+      <div class="panel type-row"><span class="d">Ravin Fredico</span><span style="font:600 32px/1.1 var(--f-head);letter-spacing:-.03em">Section heading</span><span>Body text in Inter, 16px, for reading.</span><span style="font:400 13px var(--f-mono);color:var(--text-3)">Jun–Aug 2026 · data in JetBrains Mono</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/*ICONS*/
+{
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const P = [
+  { t: 'AgentCX', meta: 'Aivion Technologies · Jun–Aug 2026', url: 'agentcx · client platform', st: ['Private', ''], media: null,
+    blurb: 'Multi-tenant AI-agent customer operations platform: CRM, customer data platform, an omnichannel inbox and a bulk file loader. Now in client UAT.',
+    hl: ['Primary developer: 473 of 556 commits (85%)', '1,657 automated tests, 11,800+ assertions', 'High-risk agent actions queue for human approval'],
+    tags: ['PHP 8.3', 'Laravel', 'MySQL', 'OpenRouter'], links: [['Private (company)']] },
+  { t: 'Agent Orchestra', meta: 'Personal project', url: 'agent-orchestra · demo mode', st: ['Demo', 'st-demo'], media: 'video',
+    blurb: 'Give it any task: an orchestrator agent plans it, creates its own specialist agents, and keeps looping until an independent checker verifies every piece.',
+    hl: ['Writes each worker\'s prompt and picks its tools', 'Worker → checker → retry, then replan', 'Outward actions always wait for approval'],
+    tags: ['Python', 'Claude Agent SDK', 'FastAPI', 'React'], links: [['Code ↗', 'https://github.com/ravinfredico/agent-orchestra']] },
+  { t: 'Scribe & Critic', meta: 'Jun–Jul 2026', url: 'scribe-and-critic · localhost', st: ['Private', ''], media: 'scribe-and-critic',
+    blurb: 'Live meeting assistant. Transcribes mixed Mandarin–English meetings in real time, keeps rolling minutes, and runs a critic agent that fact-checks claims.',
+    hl: ['Zero-dependency Node.js server', 'Off-main-thread audio capture (AudioWorklet)', 'Failed clips become retry-able segments'],
+    tags: ['Node.js', 'Gemini API', 'Web Audio'], links: [['Code ↗', 'https://github.com/ravinfredico/scribe-and-critic']] },
+  { t: 'TEDD', meta: 'Final-year capstone (team) · Dec 2025–Apr 2026', url: 'tedd · email dangers detector', st: ['Private', ''], media: 'tedd',
+    blurb: 'A hybrid phishing detector that fuses a fine-tuned BERT text model with XGBoost over URL features, reaching ~80% accuracy on 60,000+ emails.',
+    hl: ['Per-email threat score', 'Plain-language reasons anyone can act on'],
+    tags: ['PyTorch', 'BERT', 'XGBoost', 'Hugging Face'], links: [['Code ↗', 'https://github.com/rraif/TEDD-capstone']] },
+  { t: 'IHSG Smart System', meta: 'Personal project', url: 'ihsg-analyzer · dashboard', st: ['Private', ''], media: 'ihsg-smart-system',
+    blurb: 'Analysis and signal system for the Indonesian Stock Exchange. It produces watchlists, signals and briefings; it never places trades.',
+    hl: ['Six-gate signal pipeline', 'LLM news sentiment from Indonesian outlets', 'Backtests over five years with IDX fees'],
+    tags: ['Python', 'FastAPI', 'React', 'TypeScript'], links: [['Private repo']] },
+  { t: 'Signify', meta: 'Nov 2025–Jan 2026', url: 'signify · mobile', st: ['Private', ''], media: 'signify',
+    blurb: 'AI and XR sign-language learning platform. Designed the end-to-end journey across 30+ high-fidelity screens, and scaffolded the React front-end.',
+    hl: ['30+ high-fidelity screens', '10+ interactive learning modules'],
+    tags: ['Figma', 'React', 'TypeScript'], links: [['Code ↗', 'https://github.com/ravinfredico/react-Signify']] },
+  { t: 'Komando\'45 website', meta: 'Komando\'45 student society', url: 'komando45.com', st: ['In progress', 'st-progress'], media: 'komando-45-web', wip: true,
+    blurb: 'The society\'s new website in Next.js 16 and React 19, with GSAP scroll animations. Still being built.',
+    hl: ['Next.js App Router', 'GSAP ScrollTrigger animations'],
+    tags: ['Next.js', 'React', 'GSAP', 'Tailwind CSS'], links: [['Code ↗', 'https://github.com/ravinfredico/Komando-45-Web']] },
+  { t: 'Berkas Kredit JKL', meta: 'Coding test · 2025 past paper', url: 'berkas-kredit-jkl · localhost', st: ['Private', ''], media: 'jklkredit',
+    blurb: 'A vehicle-credit application workflow, from draft to disbursement, built for a BCA Finance PDP Technology coding-test question.',
+    hl: ['Role, ownership and maker-checker rules', 'Optimistic locking stops double approvals', '33 workflow tests'],
+    tags: ['PHP 8', 'PDO', 'MySQL'], links: [['Code ↗', 'https://github.com/ravinfredico/jklkredit']] },
+  { t: 'Kasatria', meta: 'Three.js', url: 'ravinfredico.github.io/kasatria', st: ['Sample data', ''], media: 'kasatria',
+    blurb: '3D data visualisation with Three.js. Rows from a Google Sheet become cards you can arrange as a table, sphere, helix, grid or pyramid.',
+    hl: ['Five layouts with animated transitions', 'Google Sheets API with OAuth sign-in'],
+    tags: ['Three.js', 'JavaScript', 'Google Sheets API'], links: [['Live ↗', 'https://ravinfredico.github.io/kasatria'], ['Code ↗', 'https://github.com/ravinfredico/kasatria']] },
+];
+const N = P.length;
+const status = (p) => `<span class="status ${p.st[1]}"><i></i>${esc(p.st[0])}</span>`;
+const mediaHTML = (p, cls = '') => {
+  if (!p.media) return `<div class="ph ${cls}">Screenshot coming once Aivion approves</div>`;
+  if (p.media === 'video') return `<video class="${cls}" src="media/agent-orchestra.mp4" poster="media/agent-orchestra.webp" muted loop playsinline ${reduce ? '' : 'autoplay'} aria-label="Agent Orchestra demo"></video>`;
+  const img = `<img class="${cls}" src="media/${p.media}.webp" alt="${esc(p.t)} screenshot" loading="lazy">`;
+  return p.wip ? `<div class="${cls}" style="position:absolute;inset:0" ><div class="wip" style="position:absolute;inset:0">${img.replace(cls, '')}</div><div class="wip-label"><strong>In progress</strong><span>Launching soon</span></div></div>` : img;
+};
+const info = (p, on) => `<div class="pinfo${on ? ' on' : ''}"><p class="pmeta">${esc(p.meta)}</p><h3>${esc(p.t)}</h3><p class="blurb">${esc(p.blurb)}</p>
+  <ul class="hl">${p.hl.map((h) => `<li>${esc(h)}</li>`).join('')}</ul>
+  <ul class="tags">${p.tags.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>
+  <p class="plinks">${p.links.map(([l, u]) => u ? `<a href="${u}" target="_blank" rel="noopener">${esc(l)}</a>` : `<span>${esc(l)}</span>`).join('')}</p></div>`;
+const $ = (id) => document.getElementById(id);
+const swipe = (el, fn) => { let x0 = null; el.addEventListener('pointerdown', (e) => { x0 = e.clientX; }); el.addEventListener('pointerup', (e) => { if (x0 === null) return; const dx = e.clientX - x0; x0 = null; if (Math.abs(dx) > 40) fn(dx < 0 ? 1 : -1); }); };
+
+/* A: projector */
+{
+  let i = 0;
+  $('a-info').innerHTML = P.map((p, k) => info(p, k === 0)).join('');
+  $('a-pick').innerHTML = P.map((p, k) => `<button role="tab" aria-current="${k === 0}">${esc(p.t)}</button>`).join('');
+  const view = $('a-view'), stage = $('a-stage');
+  function show(n, first) {
+    i = (n + N) % N; const p = P[i];
+    [...$('a-info').children].forEach((el, k) => el.classList.toggle('on', k === i));
+    [...$('a-pick').children].forEach((b, k) => b.setAttribute('aria-current', k === i));
+    $('a-pick').children[i].scrollIntoView({ block: 'nearest', inline: 'nearest' });
+    $('a-url').textContent = p.url; $('a-status').innerHTML = status(p); $('a-count').textContent = `${i + 1} / ${N}`;
+    const old = [...view.children];
+    view.insertAdjacentHTML('beforeend', mediaHTML(p, first ? 'shown' : 'enter'));
+    const nu = view.lastElementChild;
+    if (!first) { requestAnimationFrame(() => requestAnimationFrame(() => { nu.classList.replace('enter', 'shown'); })); stage.classList.add('flash'); setTimeout(() => stage.classList.remove('flash'), 500); }
+    setTimeout(() => old.forEach((o) => o.remove()), first ? 0 : 560);
+  }
+  show(1, true);
+  $('a-prev').onclick = () => show(i - 1); $('a-next').onclick = () => show(i + 1);
+  [...$('a-pick').children].forEach((b, k) => { b.onclick = () => show(k); });
+  swipe(stage, (d) => show(i + d));
+}
+
+/* B: carousel */
+{
+  let i = 0;
+  $('b-track').innerHTML = P.map((p) => `<div class="pb-slide"><div class="screen"><div class="chrome"><div class="dots"><i></i><i></i><i></i></div><div class="url">${esc(p.url)}</div>${status(p)}</div><div class="view">${mediaHTML(p)}</div></div></div>`).join('');
+  $('b-info').innerHTML = P.map((p, k) => info(p, k === 0)).join('');
+  const slides = [...$('b-track').children];
+  function show(n) {
+    i = (n + N) % N;
+    slides.forEach((s, k) => {
+      let d = k - i; if (d > N / 2) d -= N; if (d < -N / 2) d += N;
+      const a = Math.abs(d);
+      s.style.transform = `translateX(calc(-50% + ${d * 62}%)) scale(${a ? .78 : 1}) rotateY(${d ? (d > 0 ? -18 : 18) : 0}deg)`;
+      s.style.opacity = a > 1 ? 0 : a ? .45 : 1; s.style.filter = a ? 'grayscale(.5) brightness(.7)' : 'none';
+      s.style.zIndex = 10 - a; s.style.pointerEvents = a > 1 ? 'none' : 'auto';
+      s.setAttribute('aria-hidden', a ? 'true' : 'false');
+      s.onclick = a === 1 ? () => show(k) : null;
+    });
+    [...$('b-info').children].forEach((el, k) => el.classList.toggle('on', k === i));
+    $('b-count').textContent = `${i + 1} / ${N}`;
+  }
+  show(1);
+  $('b-prev').onclick = () => show(i - 1); $('b-next').onclick = () => show(i + 1);
+  swipe($('b-track'), (d) => show(i + d));
+}
+
+/* C: monitor + list */
+{
+  let i = 0;
+  $('c-list').innerHTML = P.map((p, k) => `<button aria-current="${k === 0}"><span class="t">${esc(p.t)}</span>${status(p)}</button>`).join('');
+  function show(n) {
+    i = n; const p = P[i];
+    [...$('c-list').children].forEach((b, k) => b.setAttribute('aria-current', k === i));
+    $('c-url').textContent = p.url;
+    $('c-view').innerHTML = mediaHTML(p, 'tv');
+    $('c-info').innerHTML = info(p, true);
+  }
+  show(1);
+  [...$('c-list').children].forEach((b, k) => { b.onclick = () => show(k); });
+}
+
+/* LinkedIn icon from simple-icons isn't in the stack set: drawn path */
+const LI = 'M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z';
+document.querySelectorAll('#li-path,.li').forEach((p) => p.setAttribute('d', LI));
+
+/* Stack bento in colour */
+const lum = (h) => { const c = [1, 3, 5].map((k) => parseInt(h.slice(k, k + 2), 16) / 255).map((v) => v <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4); return .2126 * c[0] + .7152 * c[1] + .0722 * c[2]; };
+const groups = [['AI & ML', 'c4', 'pytorch,huggingface,scikitlearn,tensorflow,googlegemini,openai'], ['Languages', 'c2', 'python,php,typescript,javascript,openjdk,cplusplus,mysql'],
+  ['Frameworks', 'c3', 'laravel,nodedotjs,react,nextdotjs,flask,tailwindcss'], ['Tools', 'c3', 'git,github,claude,figma,supabase,auth0']];
+$('bento').innerHTML = groups.map(([g, c, list]) => `<div class="cell ${c}"><h3>${esc(g)}</h3><ul class="chips">${list.split(',').map((s) => { const ic = window.ICONS[s]; const col = lum(ic.hex) < .08 ? '#E6ECE7' : ic.hex;
+  return `<li class="chip" style="--c:${col}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${ic.path}"/></svg>${esc(ic.name)}</li>`; }).join('')}</ul></div>`).join('');
+
+/* Swatches */
+$('sw').innerHTML = [['bg', '#060807'], ['surface', '#0D110E'], ['line', '#2A352D'], ['text-2', '#97A29A'], ['text', '#E6ECE7'], ['accent', '#4ADE80'], ['in progress', '#E9B44C']]
+  .map(([n, h]) => `<div class="sw"><i style="background:${h}"></i><span>${n}<br>${h}</span></div>`).join('');
+
+/* Copy + toast */
+const toast = $('toast'); let tt;
+$('copy').onclick = async () => {
+  let msg = 'Email copied';
+  try { await navigator.clipboard.writeText('ravinfredico1005@gmail.com'); } catch (e) { msg = 'Copy blocked here: ravinfredico1005@gmail.com'; }
+  toast.textContent = msg; toast.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => toast.classList.remove('on'), 2200);
+};
+}
+</script>
