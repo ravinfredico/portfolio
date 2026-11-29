@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Direction preview</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0A0D14;--surface:#111620;--line:#1E2533;--text:#E8ECF2;--text2:#8A94A6;--accent:#5EEAD4;--dot:94,234,212;
+  --fh:'Space Grotesk',sans-serif;--fb:'Inter',sans-serif;--fm:'JetBrains Mono',monospace;--hw:600;--hls:-0.03em;--hstyle:normal;--radius:14px}
+body[data-d=B]{--bg:#0C0A09;--surface:#151210;--line:#2A2420;--text:#F2ECE4;--text2:#A39A8F;--accent:#E9B44C;--dot:233,180,76;
+  --fh:'Playfair Display',serif;--hw:500;--hls:-0.02em;--radius:4px}
+body[data-d=D]{--accent:#4ADE80;--dot:74,222,128;--bg:#060807;--surface:#0D110E;--line:#1C231E;--text:#E6ECE7;--text2:#8D978F}
+body[data-d=C]{--bg:#050505;--surface:#0D0D0D;--line:#1F1F1F;--text:#E4E4E4;--text2:#8C8C8C;--accent:#4ADE80;--dot:74,222,128;
+  --fh:'JetBrains Mono',monospace;--fb:'IBM Plex Sans',sans-serif;--hw:700;--hls:-0.05em;--radius:0px}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--text);font-family:var(--fb);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+.wrap{max-width:1280px;margin:0 auto;padding:0 40px}
+nav{display:flex;justify-content:space-between;align-items:center;height:72px;border-bottom:1px solid var(--line)}
+.logo{font-family:var(--fm);font-size:13px;letter-spacing:.08em}
+.logo b{color:var(--accent);font-weight:500}
+.links{display:flex;gap:28px;font-size:14px;color:var(--text2)}
+.cv{font-size:13px;font-weight:500;padding:9px 16px;border:1px solid var(--line);border-radius:var(--radius);color:var(--text)}
+.hero{display:grid;grid-template-columns:1.05fr 1fr;align-items:center;min-height:640px;gap:24px;position:relative}
+.eyebrow{font-family:var(--fm);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:24px}
+h1{font-family:var(--fh);font-weight:var(--hw);letter-spacing:var(--hls);font-size:clamp(48px,7.4vw,104px);line-height:.95}
+body[data-d=B] h1 em{font-style:italic;color:var(--accent)}
+body[data-d=C] h1{font-size:clamp(40px,6vw,84px);line-height:1}
+.sub{margin-top:28px;max-width:470px;font-size:17px;line-height:1.6;color:var(--text2)}
+.sub strong{color:var(--text);font-weight:500}
+.ctas{display:flex;gap:12px;margin-top:36px;flex-wrap:wrap}
+.btn{font-size:14px;font-weight:600;padding:14px 22px;border-radius:var(--radius);border:1px solid var(--line);color:var(--text)}
+.btn.p{background:var(--accent);color:var(--bg);border-color:var(--accent)}
+.meta{display:flex;gap:28px;margin-top:48px;font-family:var(--fm);font-size:12px;color:var(--text2)}
+.meta span b{display:block;font-size:20px;color:var(--text);font-weight:500;margin-bottom:4px;font-family:var(--fh)}
+canvas{width:100%;aspect-ratio:1/1;display:block}
+.glow{position:absolute;right:8%;top:20%;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,rgba(var(--dot),.10),transparent 65%);pointer-events:none}
+.grid-bg{position:absolute;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:64px 64px;opacity:.35;mask-image:radial-gradient(ellipse at 70% 50%,#000 10%,transparent 60%);pointer-events:none}
+body[data-d=B] .grid-bg{display:none}
+.sec{padding:72px 0 96px;border-top:1px solid var(--line)}
+.sec-h{display:flex;justify-content:space-between;align-items:end;margin-bottom:32px}
+h2{font-family:var(--fh);font-weight:var(--hw);letter-spacing:var(--hls);font-size:40px}
+.cnt{font-family:var(--fm);font-size:12px;color:var(--text2)}
+.cards{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;min-height:260px;display:flex;flex-direction:column;justify-content:space-between}
+.card.f{border-color:rgba(var(--dot),.45)}
+.tag{font-family:var(--fm);font-size:11px;color:var(--accent);letter-spacing:.1em;text-transform:uppercase}
+.card h3{font-family:var(--fh);font-weight:var(--hw);font-size:26px;margin:12px 0 10px;letter-spacing:var(--hls)}
+.card p{font-size:14px;line-height:1.55;color:var(--text2)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:18px}
+.chip{font-family:var(--fm);font-size:11px;padding:4px 8px;border:1px solid var(--line);border-radius:calc(var(--radius)/2);color:var(--text2)}
+.spec{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+.sw{display:flex;gap:8px}
+.sw i{flex:1;height:56px;border-radius:calc(var(--radius)/2);border:1px solid var(--line);display:flex;align-items:end;padding:6px;font:400 10px var(--fm);color:var(--text2);font-style:normal}
+.typ{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px;display:flex;gap:28px;align-items:center}
+.typ .aa{font-family:var(--fh);font-size:56px;font-weight:var(--hw);line-height:1}
+.typ small{display:block;font-family:var(--fm);font-size:11px;color:var(--text2);line-height:1.8}
+.label{position:fixed;left:50%;transform:translateX(-50%);top:84px;font:500 12px var(--fm);background:var(--accent);color:var(--bg);padding:6px 10px;border-radius:4px;z-index:9}
+@media (max-width:760px){
+  .wrap{padding:0 16px}.links{display:none}
+  .hero{grid-template-columns:1fr;min-height:auto;padding:24px 0 40px}
+  .hero .art{order:-1;max-width:340px;margin:0 auto;width:100%}
+  h1{font-size:52px}body[data-d=C] h1{font-size:40px}
+  .sub{font-size:16px}.meta{gap:18px}
+  .cards,.spec{grid-template-columns:1fr}.card{min-height:200px}
+  .glow{width:300px;height:300px;right:5%;top:2%}
+  h2{font-size:30px}
+}
+</style>
+</head>
+<body data-d="A">
+<div class="wrap">
+  <nav><div class="logo">RAVIN<b>.</b>FREDICO</div>
+    <div class="links"><span>Projects</span><span>Experience</span><span>Stack</span><span>Work with me</span><span>Contact</span></div>
+    <span class="cv">Download CV ↓</span></nav>
+  <section class="hero">
+    <div class="grid-bg"></div><div class="glow"></div>
+    <div>
+      <div class="eyebrow" id="eb">AI System Analyst · CS (AI) · Fintech minor</div>
+      <h1 id="name">Ravin<br><em>Fredico</em></h1>
+      <p class="sub">Computer Science (AI) at Taylor's University. Primary developer of <strong>AgentCX</strong>, an AI-agent customer operations platform: <strong>85% of commits</strong>, <strong>1,657 automated tests</strong>.</p>
+      <div class="ctas"><span class="btn p">View projects</span><span class="btn">Download CV</span><span class="btn">Work with me</span></div>
+      <div class="meta"><span><b>473</b>commits on AgentCX</span><span><b>3.56</b>CGPA</span><span><b>5×</b>Dean's List</span></div>
+    </div>
+    <div class="art"><canvas id="c" width="1100" height="1100" aria-label="Particle portrait of Ravin"></canvas></div>
+  </section>
+  <section class="sec">
+    <div class="sec-h"><h2 id="h2">Selected work</h2><span class="cnt">01 / 11 →</span></div>
+    <div class="cards">
+      <div class="card f"><div><span class="tag">Aivion · Jun–Aug 2026</span><h3>AgentCX</h3>
+        <p>Multi-tenant AI-agent platform: CRM, customer data platform, omnichannel inbox and a bulk file loader. High-risk actions queue for human approval.</p></div>
+        <div class="chips"><span class="chip">PHP 8.3</span><span class="chip">Laravel</span><span class="chip">MySQL</span><span class="chip">LLM tool calling</span></div></div>
+      <div class="card"><div><span class="tag">Jun–Jul 2026</span><h3>Scribe &amp; Critic</h3>
+        <p>Live meeting assistant for mixed Mandarin–English rooms, with a critic agent that fact-checks claims.</p></div>
+        <div class="chips"><span class="chip">Node.js</span><span class="chip">Gemini</span><span class="chip">Web Audio</span></div></div>
+      <div class="card"><div><span class="tag">Capstone · 2026</span><h3>TEDD</h3>
+        <p>Phishing detector fusing fine-tuned BERT with XGBoost. ~80% accuracy on 60,000+ emails.</p></div>
+        <div class="chips"><span class="chip">PyTorch</span><span class="chip">BERT</span><span class="chip">XGBoost</span></div></div>
+    </div>
+    <div class="spec">
+      <div class="sw" id="sw"></div>
+      <div class="typ"><div class="aa">Aa</div><small id="tn"></small></div>
+    </div>
+  </section>
+</div>
+<div class="label" id="lbl"></div>
+<script>
+const d=new URLSearchParams(location.search).get('d')||'A';
+document.body.dataset.d=d;
+const info={
+ A:{n:'A · Ink & Signal',h2:'Selected work',sw:['#0A0D14','#111620','#1E2533','#8A94A6','#E8ECF2','#5EEAD4'],t:'Space Grotesk 600 — headings<br>Inter 400/500 — body<br>JetBrains Mono — labels'},
+ B:{n:'B · Neural Noir',h2:'Selected <em style="color:var(--accent)">work</em>',sw:['#0C0A09','#151210','#2A2420','#A39A8F','#F2ECE4','#E9B44C'],t:'Playfair Display 500 — headings<br>Inter 400/500 — body<br>JetBrains Mono — labels'},
+ D:{n:'D · Green, clear face',h2:'Selected work',sw:['#060807','#0D110E','#1C231E','#8D978F','#E6ECE7','#4ADE80'],t:'Space Grotesk 600 — headings<br>Inter 400/500 — body<br>JetBrains Mono — labels'},
+ C:{n:'C · Terminal Editorial',h2:'./selected-work',sw:['#050505','#0D0D0D','#1F1F1F','#8C8C8C','#E4E4E4','#4ADE80'],t:'JetBrains Mono 700 — headings<br>IBM Plex Sans 400/500 — body<br>JetBrains Mono — labels'}}[d];
+document.getElementById('lbl').textContent=info.n;
+document.getElementById('h2').innerHTML=info.h2;
+document.getElementById('tn').innerHTML=info.t;
+document.getElementById('sw').innerHTML=info.sw.map(c=>`<i style="background:${c}">${c}</i>`).join('');
+if(d==='C'){document.getElementById('name').innerHTML='ravin<br>fredico<span style="color:var(--accent)">_</span>';document.getElementById('eb').textContent='> ai_system_analyst --cs-ai --fintech';}
+if(d==='A'||d==='D'){document.getElementById('name').innerHTML='Ravin<br>Fredico';}
+
+// particle portrait from the photo (static frame of the hero)
+const img=new Image();img.src='portrait.jpg';
+img.onload=()=>{
+  const W=215,H=206,o=document.createElement('canvas');o.width=W;o.height=H;const x=o.getContext('2d');x.drawImage(img,0,0);
+  const px=x.getImageData(0,0,W,H).data,cv=document.getElementById('c'),g=cv.getContext('2d'),S=cv.width;
+  const dot=getComputedStyle(document.body).getPropertyValue('--dot').trim();
+  const step=d==='C'?2:d==='D'?1:1.6,scale=S/W*0.92,ox=S*0.04,oy=S*0.06;
+  let seed=7;const r=()=>(seed=(seed*16807)%2147483647)/2147483647;
+  for(let yy=0;yy<H;yy+=step)for(let xx=0;xx<W;xx+=step){
+    const i=((yy|0)*W+(xx|0))*4,R=px[i],G=px[i+1],B=px[i+2];
+    const mx=Math.max(R,G,B),mn=Math.min(R,G,B);
+    if(mn>185&&mx-mn<16)continue;              // drop the light grey backdrop (it darkens toward the edges)
+    const lum=(0.3*R+0.59*G+0.11*B)/255;
+    const a=d==='D'?0.18+0.82*Math.pow(lum,1.15):0.25+0.75*Math.pow(lum,0.8);
+    const jit=d==='D'?.25:.6,jx=(r()-.5)*step*scale*jit,jy=(r()-.5)*step*scale*jit;
+    const z=(lum-.5)*14;                       // fake depth: light parts nearer
+    const sz=(d==='B'?2.6:d==='C'?1.6:d==='D'?1.9:2.1)*(d==='D'?(0.55+lum*0.9):(0.7+lum*0.8));
+    g.fillStyle=`rgba(${dot},${a})`;
+    if(d==='B'){g.shadowColor=`rgba(${dot},.6)`;g.shadowBlur=6}
+    g.beginPath();g.arc(ox+xx*scale+jx+z,oy+yy*scale+jy,sz,0,7);g.fill();
+  }
+  // scattered stray particles hinting at the brain→face→stack morph
+  g.shadowBlur=0;
+  for(let k=0;k<420;k++){const a=r()*7,rad=S*(.42+r()*.12);g.fillStyle=`rgba(${dot},${.08+r()*.25})`;
+    g.beginPath();g.arc(S/2+Math.cos(a)*rad,S/2+Math.sin(a)*rad*.9,1+r()*1.6,0,7);g.fill();}
+  document.body.dataset.ready=1;
+};
+</script>
+</body>
+</html>

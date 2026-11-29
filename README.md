@@ -1,0 +1,41 @@
+# Ravin Fredico portfolio
+
+Personal portfolio for Ravin Fredico. **Phase 1: design prototype, awaiting approval.** No production code
+until the design is approved.
+
+## What's here
+
+| Path | What |
+|---|---|
+| `prototype/dist/index.html` | The self-contained prototype (Three.js, GSAP, Lenis, fonts and portrait inlined) + the CV beside it |
+| `prototype/src/` | Prototype source: `index.html`, `styles.css`, `app.js` (motion), `particles.js` (brain → face → stack), `icons.js` (generated) |
+| `prototype/build.py` | Inlines everything into `dist/index.html` |
+| `prototype/tools/prep_assets.py` | Regenerates `icons.js` (Simple Icons) and the self-hosted fonts |
+| `PRODUCT.md` | Product record (Impeccable init) |
+| `DESIGN.md` | Design tokens and the full motion spec |
+| `docs/BRIEF.md` | Layout and information architecture (Impeccable shape) |
+| `docs/CRITIQUE.md`, `docs/MOTION-REVIEW.md` | Review results and fixes |
+| `docs/screenshots/` | Screenshots at 375 / 768 / 1440, hero morph states, reduced motion, and screen recordings |
+| `design/directions/` | The design directions A–D that were compared |
+| `scripts/shoot.mjs` | Playwright: screenshots and recordings |
+
+## Run it
+
+```bash
+python3 prototype/build.py                             # build dist/index.html
+python3 -m http.server 8766 -d prototype/dist          # open http://127.0.0.1:8766
+node scripts/shoot.mjs                                 # screenshots + recordings (server must be running)
+```
+Recordings come out as `.webm`; convert them with
+`ffmpeg -i in.webm -c:v libx264 -pix_fmt yuv420p out.mp4`.
+
+## Design skills used
+
+Installed with `npx skills add` (not committed; see `skills-lock.json`): ui-ux-pro-max (directions),
+impeccable (product record, brief, critique), taste-skill (art direction), emilkowalski/skill (motion spec
+and review).
+
+## Phase 2 (after approval)
+
+Next.js App Router + React + TypeScript, React Three Fiber for the particles, GSAP + Motion, Tailwind.
+Self-hosted on a VPS (Docker, or Node + Nginx).

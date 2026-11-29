@@ -1,0 +1,6 @@
+.agents/
+.claude/
+.impeccable/
+node_modules/
+__pycache__/
+.DS_Store

@@ -1,0 +1,51 @@
+# Critique: prototype v1 (Impeccable critique + detector)
+
+Target: `prototype/dist/index.html` at 375, 768 and 1440 px, plus the reduced-motion fallback.
+Evidence: `docs/screenshots/`, `impeccable detect`, and Playwright runs with no page errors.
+Run note: Assessment A (the design review) ran in this session rather than as a separate subagent.
+
+## Design health score: 31 / 40 before fixes, 35 / 40 after
+
+| Heuristic | Before | After | Note |
+|---|---|---|---|
+| Visibility of status | 3 | 4 | Nav marks the current section; the projects progress bar shows where you are on the track |
+| Match with the real world | 4 | 4 | Plain copy; every number is from the CV |
+| User control | 3 | 3 | Long pinned project track on desktop (9 cards); nav jumps past it |
+| Consistency | 3 | 4 | One card, button and tag system |
+| Error prevention | 3 | 4 | The page works without WebGL and with reduced motion (one bug fixed, below) |
+| Recognition over recall | 4 | 4 | CV button in the nav at every scroll position |
+| Aesthetic and minimal design | 3 | 4 | Brain was an unreadable blob; now reads as a brain |
+| Accessibility | 2 | 4 | Contrast, 11 px tags, and the decode line shift were fixed |
+| Flexibility | 3 | 3 | Keyboard focus moves along the project track |
+| Help users recognise errors | 3 | 3 | Copy-email falls back to mailto: if the clipboard fails |
+
+## What's working
+- The face reads as Ravin at all three sizes. Glasses, smile and shirt pattern all hold up.
+- A recruiter can reach Projects and the CV in one click from anywhere.
+- No invented claims. Placeholders are visibly marked in amber.
+
+## Priority issues and what happened
+
+| Pri | Issue | Fix | Status |
+|---|---|---|---|
+| P0 | Phones: the sticky canvas hung 100vh past the stage, so logo particles sat on top of the Projects heading | Sticky canvas moved into an absolutely positioned wrapper | Fixed |
+| P0 | No WebGL but motion allowed: entrance styles hid the text and nothing revealed it | Entrance styles only apply when the motion path runs | Fixed |
+| P1 | The brain read as a noisy blob (and overflowed the right edge) | Smaller brain, ridged folds, shorter stem, smaller points; intro gather made time-based | Fixed |
+| P1 | Tertiary text 4.1–4.3:1 | `--text-3` raised to `#808C84` (5.4–5.7:1) | Fixed |
+| P1 | 11 px placeholder tags | 12 px | Fixed |
+| P2 | Coloured glow under the primary button (an AI-UI tell) | Flat lighten on hover | Fixed |
+| P2 | Project cards had a tall empty middle | Removed the fixed min-height; cards size to content | Fixed |
+| P2 | Detector: Inter and Space Grotesk are overused fonts | Kept: they are the fonts Ravin approved in direction D. A swap (for example Satoshi or General Sans with Inter Tight) is an option, his call | Open (user) |
+| P3 | Hero copy says "graduate"; the CV says final semester, convocation Feb 2027 | Kept per the brief's wording | Open (user) |
+
+## Persona red flags
+- **Recruiter, 45 seconds, phone:** CV is in the top bar, projects one tap away. No red flags.
+- **Freelance client:** "Work with me" offers websites and AI agents with linked proof, and the email copies
+  in one tap. There's no pricing or availability line; that needs Ravin's input, not an invented one.
+- **Keyboard user:** a skip link, visible focus, and Tab moves the project track. The pinned section is
+  long; the nav lets you skip it.
+
+## Questions to consider (for Ravin)
+1. The About line "I like agents that are safe to run for real…" is a framing of CV facts (approval
+   queues, audit trails, offline tests). Keep it, or stick strictly to CV wording?
+2. Is "graduate" right for now, or should it say "final-year" until Feb 2027?
