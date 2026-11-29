@@ -127,9 +127,9 @@
     }
     document.getElementById('gh-cal').innerHTML = cells.join('');
     const hs = document.querySelector('.heat-scroll'); hs.scrollLeft = hs.scrollWidth;   // phones: start at the recent end
-    document.getElementById('gh-total').textContent = `${(GH.total || total).toLocaleString('en-US')} contributions in the last year`;
+    document.getElementById('gh-total').innerHTML = `${(GH.total || total).toLocaleString('en-US')} contributions in the last year<span>, including private work</span>`;
     const escH = (v) => String(v).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-    document.getElementById('gh-feed').innerHTML = GH.feed.map((f) => `<li><span class="msg">${escH(f.msg)}</span><span class="repo">${escH(f.repo)}</span><time datetime="${f.date}">${new Date(f.date + 'T00:00:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'short' })}</time></li>`).join('');
+    document.getElementById('gh-feed').innerHTML = GH.feed.map((f) => `<li><time datetime="${f.date}">${new Date(f.date + 'T00:00:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'short' })}</time><span class="msg" title="${escH(f.msg)}">${escH(f.msg)}</span><span class="repo">${escH(f.repo)}</span></li>`).join('');
   }
 
   /* Email copy + toast (M11) */
