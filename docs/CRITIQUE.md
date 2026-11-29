@@ -96,3 +96,11 @@ Added: "Shipping record" (AgentCX card from the CV + real commit calendar + late
 (problem, how it works diagram, what was built, results, decisions; "what I'd do differently" and TEDD's "my part"
 left for Ravin), share image (`og.png`) and meta tags. Reduced: strongest projects first (AgentCX, Agent Orchestra,
 Scribe & Critic, Kasatria, jklkredit); Experience bullets shortened. Checked at 9 sizes and on all case pages.
+
+## Round 6 (2026-11-29): moving stack, photo strip, service rows
+
+From Ravin's picks (Mobbin references, kept out of git in `design/references/`): tech stack as one moving row of
+logo tiles per group (ClickUp-style strip), Leadership as a moving strip of overlapping photo frames (Retool-style;
+blank until photos arrive) above the two roles, Work with me as detail rows with small diagrams (metic.-style,
+no prices). Reduced motion: rows sit still, wrap, and show each logo once (bug fixed: the loop-copy selector also
+hid the icons). Built on the component sheet first, then ported; 9 sizes checked.

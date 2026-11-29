@@ -18,7 +18,7 @@ const sizes = [[320, 640], [375, 812], [414, 896], [600, 900], [768, 1024], [102
     await p.goto('http://127.0.0.1:8766/index.html'); await p.waitForTimeout(2600);
     await p.screenshot({ path: `${OUT}/${w}x${h}-hero.png` });
     const culprits = await p.evaluate(() => [...document.querySelectorAll('body *')]
-      .filter((e) => { const r = e.getBoundingClientRect(); return r.width && r.right > innerWidth + 1 && !e.closest('.car-track,.pick,.stage-canvas,.toast'); })
+      .filter((e) => { const r = e.getBoundingClientRect(); return r.width && r.right > innerWidth + 1 && !e.closest('.car-track,.pick,.stage-canvas,.toast,.mq,.heat-scroll'); })
       .slice(0, 5).map((e) => `${e.tagName.toLowerCase()}.${e.className}`));
     const over = await p.evaluate(() => document.documentElement.scrollWidth - innerWidth);
     // projects

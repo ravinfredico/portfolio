@@ -183,29 +183,42 @@ h3{font:600 24px/1.15 var(--f-head);letter-spacing:-.02em}
 .xp-what li::before{content:"";position:absolute;left:0;top:.75em;width:8px;height:1px;background:var(--text-3)}
 @media (max-width:767px){.xp{grid-template-columns:1fr;gap:12px;margin-top:40px}.xp+.xp{padding-top:40px}}
 
-/* Stack bento (M10) */
-.bento{display:grid;grid-template-columns:repeat(6,1fr);gap:16px;margin-top:48px}
-.cell{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-card);padding:28px;display:flex;flex-direction:column;gap:20px}
-.cell-ai{grid-column:span 4}.cell-lang{grid-column:span 2}.cell-fw{grid-column:span 3}.cell-tools{grid-column:span 3}
-.cell h3{font-size:18px}
-.icons{display:flex;flex-wrap:wrap;gap:10px}
-.chip{--c:#fff;display:flex;align-items:center;gap:10px;padding:10px 14px 10px 12px;border-radius:10px;font-size:14px;font-weight:500;color:var(--text);
-  background:color-mix(in srgb,var(--c) 9%,var(--bg));border:1px solid color-mix(in srgb,var(--c) 30%,var(--line));transition:border-color var(--dur-hover) ease,background-color var(--dur-hover) ease}
-.chip svg{width:18px;height:18px;fill:var(--c);flex:none}
-@media (hover:hover) and (pointer:fine){.chip:hover{border-color:color-mix(in srgb,var(--c) 70%,var(--line));background:color-mix(in srgb,var(--c) 16%,var(--bg))}}
-@media (max-width:1023px){.cell-ai,.cell-lang,.cell-fw,.cell-tools{grid-column:span 6}}
-@media (max-width:767px){.cell{padding:20px}}
-
-/* Leadership + Work */
-.lead-grid,.offers{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:48px}
-.lead-item,.offer{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-card);padding:32px}
-.lead-item h3,.offer h3{margin-top:12px}
-.offer h3{margin-top:0}
-.lead-item>p:last-child,.offer p{margin-top:16px;color:var(--text-2)}
-.offer .proof{font-size:14px;color:var(--text-3)}
-.offer .proof a,.lead-item a{color:var(--text);text-decoration:underline;text-decoration-color:var(--line-strong);text-underline-offset:4px}
-.offer .proof a:hover{color:var(--accent);text-decoration-color:var(--accent)}
-@media (max-width:767px){.lead-grid,.offers{grid-template-columns:1fr}.lead-item,.offer{padding:24px}}
+/* Stack rows, photo strip, service rows (M10) */
+/* Marquee (tech stack rows, photo strip): constant linear motion, pauses on hover, static under reduced motion */
+.mq{position:relative;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.mq-track{display:flex;gap:12px;width:max-content;animation:mq var(--dur,48s) linear infinite}
+.mq.rev .mq-track{animation-direction:reverse}
+@media (hover:hover) and (pointer:fine){.mq:hover .mq-track{animation-play-state:paused}}
+@keyframes mq{to{transform:translateX(calc(-50% - 6px))}}
+.stack-rows{display:flex;flex-direction:column;gap:14px;margin-top:32px}
+.srow{display:grid;grid-template-columns:150px minmax(0,1fr);gap:16px;align-items:center}
+.srow h3{font-size:15px;color:var(--text-2);font-weight:500}
+@media (max-width:700px){.srow{grid-template-columns:1fr;gap:8px}}
+.tile{--c:#fff;flex:none;display:flex;align-items:center;gap:10px;height:56px;padding:0 18px 0 14px;border-radius:12px;background:var(--surface);border:1px solid color-mix(in srgb,var(--c) 22%,var(--line));font-size:14px;font-weight:500;white-space:nowrap}
+.tile svg{width:22px;height:22px;fill:var(--c);flex:none}
+.photo-strip{margin-top:32px}
+.photo-strip .mq-track{gap:0;align-items:center;padding:24px 0}
+.pframe{flex:none;width:300px;aspect-ratio:4/3;margin-right:-28px;border-radius:14px;background:var(--surface-2);border:1px dashed var(--line-strong);display:grid;place-items:center;color:var(--text-3);font:400 12px var(--f-mono);box-shadow:0 18px 40px -24px rgba(0,0,0,.9)}
+.pframe:nth-child(3n+1){transform:rotate(-2deg) translateY(6px)}.pframe:nth-child(3n+2){transform:rotate(1.5deg) translateY(-8px);width:340px}.pframe:nth-child(3n){transform:rotate(-.5deg) translateY(10px);width:260px}
+.pframe svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.5;display:block;margin:0 auto 6px}
+@media (max-width:700px){.pframe{width:220px}.pframe:nth-child(3n+2){width:250px}.pframe:nth-child(3n){width:200px}}
+.lead-roles{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:8px}
+@media (max-width:700px){.lead-roles{grid-template-columns:1fr}}
+.lead-roles article{border-top:1px solid var(--line);padding-top:18px}
+.lead-roles h3{margin-top:8px}.lead-roles p:last-child{margin-top:10px;color:var(--text-2);font-size:15px}
+@media (prefers-reduced-motion:reduce){.mq{-webkit-mask-image:none;mask-image:none}.mq-track{animation:none;flex-wrap:wrap;width:auto}.mq-track>[aria-hidden=true]{display:none}.pframe{transform:none!important;margin-right:0}}
+/* Work with me: detail rows with small diagrams */
+.svc{border-top:1px solid var(--line);margin-top:32px}
+.svc-row{display:grid;grid-template-columns:180px minmax(0,1fr) auto;gap:28px;align-items:center;padding:28px 0;border-bottom:1px solid var(--line)}
+.svc-row svg{width:180px;height:112px;display:block}
+.svc-row h3{font-size:clamp(26px,3vw,34px)}
+.svc-row .tag{margin-top:6px;color:var(--text);font-size:16px}
+.svc-row .desc{margin-top:8px;color:var(--text-2);font-size:15px;max-width:58ch}
+.svc-row .go{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;border:1px solid var(--line-strong);color:var(--text);text-decoration:none;transition:background-color 200ms ease,border-color 200ms ease}
+@media (hover:hover) and (pointer:fine){.svc-row .go:hover{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}}
+@media (max-width:700px){.svc-row{grid-template-columns:1fr;gap:14px}.svc-row .go{justify-self:start}}
+.lead-org{margin-top:4px;color:var(--text-2);font-size:14px}
+.lead-roles p.pmeta{font:400 12px/1.4 var(--f-mono);color:var(--text-3)}
 
 /* Contact (M11 toast) */
 .contact{padding-bottom:calc(var(--sec) + 24px)}

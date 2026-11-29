@@ -13,22 +13,21 @@
   root.classList.add(motion ? 'is-motion' : 'is-static');
   if (motion) root.classList.add('js-anim');
 
-  /* Stack bento: real logos in brand colour; logos that are black by brand use light ink */
+  /* Tech stack rows (M10): one marquee row per group; the loop copy is hidden from assistive tech */
   const lum = (h) => [1, 3, 5].map((k) => parseInt(h.slice(k, k + 2), 16) / 255)
     .map((v) => v <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4).reduce((a, v, k) => a + v * [.2126, .7152, .0722][k], 0);
-  document.querySelectorAll('.cell').forEach((cell) => {
-    const h = document.createElement('h3'); h.textContent = cell.dataset.group; cell.appendChild(h);
-    const ul = document.createElement('ul'); ul.className = 'icons';
-    cell.dataset.icons.split(',').forEach((slug) => {
-      const ic = window.ICONS[slug]; if (!ic) return;
-      const li = document.createElement('li'); li.className = 'chip';
-      li.style.setProperty('--c', lum(ic.hex) < .08 ? '#E6ECE7' : ic.hex);
-      li.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${ic.path}"/></svg>`;
-      li.appendChild(document.createTextNode(ic.name));
-      ul.appendChild(li);
-    });
-    cell.appendChild(ul);
-  });
+  {
+    const rows = [['AI & ML', 'pytorch,huggingface,scikitlearn,tensorflow,googlegemini,openai', 52], ['Languages', 'python,php,typescript,javascript,openjdk,cplusplus,mysql', 60],
+      ['Frameworks', 'laravel,nodedotjs,react,nextdotjs,flask,tailwindcss', 56], ['Tools', 'git,github,claude,figma,supabase,auth0', 50]];
+    const tiles = (list, hide) => list.split(',').map((sl) => { const ic = window.ICONS[sl]; const c = lum(ic.hex) < .08 ? '#E6ECE7' : ic.hex;
+      return `<span class="tile" style="--c:${c}"${hide ? ' aria-hidden="true"' : ''}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${ic.path}"/></svg>${ic.name}</span>`; }).join('');
+    document.getElementById('stack-rows').innerHTML = rows.map(([g, list, d], k) =>
+      `<div class="srow"><h3>${g}</h3><div class="mq${k % 2 ? ' rev' : ''}" style="--dur:${d}s"><div class="mq-track">${tiles(list)}${tiles(list, true)}${tiles(list, true)}${tiles(list, true)}</div></div></div>`).join('');
+    // Leadership photo strip: blank frames until Ravin's photos arrive
+    const frame = (k, hide) => `<div class="pframe"${hide ? ' aria-hidden="true"' : ''}><div><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="14" rx="2"/><circle cx="12" cy="13" r="3.5"/><path d="M8 6l1.5-2h5L16 6"/></svg>Photo ${k + 1}</div></div>`;
+    const six = (hide) => Array.from({ length: 6 }, (_, k) => frame(k, hide)).join('');
+    document.getElementById('photo-track').innerHTML = six(false) + six(true);
+  }
 
   /* Projects carousel (M7). Drag or swipe tracks 1:1; release snaps on the drawer curve.
      A long drag OR a quick flick advances. Trackpad swipes and keyboard arrows work too. */
@@ -249,8 +248,6 @@
   gsap.utils.toArray('[data-reveal]').forEach((el) => {
     gsap.to(el, { opacity: 1, y: 0, duration: 0.6, ease: 'power4.out', scrollTrigger: { trigger: el, start: 'top 85%', once: true } });
   });
-  gsap.set('.cell', { opacity: 0.001, y: 16 });
-  ScrollTrigger.create({ trigger: '#bento', start: 'top 80%', once: true, onEnter: () => gsap.to('.cell', { opacity: 1, y: 0, duration: 0.5, ease: 'power4.out', stagger: 0.04 }) });
 
 
   addEventListener('load', () => ScrollTrigger.refresh());
