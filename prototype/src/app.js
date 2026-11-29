@@ -10,8 +10,10 @@
   const webgl = (() => { try { const c = document.createElement('canvas'); return !!(c.getContext('webgl') || c.getContext('experimental-webgl')); } catch (e) { return false; } })();
   const motion = !reduce && webgl && !!window.gsap;
 
+  // The head script already set js-anim (entrance styles) when motion is allowed; drop it if this run is static.
   root.classList.add(motion ? 'is-motion' : 'is-static');
-  if (motion) root.classList.add('js-anim');
+  root.classList.toggle('js-anim', motion);
+  window.__appStarted = true;
 
   /* Tech stack rows (M10): one marquee row per group; the loop copy is hidden from assistive tech */
   const lum = (h) => [1, 3, 5].map((k) => parseInt(h.slice(k, k + 2), 16) / 255)
@@ -223,8 +225,12 @@
 
   /* Particles (M1-M3) */
   const stage = document.getElementById('stage');
-  window.Particles.init({ canvas: particlesCanvas, stage, mobile: lowPower, stackedQuery: STACKED_QUERY }).then((ps) => {
-    if (!ps) return;
+  window.Particles.init({ canvas: particlesCanvas, stage, copy: document.querySelector('.hero-copy'), mobile: lowPower, stackedQuery: STACKED_QUERY }).then((ps) => {
+    if (!ps) {                                          // WebGL or three.js failed: fall back to the still face
+      particlesCanvas.hidden = true; faceStatic.hidden = false;
+      window.Particles.drawStatic(faceStatic, lowPower, STACKED_QUERY);
+      return;
+    }
     window.__particles = ps;
     ScrollTrigger.create({ trigger: stage, start: 'top top', end: 'bottom bottom', onUpdate: (s) => ps.setProgress(s.progress) });
     const hint = document.querySelector('.scroll-hint');

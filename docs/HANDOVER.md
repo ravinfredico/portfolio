@@ -9,7 +9,7 @@ Last updated 2026-11-29. Read this first, then `README.md`, `DESIGN.md`, `PRODUC
 | Live prototype (private artifact) | https://claude.ai/artifact/4g4845VCv8tsAYmxYyZbct |
 | Component sheet (private artifact) | https://claude.ai/artifact/HFtvw6p51yJvhqGP8yTm5K |
 | Prototype source | `prototype/src/` (index.html, styles.css, app.js, particles.js, projects.js, github.js, icons.js, case/) |
-| Build | `python3 prototype/build.py` → `prototype/dist/` (self-contained index + case pages + media + og.png) |
+| Build | `python3 prototype/build.py` → `prototype/dist/` (42 KB index + `assets/` scripts and fonts + case pages + media + og.png) |
 | Component sheet source | `design/components/src.html` → `index.html` (icons inlined) |
 | Checks | `node scripts/responsive.js` (9 sizes; serve `prototype/dist` on :8766 first), `node scripts/shoot.mjs` |
 | Design references | `design/references/` (Mobbin screenshots, gitignored) |
@@ -28,6 +28,13 @@ GSAP + Motion, Tailwind, self-hosted on a VPS with Docker or Node + Nginx) start
 - Case studies: `case/agentcx`, `case/agent-orchestra`, `case/tedd` (from `prototype/tools/make_cases.py`).
 - Experience, Tech stack (moving logo rows), Leadership (moving photo strip, frames blank), Work with me
   (detail rows with small diagrams), Contact (copy email, LinkedIn blue, GitHub, Download CV).
+
+- Load speed (2026-11-29): page split into a small HTML file + deferred hashed scripts; three.js loads only after the
+  page is up. Publishing the prototype artifact now needs the `files` map: `assets/*` (both hashed scripts, three.min.js,
+  fonts) and `case/*.html`; media and og.png are already on the artifact.
+- Responsive hero (2026-11-29): on stacked layouts the shape is fitted into the free band between the nav and the hero
+  copy (`stackedBand` in particles.js), so it never sits under the nav on short phones or leaves a hole on tablets.
+  Phone "Work with me" rows are compact (small diagram, arrow beside it).
 
 ## Rules Ravin set (keep them)
 - CV is the only source for facts. Never invent or embellish. Mark gaps; ask him.

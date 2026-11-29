@@ -5,10 +5,26 @@
   'use strict';
 
   const PORTRAIT = '../assets/portrait.jpg';          // rewritten to a data URI by the build
+  const THREE_SRC = '../vendor/three.min.js';         // rewritten by the build; loaded only when the WebGL path runs
   const STACK_LOGOS = ['python', 'pytorch', 'huggingface', 'laravel', 'react', 'typescript', 'nextdotjs', 'claude'];
 
   // Seeded random so every load looks the same (stable screenshots, stable morph).
   function rng(seed) { let s = seed >>> 0; return () => ((s = (s * 1664525 + 1013904223) >>> 0) / 4294967296); }
+
+  function loadScript(src) {
+    return new Promise((res, rej) => { const s = document.createElement('script'); s.src = src; s.async = true; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
+  }
+
+  // Stacked hero: fit the shape into the free band between the nav and the top of the hero copy,
+  // so it never sits under the nav (short phones) or leaves a hole above the copy (tablets).
+  function stackedBand(w, h, copy) {
+    const NAV = 72, GAP = 16;
+    let copyTop = h * 0.55;
+    if (copy) { const sticky = copy.closest('.hero-sticky') || document.body; copyTop = copy.getBoundingClientRect().top - sticky.getBoundingClientRect().top; }
+    const band = Math.max(120, copyTop - GAP - NAV);
+    const size = Math.min(band, w * 0.8, 560);           // shape is about 1 unit tall and 1.05 wide
+    return { size, center: NAV + band / 2 };
+  }
 
   function loadImage(src) {
     return new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = src; });
@@ -128,6 +144,7 @@
 
   async function init(opts) {
     const canvas = opts.canvas, mobile = opts.mobile;
+    if (!window.THREE) { try { await loadScript(THREE_SRC); } catch (e) { return null; } }
     const THREE = window.THREE;
     let renderer;
     try { renderer = new THREE.WebGLRenderer({ canvas, antialias: false, alpha: true, powerPreference: 'high-performance' }); }
@@ -183,15 +200,15 @@
       renderer.setPixelRatio(pr); renderer.setSize(w, h, false);
       camera.aspect = w / h; camera.updateProjectionMatrix();
       const visH = 2 * 6 * Math.tan((35 / 2) * Math.PI / 180), visW = visH * camera.aspect;
-      let scale, ox, oy;
+      let scale, ox, oy, stackK = 0.72;
       const side = !matchMedia(opts.stackedQuery).matches;   // side-by-side hero (wide, landscape)
       // side-by-side: the shape lives in the right ~45% and never reaches the copy column
       if (side) { scale = Math.min(visH * 0.72, visW * (w < 1200 ? 0.34 : 0.42)); ox = visW * (w < 1200 ? 0.28 : 0.24); oy = -visH * 0.01; }
-      else { const short = h < 700; scale = Math.min(visH * (short ? 0.3 : 0.4), visW * 0.82); ox = 0; oy = visH * (short ? 0.31 : 0.25); }   // short phones: smaller, higher
+      else { const b = stackedBand(w, h, opts.copy); scale = b.size / h * visH; ox = 0; oy = (h / 2 - b.center) / h * visH; stackK = Math.min(1.15, Math.max(0.72, w * 0.8 / (1.24 * b.size))); }   // short bands: widen the logo grid
       uniforms.uScale.value = scale; uniforms.uOffset.value.set(ox, oy, 0);
       // stack offset is in shape units (multiplied by uScale in the shader)
       if (side) { uniforms.uStackK.value = 0.9; uniforms.uStackOff.value.set(-0.04, 0, 0); }
-      else { uniforms.uStackK.value = 0.72; uniforms.uStackOff.value.set(0, (visH * 0.33 - oy) / scale, 0); }
+      else { uniforms.uStackK.value = stackK; uniforms.uStackOff.value.set(0, 0, 0); }   // logos stay in the same free band as the face
       uniforms.uPR.value = pr;
       // dot diameter ~ sample spacing in CSS px
       uniforms.uPx.value = (scale / visH) * h / img.naturalHeight * step * 1.05;
@@ -230,7 +247,7 @@
     const g = canvas.getContext('2d'); g.scale(pr, pr);
     let size, cx, cy;
     if (!matchMedia(stackedQuery).matches) { size = Math.min(h * 0.72, w * 0.42); cx = w * 0.72; cy = h * 0.5; }
-    else { size = Math.min(h * 0.4, w * 0.82); cx = w / 2; cy = h * 0.27; }
+    else { const b = stackedBand(w, h, document.querySelector('.hero-copy')); size = b.size; cx = w / 2; cy = b.center; }
     const dot = size / img.naturalHeight * step;
     for (const p of pts) {
       g.fillStyle = `rgba(74,222,128,${0.14 + 0.86 * Math.pow(p.lum, 1.15)})`;

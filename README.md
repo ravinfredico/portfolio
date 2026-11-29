@@ -7,10 +7,10 @@ until the design is approved.
 
 | Path | What |
 |---|---|
-| `prototype/dist/index.html` | The self-contained prototype (Three.js, GSAP, Lenis, fonts and portrait inlined) + `media/` beside it |
+| `prototype/dist/index.html` | The prototype page (42 KB: CSS inlined) + `assets/` (deferred `motion.<hash>.js` and `app.<hash>.js`, lazily loaded `three.min.js`, woff2 fonts) + `media/` |
 | `prototype/src/` | Prototype source: `index.html`, `styles.css`, `app.js` (motion, carousel), `particles.js` (brain → face → stack), `projects.js` (project data), `icons.js` (generated) |
 | `design/components/` | The component sheet (carousel, status lights, chips) built and approved before porting |
-| `prototype/build.py` | Inlines everything into `dist/index.html` and `dist/case/*.html`; copies media, share image, CV (if present) |
+| `prototype/build.py` | Builds `dist/`: inlines CSS, bundles scripts into two hashed deferred files, writes fonts, copies three.js, media, share image, CV (if present) |
 | `prototype/tools/make_cases.py` | Generates the case-study pages (AgentCX, Agent Orchestra, TEDD) from one template |
 | `prototype/src/github.js` | GitHub snapshot (Ravin's own commits); phase 2 fetches it hourly from the GitHub API |
 | `prototype/tools/prep_assets.py` | Regenerates `icons.js` (Simple Icons) and the self-hosted fonts |
@@ -26,12 +26,20 @@ until the design is approved.
 ## Run it
 
 ```bash
-python3 prototype/build.py                             # build dist/index.html
+python3 prototype/build.py                             # build dist/
 python3 -m http.server 8766 -d prototype/dist          # open http://127.0.0.1:8766
 node scripts/shoot.mjs                                 # screenshots + recordings (server must be running)
 ```
 Recordings come out as `.webm`; convert them with
 `ffmpeg -i in.webm -c:v libx264 -pix_fmt yuv420p out.mp4`.
+
+## Load speed
+
+The first paint needs only the 42 KB HTML (CSS inlined) and two preloaded fonts. gsap, ScrollTrigger and Lenis
+(`motion.<hash>.js`) and our scripts (`app.<hash>.js`) are `defer`red. three.js (594 KB) is never in the page:
+`particles.js` fetches it once the page is up, and only on the WebGL path. The particle "gather" intro covers that
+wait. Measured on a 390 px phone with 4x CPU throttling and ~1.6 Mbps (no gzip, so real hosting is faster):
+LCP 1,080 → 408 ms, scripts ready 5.9 → 2.5 s; on 4G, scripts ready 1.76 → 0.77 s.
 
 ## Design skills used
 

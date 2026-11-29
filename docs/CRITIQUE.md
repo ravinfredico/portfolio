@@ -104,3 +104,17 @@ logo tiles per group (ClickUp-style strip), Leadership as a moving strip of over
 blank until photos arrive) above the two roles, Work with me as detail rows with small diagrams (metic.-style,
 no prices). Reduced motion: rows sit still, wrap, and show each logo once (bug fixed: the loop-copy selector also
 hid the icons). Built on the component sheet first, then ported; 9 sizes checked.
+
+## Round 7 (2026-11-29): load speed and responsive pass
+
+| Issue | Fix |
+|---|---|
+| The page was one 985 KB HTML file (three.js, GSAP and base64 fonts inlined); nothing was cacheable and phones parsed 600 KB of three.js before anything worked | 42 KB HTML with inlined CSS; preloaded woff2 fonts; GSAP/Lenis and our code as two deferred, content-hashed files; three.js fetched by particles.js after load, only on the WebGL path. If three.js fails, the still face is drawn |
+| Entrance styles would flash with deferred scripts | A tiny head script sets the entrance class early (not under reduced motion); a 4 s timer removes it if the scripts never arrive |
+| 320×640: the brain sat under the nav | Shape fitted between the nav and the hero copy |
+| 600–768 px portrait: a large empty band above the copy | Same fit; the face now fills the space |
+| Stack logos touched the nav on tablets; tiny on short phones | Logos share the face's band; the grid widens on short bands |
+| Phone "Work with me" rows: big diagram, lone arrow below | Small diagram with the arrow beside it (sheet first, then site) |
+
+Measured (390 px phone, 4x CPU, ~1.6 Mbps, no gzip): LCP 1,080 → 408 ms; scripts ready 5.9 → 2.5 s. 9 sizes: no overflow,
+no errors, the carousel drags at every size.
