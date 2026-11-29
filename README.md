@@ -1,12 +1,15 @@
 # Ravin Fredico portfolio
 
-Personal portfolio for Ravin Fredico. **Phase 1: design prototype, awaiting approval.** No production code
-until the design is approved.
+Personal portfolio for Ravin Fredico. **Phase 2: the production site** (`web/`, Next.js), approved
+2026-11-29, deployed to a VPS with Docker (`deploy/`). The phase 1 HTML prototype stays in `prototype/` as the design
+reference.
 
 ## What's here
 
 | Path | What |
 |---|---|
+| `web/` | **The site**: Next.js 16 + React Three Fiber + GSAP + Motion + Tailwind. See `web/README.md` |
+| `deploy/` | Docker Compose (app + Nginx), HTTPS steps, `update.sh`. See `deploy/README.md` |
 | `prototype/dist/index.html` | The prototype page (42 KB: CSS inlined) + `assets/` (deferred `motion.<hash>.js` and `app.<hash>.js`, lazily loaded `three.min.js`, woff2 fonts) + `media/` |
 | `prototype/src/` | Prototype source: `index.html`, `styles.css`, `app.js` (motion, carousel), `particles.js` (brain → face → stack), `projects.js` (project data), `icons.js` (generated) |
 | `design/components/` | The component sheet (carousel, status lights, chips) built and approved before porting |
@@ -47,10 +50,10 @@ Installed with `npx skills add` (not committed; see `skills-lock.json`): ui-ux-p
 impeccable (product record, brief, critique), taste-skill (art direction), emilkowalski/skill (motion spec
 and review).
 
-## Phase 2 (after approval)
+## Phase 2
 
-Next.js App Router + React + TypeScript, React Three Fiber for the particles, GSAP + Motion, Tailwind.
-Self-hosted on a VPS (Docker, or Node + Nginx).
+Built in `web/` and deployed with `deploy/`. Remaining: domain + HTTPS, self-hosted analytics (Umami or
+Plausible), Leadership photos, the "FOR RAVIN TO WRITE" text.
 
 ## Project media
 

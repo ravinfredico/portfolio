@@ -8,9 +8,9 @@ web
 
 ## Stack
 
-- Phase 1 (now): one self-contained HTML prototype with Three.js, GSAP + ScrollTrigger and Lenis.
-- Phase 2 (only after the design is approved): Next.js App Router, React, TypeScript, React Three Fiber,
-  GSAP + Motion, Tailwind. Self-hosted on Ravin's VPS (Docker, or Node + Nginx).
+- Phase 1 (done): HTML prototype with Three.js, GSAP + ScrollTrigger and Lenis (`prototype/`), the design reference.
+- Phase 2 (approved 2026-11-29, built): Next.js 16 App Router, React 19, TypeScript, React Three Fiber,
+  GSAP + Motion, Tailwind 4 (`web/`). Self-hosted on Ravin's VPS with Docker Compose + Nginx (`deploy/`).
 
 ## Users
 

@@ -118,3 +118,21 @@ hid the icons). Built on the component sheet first, then ported; 9 sizes checked
 
 Measured (390 px phone, 4x CPU, ~1.6 Mbps, no gzip): LCP 1,080 → 408 ms; scripts ready 5.9 → 2.5 s. 9 sizes: no overflow,
 no errors, the carousel drags at every size.
+
+## Round 8 (2026-11-29): phase 2 port (Next.js)
+
+Ravin approved phase 2. `web/` is a port of the approved prototype, not a redesign:
+
+| Check | Result |
+|---|---|
+| 9 sizes (320–1920), next build behind Nginx | No overflow, no page errors, carousel drags at every size |
+| Side by side with prototype screenshots (375, 768, 1440: every section) | Same layout, type, colours, particle states |
+| Reduced motion | Still face, rows static |
+| Case pages, 404, robots, sitemap, CV route | Working; CV served from a mounted folder, 404 text if absent |
+| Full Docker stack (app + Nginx) | Builds, healthy, serves gzip; 9 sizes pass |
+| Load (390 px phone, 4x CPU, ~1.6 Mbps) | First paint 0.58 s, page ready 0.58 s, load 2.3 s (prototype: 0.42 s, 2.5 s, 6.0 s) |
+
+Found and fixed during the port: particles invisible (R3F `<shaderMaterial>` props did not bind the uniforms; now a
+constructed ShaderMaterial), particle green too dark (THREE.Color converts to linear; now raw sRGB), 510 KB HTML
+(logo paths repeated in four marquee copies plus the React payload; now an SVG sprite file and a compact calendar,
+35 KB gzipped), toast stuck mid-page (a transformed ancestor trapped `position: fixed`; now a portal).

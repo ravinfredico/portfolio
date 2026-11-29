@@ -1,10 +1,11 @@
 // Responsive check: 9 viewports. Reports horizontal overflow (and the culprits), page errors,
 // and whether a drag moves the projects carousel. Screens go to docs/screenshots/responsive/.
 // Usage: serve prototype/dist on :8766, then node scripts/responsive.js
+// Next.js build: BASE=http://127.0.0.1:3000/ node scripts/responsive.js (OUT=... to keep the prototype screens)
 const { chromium } = require('playwright');
 const path = require('path');
 const fs = require('fs');
-const OUT = path.join(__dirname, '../docs/screenshots/responsive');
+const OUT = process.env.OUT || path.join(__dirname, '../docs/screenshots/responsive');
 fs.mkdirSync(OUT, { recursive: true });
 const sizes = [[320, 640], [375, 812], [414, 896], [600, 900], [768, 1024], [1024, 768], [1280, 800], [1440, 900], [1920, 1080]];
 
@@ -15,7 +16,7 @@ const sizes = [[320, 640], [375, 812], [414, 896], [600, 900], [768, 1024], [102
     const ctx = await b.newContext({ viewport: { width: w, height: h }, hasTouch: touch, isMobile: w < 768 });
     const p = await ctx.newPage();
     const errs = []; p.on('pageerror', (e) => errs.push(e.message));
-    await p.goto('http://127.0.0.1:8766/index.html'); await p.waitForTimeout(2600);
+    await p.goto(process.env.BASE || 'http://127.0.0.1:8766/index.html'); await p.waitForTimeout(2600);
     await p.screenshot({ path: `${OUT}/${w}x${h}-hero.png` });
     const culprits = await p.evaluate(() => [...document.querySelectorAll('body *')]
       .filter((e) => { const r = e.getBoundingClientRect(); return r.width && r.right > innerWidth + 1 && !e.closest('.car-track,.pick,.stage-canvas,.toast,.mq,.heat-scroll'); })
