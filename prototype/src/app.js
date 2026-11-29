@@ -124,11 +124,11 @@
     const cells = []; let total = 0;
     for (let d = new Date(start); d <= end; d.setDate(d.getDate() + 1)) {
       const k = d.toISOString().slice(0, 10), n = GH.days[k] || 0; total += n;
-      cells.push(`<i data-l="${n === 0 ? 0 : n < 2 ? 1 : n < 4 ? 2 : n < 7 ? 3 : 4}" title="${n} commit${n === 1 ? '' : 's'} on ${k}"></i>`);
+      cells.push(`<i data-l="${n === 0 ? 0 : n < 6 ? 1 : n < 16 ? 2 : n < 31 ? 3 : 4}" title="${n} contribution${n === 1 ? '' : 's'} on ${k}"></i>`);
     }
     document.getElementById('gh-cal').innerHTML = cells.join('');
     const hs = document.querySelector('.heat-scroll'); hs.scrollLeft = hs.scrollWidth;   // phones: start at the recent end
-    document.getElementById('gh-total').textContent = `${total} commits in the last year`;
+    document.getElementById('gh-total').textContent = `${(GH.total || total).toLocaleString('en-US')} contributions in the last year`;
     const escH = (v) => String(v).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
     document.getElementById('gh-feed').innerHTML = GH.feed.map((f) => `<li><span class="msg">${escH(f.msg)}</span><span class="repo">${escH(f.repo)}</span><time datetime="${f.date}">${new Date(f.date + 'T00:00:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'short' })}</time></li>`).join('');
   }

@@ -79,7 +79,7 @@ input,button{font:inherit;color:inherit;caret-color:var(--accent)}
 .display{font:600 clamp(56px,8vw,96px)/.95 var(--f-head);letter-spacing:-.035em;white-space:nowrap}
 .display .ch{display:inline-block;text-align:center}
 .role{margin-top:20px;font-size:17px;color:var(--text-2)}
-.lead{margin-top:24px;font-size:19px;line-height:1.55;color:var(--text-2);max-width:52ch}
+.lead{margin-top:28px;font-size:19px;line-height:1.55;color:var(--text-2);max-width:52ch}
 .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:36px}
 .scroll-hint{position:absolute;left:50%;bottom:28px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:10px;font:500 12px/1 var(--f-mono);color:var(--text-3);letter-spacing:.08em}
 .scroll-hint span{width:1px;height:36px;background:linear-gradient(var(--accent),transparent);transform-origin:top;animation:hint 2.4s var(--ease-in-out) infinite}

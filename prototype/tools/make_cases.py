@@ -25,16 +25,16 @@ def box(x, y, w, h, title, sub=(), tone="plain"):
 
 CASES = [
     {
-        "slug": "agentcx", "title": "AgentCX", "meta": "Case study · Aivion Technologies · Jun–Aug 2026",
+        "slug": "agentcx", "title": "AgentCX", "meta": "Case study, Aivion Technologies, Jun–Aug 2026",
         "lead": "A multi-tenant platform where AI agents handle customer operations: CRM, a customer data platform, an omnichannel inbox and a bulk file loader. Now in client UAT.",
         "facts": [("Role", "Primary developer (85% of commits)"), ("Stack", "PHP 8.3, Laravel, MySQL"), ("AI", "OpenRouter, Gemini, OpenAI"), ("Status", "Client UAT")],
-        "media": None, "url": "agentcx · client platform", "status": ("Private", ""),
+        "media": None, "url": "agentcx / client platform", "status": ("Private", ""),
         "problem": "The client's support team answers customers across Facebook, Instagram, TikTok, LINE, Lazada and Shopee. AI agents can draft and send replies, but some actions, like large refunds, cancelling after shipping or legal topics, are too risky to automate fully.",
         "flow": ('Messages from six channels go to one inbox; an AI agent drafts a reply with tools; a QC gate checks it; high-risk actions wait for human approval; the reply is sent and audit-trailed.',
-                 box(0, 66, 140, 98, "6 channels", ("FB · IG · TikTok", "LINE · Lazada", "Shopee")) + box(165, 85, 110, 60, "Inbox")
+                 box(0, 66, 140, 98, "6 channels", ("Facebook, Instagram", "TikTok, LINE", "Lazada, Shopee")) + box(165, 85, 110, 60, "Inbox")
                  + box(310, 70, 140, 90, "AI agent", ("tool-calling loop",), "accent") + box(485, 85, 100, 60, "QC gate")
                  + box(620, 85, 140, 60, "Send", ("audit-trailed",)) + box(460, 180, 150, 46, "Human approval", (), "warn")
-                 + '<text x="440" y="52" text-anchor="middle" fill="#808C84" font-size="12">high-risk: large refunds, cancel after ship, legal</text>',
+                 + '<text x="440" y="52" text-anchor="middle" fill="#808C84" font-size="12">High-risk: large refunds, cancel after ship, legal</text>',
                  '<path d="M140 115H163"/><path d="M275 115H308"/><path d="M450 115H483"/><path d="M585 115H618"/><path d="M420 160C430 195 440 203 458 203"/><path d="M610 203C640 203 680 190 690 147"/>'),
         "built": ["One native tool-calling loop for every support agent, under graduated autonomy: high-risk actions queue for human approval and every agent action is audit-trailed.",
                   "The customer data platform's backbone: a typed identity-resolution graph with merge audit, an indexed event spine with retroactive reattribution, RFM segmentation and an AND/OR segment builder (22 fields, 18 operators).",
@@ -47,10 +47,10 @@ CASES = [
         "links": [],
     },
     {
-        "slug": "agent-orchestra", "title": "Agent Orchestra", "meta": "Case study · Personal project · 2026",
+        "slug": "agent-orchestra", "title": "Agent Orchestra", "meta": "Case study, personal project, 2026",
         "lead": "Give it any task: an orchestrator agent plans it, creates its own specialist agents, and keeps looping until an independent checker verifies every piece. ChaCha PA is the web app around it, for laptop and phone.",
         "facts": [("Role", "Designer and builder, with Claude Code"), ("Stack", "Python, Claude Agent SDK, FastAPI"), ("Web", "React 19, Vite, TypeScript"), ("Status", "Working; tested offline")],
-        "media": "video", "url": "agent-orchestra · demo mode", "status": ("Demo", "st-demo"),
+        "media": "video", "url": "agent-orchestra / demo mode", "status": ("Demo", "st-demo"),
         "problem": "A single model working through a long task can stop early, skip a step or call unfinished work done. Agent Orchestra splits the task and makes every piece pass an independent check before it counts.",
         "flow": ('A task goes to the orchestrator, which creates worker agents with tools from a catalog; each worker attempt goes to a checker; failed checks retry with feedback; the orchestrator can only finish when every task has passed.',
                  box(0, 85, 110, 60, "Task") + box(140, 70, 150, 90, "Orchestrator", ("plans, creates agents",), "accent")
@@ -69,10 +69,10 @@ CASES = [
         "links": [("Code", "https://github.com/ravinfredico/agent-orchestra")],
     },
     {
-        "slug": "tedd", "title": "TEDD", "meta": "Case study · Final-year capstone (team) · Dec 2025–Apr 2026",
+        "slug": "tedd", "title": "TEDD", "meta": "Case study, final-year capstone (team), Dec 2025–Apr 2026",
         "lead": "The Email Dangers Detector: a hybrid phishing detector that fuses a fine-tuned BERT text model with XGBoost over URL features, with a threat score and plain-language reasons for each email.",
         "facts": [("Team", "Capstone team project"), ("Models", "BERT (fine-tuned), XGBoost"), ("Stack", "Python, PyTorch, scikit-learn, Hugging Face"), ("Data", "60,000+ emails (Kaggle)")],
-        "media": "tedd", "url": "tedd · email dangers detector", "status": ("Private", ""),
+        "media": "tedd", "url": "tedd / email dangers detector", "status": ("Private", ""),
         "problem": "Phishing emails get past people who are not security experts. A detector is only useful to them if it explains its verdict in words they can act on.",
         "flow": ('An email is split into its text and its URLs; a fine-tuned BERT model scores the text and XGBoost scores the URL features; the scores are fused into one threat score with plain-language reasons.',
                  box(0, 85, 110, 60, "Email") + box(150, 30, 170, 60, "Text", ("fine-tuned BERT",), "accent") + box(150, 140, 170, 60, "URLs", ("XGBoost on features",), "accent")
@@ -93,7 +93,7 @@ PAGE = """<!doctype html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>{title} case study · Ravin Fredico</title>
+<title>{title} case study, Ravin Fredico</title>
 <meta name="description" content="{desc}">
 <meta name="theme-color" content="#060807">
 <!-- build:inline -->

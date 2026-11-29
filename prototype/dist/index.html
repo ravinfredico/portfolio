@@ -98,7 +98,7 @@ input,button{font:inherit;color:inherit;caret-color:var(--accent)}
 .display{font:600 clamp(56px,8vw,96px)/.95 var(--f-head);letter-spacing:-.035em;white-space:nowrap}
 .display .ch{display:inline-block;text-align:center}
 .role{margin-top:20px;font-size:17px;color:var(--text-2)}
-.lead{margin-top:24px;font-size:19px;line-height:1.55;color:var(--text-2);max-width:52ch}
+.lead{margin-top:28px;font-size:19px;line-height:1.55;color:var(--text-2);max-width:52ch}
 .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:36px}
 .scroll-hint{position:absolute;left:50%;bottom:28px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:10px;font:500 12px/1 var(--f-mono);color:var(--text-3);letter-spacing:.08em}
 .scroll-hint span{width:1px;height:36px;background:linear-gradient(var(--accent),transparent);transform-origin:top;animation:hint 2.4s var(--ease-in-out) infinite}
@@ -346,7 +346,7 @@ h3{font:600 24px/1.15 var(--f-head);letter-spacing:-.02em}
         <div class="wrap">
           <div class="hero-copy">
             <h1 id="hero-name" class="display" data-decode>Ravin Fredico</h1>
-            <p class="role" data-enter>Computer Science (AI) graduate · Taylor's University</p>
+                        <p class="role" data-enter>Computer Science (AI) graduate, Taylor's University</p>
             <p class="lead" data-enter>I build AI agents and the software around them. At Aivion Technologies I was the primary developer of <strong>AgentCX</strong>, an AI-agent customer operations platform: <strong>85% of commits</strong> and <strong>1,657 automated tests</strong>.</p>
             <div class="ctas" data-enter>
               <a class="btn btn-primary" href="#projects">View projects</a>
@@ -388,7 +388,7 @@ h3{font:600 24px/1.15 var(--f-head);letter-spacing:-.02em}
       <h2 id="gh-h" data-reveal>Shipping record</h2>
       <div class="ghp">
         <div class="statcard" data-reveal>
-          <p class="pmeta">AgentCX · Aivion Technologies · Jun–Aug 2026</p>
+          <p class="pmeta">AgentCX, Aivion Technologies, Jun–Aug 2026</p>
           <div class="big">473<small>of 556 commits</small></div>
           <p>Primary developer of a multi-tenant AI-agent platform, in seven weeks.</p>
           <div class="statrow"><div><b>~150</b><span>pull requests</span></div><div><b>1,657</b><span>automated tests</span></div><div><b>85%</b><span>of all commits</span></div></div>
@@ -399,7 +399,7 @@ h3{font:600 24px/1.15 var(--f-head);letter-spacing:-.02em}
           <ul class="feed" id="gh-feed"></ul>
         </div>
       </div>
-      <p class="gh-note">Commits I authored in my own repos. AgentCX is a private company repo, so its numbers come from my CV.</p>
+      <p class="gh-note">Includes private work such as AgentCX, shown as counts only. Latest public commits on the right.</p>
     </div>
   </section>
 
@@ -409,7 +409,7 @@ h3{font:600 24px/1.15 var(--f-head);letter-spacing:-.02em}
       <div class="xp" data-reveal>
         <div class="xp-when">
           <p class="mono">Apr 2026 – Aug 2026</p>
-          <p class="xp-where">Puchong Jaya, Selangor · On-site</p>
+          <p class="xp-where">Puchong Jaya, Selangor, On-site</p>
         </div>
         <div class="xp-what">
           <h3>AI System Analyst Intern</h3>
@@ -424,12 +424,12 @@ h3{font:600 24px/1.15 var(--f-head);letter-spacing:-.02em}
       </div>
       <div class="xp" data-reveal>
         <div class="xp-when">
-          <p class="mono">Final semester · Feb 2027</p>
+          <p class="mono">Final semester, Feb 2027</p>
           <p class="xp-where">Subang Jaya, Malaysia</p>
         </div>
         <div class="xp-what">
           <h3>Bachelor of Computer Science</h3>
-          <p class="xp-org">Taylor's University <span>· Specialisation in AI · Minor in Fintech</span></p>
+          <p class="xp-org">Taylor's University<span>, specialisation in AI, minor in Fintech</span></p>
           <ul>
             <li>CGPA 3.56 / 4.00. Dean's List for 5 semesters.</li>
             <li>Coursework: Data Analytics and Machine Learning, Big Data, Computer Vision, NLP.</li>
@@ -456,7 +456,7 @@ h3{font:600 24px/1.15 var(--f-head);letter-spacing:-.02em}
       <h2 id="lead-h" data-reveal>Leadership</h2>
       <div class="lead-grid">
         <article class="lead-item" data-reveal>
-          <p class="mono">Aug 2025 – Aug 2026 · member since Aug 2023</p>
+          <p class="mono">Aug 2025 – Aug 2026, member since Aug 2023</p>
           <h3>Treasurer, Executive Committee</h3>
           <p class="xp-org">Komando'45 Indonesian Student Society</p>
           <p>Ran an <strong>RM 20,000</strong> operating budget with cash-flow tracking and quarterly financial reports, and closed the term with an <strong>RM 5,000</strong> surplus handed to the next committee.</p>
@@ -508,7 +508,7 @@ h3{font:600 24px/1.15 var(--f-head);letter-spacing:-.02em}
 
 <footer class="foot">
   <div class="wrap foot-in">
-    <p>© 2026 Ravin Fredico · 黄照伟</p>
+    <p>© 2026 Ravin Fredico (黄照伟)</p>
     <p>Logos: Simple Icons (CC0)</p>
   </div>
 </footer>
@@ -555,15 +555,15 @@ window.ICONS = {"python":{"name":"Python","path":"M14.25.18l.9.2.73.26.59.3.45.3
 <script>// Project data for the carousel (one entry per project; slugs are ready for /projects/<slug> pages).
 // Every fact comes from Ravin's CV or the project README.
 window.PROJECTS = [
-  { slug: 'agentcx', cs: true, t: 'AgentCX', meta: 'Aivion Technologies · Jun–Aug 2026', url: 'agentcx · client platform', st: ['Private', ''], media: null,
+  { slug: 'agentcx', cs: true, t: 'AgentCX', meta: 'Aivion Technologies, Jun–Aug 2026', url: 'agentcx / client platform', st: ['Private', ''], media: null,
     blurb: 'Multi-tenant AI-agent customer operations platform: CRM, customer data platform, an omnichannel inbox and a bulk file loader. Now in client UAT.',
     hl: ['Identity-resolution graph with merge audit', 'AND/OR segment builder: 22 fields, 18 operators', 'Bulk loader re-imports the client\'s real 1,687-row file with zero duplicates'],
     tags: ['PHP 8.3', 'Laravel', 'MySQL', 'OpenRouter'], links: [['Private (company)']] },
-  { slug: 'agent-orchestra', cs: true, t: 'Agent Orchestra', meta: 'Personal project', url: 'agent-orchestra · demo mode', st: ['Demo', 'st-demo'], media: 'video',
+  { slug: 'agent-orchestra', cs: true, t: 'Agent Orchestra', meta: 'Personal project', url: 'agent-orchestra / demo mode', st: ['Demo', 'st-demo'], media: 'video',
     blurb: 'Give it any task: an orchestrator agent plans it, creates its own specialist agents, and keeps looping until an independent checker verifies every piece.',
     hl: ['Writes each worker\'s prompt and picks its tools', 'Worker → checker → retry, then replan', 'Outward actions always wait for approval'],
     tags: ['Python', 'Claude Agent SDK', 'FastAPI', 'React'], links: [['Code ↗', 'https://github.com/ravinfredico/agent-orchestra']] },
-  { slug: 'scribe-and-critic', t: 'Scribe & Critic', meta: 'Jun–Jul 2026', url: 'scribe-and-critic · localhost', st: ['Private', ''], media: 'scribe-and-critic',
+  { slug: 'scribe-and-critic', t: 'Scribe & Critic', meta: 'Jun–Jul 2026', url: 'scribe-and-critic / localhost', st: ['Private', ''], media: 'scribe-and-critic',
     blurb: 'Live meeting assistant. Transcribes mixed Mandarin–English meetings in real time, keeps rolling minutes, and runs a critic agent that fact-checks claims.',
     hl: ['Zero-dependency Node.js server', 'Off-main-thread audio capture (AudioWorklet)', 'Failed clips become retry-able segments'],
     tags: ['Node.js', 'Gemini API', 'Web Audio'], links: [['Code ↗', 'https://github.com/ravinfredico/scribe-and-critic']] },
@@ -571,7 +571,7 @@ window.PROJECTS = [
     blurb: '3D data visualisation with Three.js. Rows from a Google Sheet become cards you can arrange as a table, sphere, helix, grid or pyramid.',
     hl: ['Five layouts with animated transitions', 'Google Sheets API with OAuth sign-in'],
     tags: ['Three.js', 'JavaScript', 'Google Sheets API'], links: [['Live ↗', 'https://ravinfredico.github.io/kasatria'], ['Code ↗', 'https://github.com/ravinfredico/kasatria']] },
-  { slug: 'jklkredit', t: 'Berkas Kredit JKL', meta: 'Coding test · 2025 past paper', url: 'berkas-kredit-jkl · localhost', st: ['Private', ''], media: 'jklkredit',
+  { slug: 'jklkredit', t: 'Berkas Kredit JKL', meta: 'Coding test, 2025 past paper', url: 'berkas-kredit-jkl / localhost', st: ['Private', ''], media: 'jklkredit',
     blurb: 'A vehicle-credit application workflow, from draft to disbursement, built for a BCA Finance PDP Technology coding-test question.',
     hl: ['Role, ownership and maker-checker rules', 'Optimistic locking stops double approvals', '33 workflow tests'],
     tags: ['PHP 8', 'PDO', 'MySQL'], links: [['Code ↗', 'https://github.com/ravinfredico/jklkredit']] },
@@ -579,23 +579,24 @@ window.PROJECTS = [
     blurb: 'The society\'s new website in Next.js 16 and React 19, with GSAP scroll animations. Still being built.',
     hl: ['Next.js App Router', 'GSAP ScrollTrigger animations'],
     tags: ['Next.js', 'React', 'GSAP', 'Tailwind CSS'], links: [['Code ↗', 'https://github.com/ravinfredico/Komando-45-Web']] },
-  { slug: 'tedd', cs: true, t: 'TEDD', meta: 'Final-year capstone (team) · Dec 2025–Apr 2026', url: 'tedd · email dangers detector', st: ['Private', ''], media: 'tedd',
+  { slug: 'tedd', cs: true, t: 'TEDD', meta: 'Final-year capstone (team), Dec 2025–Apr 2026', url: 'tedd / email dangers detector', st: ['Private', ''], media: 'tedd',
     blurb: 'A hybrid phishing detector that fuses a fine-tuned BERT text model with XGBoost over URL features, reaching ~80% accuracy on 60,000+ emails.',
     hl: ['Per-email threat score', 'Plain-language reasons anyone can act on'],
     tags: ['PyTorch', 'BERT', 'XGBoost', 'Hugging Face'], links: [['Code ↗', 'https://github.com/rraif/TEDD-capstone']] },
-  { slug: 'ihsg-smart-system', t: 'IHSG Smart System', meta: 'Personal project', url: 'ihsg-analyzer · dashboard', st: ['Private', ''], media: 'ihsg-smart-system',
+  { slug: 'ihsg-smart-system', t: 'IHSG Smart System', meta: 'Personal project', url: 'ihsg-analyzer / dashboard', st: ['Private', ''], media: 'ihsg-smart-system',
     blurb: 'Analysis and signal system for the Indonesian Stock Exchange. It produces watchlists, signals and briefings; it never places trades.',
     hl: ['Six-gate signal pipeline', 'LLM news sentiment from Indonesian outlets', 'Backtests over five years with IDX fees'],
     tags: ['Python', 'FastAPI', 'React', 'TypeScript'], links: [['Private repo']] },
-  { slug: 'signify', t: 'Signify', meta: 'Nov 2025–Jan 2026', url: 'signify · mobile', st: ['Private', ''], media: 'signify',
+  { slug: 'signify', t: 'Signify', meta: 'Nov 2025–Jan 2026', url: 'signify / mobile', st: ['Private', ''], media: 'signify',
     blurb: 'AI and XR sign-language learning platform. Designed the end-to-end journey across 30+ high-fidelity screens, and scaffolded the React front-end.',
     hl: ['30+ high-fidelity screens', '10+ interactive learning modules'],
     tags: ['Figma', 'React', 'TypeScript'], links: [['Code ↗', 'https://github.com/ravinfredico/react-Signify']] },
 ];
 </script>
-<script>// GitHub snapshot (29 Nov 2026): commits Ravin authored, from git history. Phase 2 replaces this with an
-// hourly server-side fetch from the GitHub API (token stays on the VPS).
-window.GH = {"days": {"2026-02-10": 1, "2026-01-31": 7, "2026-01-26": 1, "2026-01-21": 3, "2026-02-05": 3, "2026-02-04": 1, "2026-01-30": 2, "2026-01-29": 1, "2025-12-10": 1, "2026-11-23": 1, "2026-10-21": 2, "2026-09-08": 1, "2026-03-08": 1, "2026-03-07": 1, "2026-02-25": 1, "2026-02-11": 1, "2026-01-18": 1, "2026-08-05": 10, "2026-08-03": 8, "2026-08-02": 12}, "feed": [{"repo": "scribe-and-critic", "date": "2026-11-23", "msg": "Initial release v0.0.0: Scribe & Critic live meeting assistant"}, {"repo": "jklkredit", "date": "2026-10-21", "msg": "Make the app deployable on Vercel"}, {"repo": "jklkredit", "date": "2026-10-21", "msg": "Berkas Kredit JKL: credit application workflow app"}, {"repo": "TEDD-capstone", "date": "2026-09-08", "msg": "fix: include devDependencies in Docker build to resolve tailwindcss/vite missing error"}], "snapshot": "2026-11-29"};
+<script>// GitHub contribution calendar (snapshot 29 Nov 2026, from github.com/users/ravinfredico/contributions,
+// private contributions included as counts only) + latest public commits. Phase 2 fetches this hourly from the
+// GitHub API with a read-only token kept on the VPS.
+window.GH = {"days": {"2025-12-10": 2, "2026-01-18": 1, "2026-01-21": 4, "2026-01-26": 6, "2026-01-29": 2, "2026-01-30": 2, "2026-01-31": 9, "2026-02-04": 1, "2026-02-05": 3, "2026-02-10": 1, "2026-02-11": 1, "2026-03-07": 2, "2026-03-08": 8, "2026-06-15": 3, "2026-06-16": 14, "2026-06-18": 7, "2026-06-22": 6, "2026-06-23": 19, "2026-06-24": 3, "2026-06-29": 26, "2026-06-30": 19, "2026-07-01": 9, "2026-07-02": 32, "2026-07-03": 14, "2026-07-07": 12, "2026-07-08": 30, "2026-07-09": 25, "2026-07-10": 33, "2026-07-13": 27, "2026-07-14": 44, "2026-07-15": 26, "2026-07-16": 37, "2026-07-17": 40, "2026-07-20": 16, "2026-07-21": 40, "2026-07-23": 11, "2026-07-24": 25, "2026-07-27": 23, "2026-07-28": 26, "2026-07-29": 20, "2026-07-30": 13, "2026-07-31": 6, "2026-08-02": 13, "2026-08-03": 28, "2026-08-05": 24, "2026-08-10": 1, "2026-10-10": 56, "2026-10-11": 27, "2026-10-21": 1, "2026-11-23": 3, "2026-11-24": 2, "2026-11-25": 4, "2026-11-28": 2, "2026-11-29": 1}, "feed": [{"repo": "scribe-and-critic", "date": "2026-11-23", "msg": "Initial release v0.0.0: Scribe & Critic live meeting assistant"}, {"repo": "jklkredit", "date": "2026-10-21", "msg": "Make the app deployable on Vercel"}, {"repo": "jklkredit", "date": "2026-10-21", "msg": "Berkas Kredit JKL: credit application workflow app"}, {"repo": "TEDD-capstone", "date": "2026-09-08", "msg": "fix: include devDependencies in Docker build to resolve tailwindcss/vite missing error"}], "snapshot": "2026-11-29", "total": 810};
 </script>
 <script>/* Particle hero: brain -> face -> stack logos (DESIGN.md section 6, motion M1-M3).
    One THREE.Points draw call. Every particle has three targets; the vertex shader mixes them
@@ -966,11 +967,11 @@ window.GH = {"days": {"2026-02-10": 1, "2026-01-31": 7, "2026-01-26": 1, "2026-0
     const cells = []; let total = 0;
     for (let d = new Date(start); d <= end; d.setDate(d.getDate() + 1)) {
       const k = d.toISOString().slice(0, 10), n = GH.days[k] || 0; total += n;
-      cells.push(`<i data-l="${n === 0 ? 0 : n < 2 ? 1 : n < 4 ? 2 : n < 7 ? 3 : 4}" title="${n} commit${n === 1 ? '' : 's'} on ${k}"></i>`);
+      cells.push(`<i data-l="${n === 0 ? 0 : n < 6 ? 1 : n < 16 ? 2 : n < 31 ? 3 : 4}" title="${n} contribution${n === 1 ? '' : 's'} on ${k}"></i>`);
     }
     document.getElementById('gh-cal').innerHTML = cells.join('');
     const hs = document.querySelector('.heat-scroll'); hs.scrollLeft = hs.scrollWidth;   // phones: start at the recent end
-    document.getElementById('gh-total').textContent = `${total} commits in the last year`;
+    document.getElementById('gh-total').textContent = `${(GH.total || total).toLocaleString('en-US')} contributions in the last year`;
     const escH = (v) => String(v).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
     document.getElementById('gh-feed').innerHTML = GH.feed.map((f) => `<li><span class="msg">${escH(f.msg)}</span><span class="repo">${escH(f.repo)}</span><time datetime="${f.date}">${new Date(f.date + 'T00:00:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'short' })}</time></li>`).join('');
   }
