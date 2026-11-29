@@ -40,7 +40,7 @@
       if (!p.media) return '<div class="ph">Screenshot coming once Aivion approves</div>';
       if (p.media === 'video') return `<video src="../media/agent-orchestra.mp4" poster="../media/agent-orchestra.webp" muted loop playsinline preload="none" aria-label="Agent Orchestra demo: the orchestrator plans a task and creates its own agents"></video>`;
       const img = `<img src="../media/${p.media}.webp" alt="${esc(p.t)} screenshot" width="1280" height="800" loading="lazy" decoding="async">`;
-      return p.wip ? `<div class="wip">${img}</div><div class="wip-label"><strong>In progress</strong><span>Launching soon</span></div>` : img;
+      return p.wip ? `<div class="wip">${img}</div><div class="wip-label"><strong>In progress</strong><span>Still being built</span></div>` : img;
     };
     const info = (p) => `<div class="pinfo" id="pi-${p.slug}" role="tabpanel"><div class="pi-a"><p class="pmeta">${esc(p.meta)}</p><h3>${esc(p.t)}</h3><p class="blurb">${esc(p.blurb)}</p></div>
       <div class="pi-b"><ul class="hl">${p.hl.map((x) => `<li>${esc(x)}</li>`).join('')}</ul><ul class="tags">${p.tags.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>

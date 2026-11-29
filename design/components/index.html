@@ -34,10 +34,12 @@ h3{font:600 20px/1.2 var(--f-head);letter-spacing:-.02em}
 .btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 20px;border-radius:10px;font:600 15px/1 var(--f-body);border:1px solid var(--line-strong);background:transparent;color:var(--text);cursor:pointer;text-decoration:none;transition:transform 200ms var(--ease-out),background-color 200ms ease,border-color 200ms ease}
 .btn:active{transform:scale(.97);transition-duration:140ms}
 .btn-primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn-li{background:#0A66C2;border-color:#0A66C2;color:#fff}
+.btn svg.stroke{fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 .btn-sm{min-height:40px;padding:0 14px;font-size:14px}
 .btn-icon{width:44px;padding:0;justify-content:center}
 .btn svg{width:16px;height:16px;fill:currentColor;flex:none}
-@media (hover:hover) and (pointer:fine){.btn:hover{border-color:var(--text-2);background:var(--surface-2)}.btn-primary:hover{background:#6BE597;border-color:#6BE597}}
+@media (hover:hover) and (pointer:fine){.btn:hover{border-color:var(--text-2);background:var(--surface-2)}.btn-primary:hover{background:#6BE597;border-color:#6BE597}.btn-li:hover{background:#004182;border-color:#004182}}
 
 /* Status lights */
 .status{display:inline-flex;align-items:center;gap:8px;font:500 12px/1 var(--f-mono);padding:7px 10px;border-radius:999px;border:1px solid var(--line-strong);color:var(--text-2);background:var(--bg);white-space:nowrap}
@@ -169,10 +171,14 @@ h3{font:600 20px/1.2 var(--f-head);letter-spacing:-.02em}
         <h3>Buttons</h3>
         <div class="row">
           <a class="btn btn-primary" href="#">View projects</a>
-          <a class="btn" href="https://www.linkedin.com/in/ravinfredico"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="li-path"/></svg>LinkedIn profile</a>
-          <a class="btn btn-sm" href="https://www.linkedin.com/in/ravinfredico"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="li"/></svg>LinkedIn</a>
+          <a class="btn" href="#"><svg class="stroke" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0 4.5-4.5M12 15l-4.5-4.5M4 20h16"/></svg>Download CV</a>
         </div>
-        <p class="note">"Download CV" is now "LinkedIn profile" everywhere: nav, hero and contact. Buttons shrink slightly when pressed.</p>
+        <div class="row" style="margin-top:12px">
+          <a class="btn btn-li" href="https://www.linkedin.com/in/ravinfredico" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="li"/></svg>LinkedIn</a>
+          <a class="btn" href="https://github.com/ravinfredico" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="gh"/></svg>GitHub</a>
+          <a class="btn" href="mailto:ravinfredico1005@gmail.com"><svg class="stroke" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg>Email</a>
+        </div>
+        <p class="note">LinkedIn uses LinkedIn blue and appears once on the page, in Contact (plus a small icon in the nav). The hero pairs View projects with Download CV.</p>
       </div>
       <div class="panel">
         <h3>Status lights</h3>
@@ -188,7 +194,7 @@ h3{font:600 20px/1.2 var(--f-head);letter-spacing:-.02em}
       <div class="panel">
         <h3>In progress block</h3>
         <div class="screen"><div class="chrome"><div class="dots"><i></i><i></i><i></i></div><div class="url">komando45.com</div><span class="status st-progress"><i></i>In progress</span></div>
-          <div class="view wip"><img src="media/komando-45-web.webp" alt="Komando'45 website, in progress" loading="lazy"><div class="wip-label"><strong>In progress</strong><span>Launching soon</span></div></div></div>
+          <div class="view wip"><img src="media/komando-45-web.webp" alt="Komando'45 website, in progress" loading="lazy"><div class="wip-label"><strong>In progress</strong><span>Still being built</span></div></div></div>
         <p class="note">Used for the Komando'45 website: dimmed screenshot and no live link.</p>
       </div>
       <div class="panel">
@@ -200,16 +206,29 @@ h3{font:600 20px/1.2 var(--f-head);letter-spacing:-.02em}
 
     <h3 style="margin-top:56px">Nav bar</h3>
     <div class="navp" style="margin-top:16px"><b>Ravin Fredico</b><ul><li>Projects</li><li>Experience</li><li>Stack</li><li>Work with me</li><li>Contact</li></ul>
-      <a class="btn btn-sm" href="https://www.linkedin.com/in/ravinfredico" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="li"/></svg>LinkedIn</a></div>
-    <p class="note">On phones the links hide and only the name and LinkedIn stay.</p>
+      <div class="row" style="gap:8px"><a class="btn btn-sm btn-icon" href="https://github.com/ravinfredico" aria-label="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="gh"/></svg></a>
+        <a class="btn btn-sm btn-icon" href="https://www.linkedin.com/in/ravinfredico" aria-label="LinkedIn" style="color:#3B8EEA"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="li"/></svg></a>
+        <a class="btn btn-sm" href="#"><svg class="stroke" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0 4.5-4.5M12 15l-4.5-4.5M4 20h16"/></svg>CV</a></div></div>
+    <p class="note">On phones the section links hide; the icons and CV stay.</p>
 
     <h3 style="margin-top:56px">Contact block</h3>
     <div class="panel contactp" style="margin-top:16px">
-      <h4>Let's talk</h4>
-      <p>Hiring for an AI or software role, or need something built? Email is fastest.</p>
-      <div class="row"><button class="email" type="button" data-copy><b>ravinfredico1005@gmail.com</b><span>Copy</span></button>
-        <a class="btn btn-primary" href="https://www.linkedin.com/in/ravinfredico" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="li"/></svg>LinkedIn profile</a></div>
+      <h4>Contact</h4>
+      <p>Email is the fastest way to reach me, for roles or freelance work.</p>
+      <div class="row"><button class="email" type="button" data-copy><b>ravinfredico1005@gmail.com</b><span>Copy</span></button></div>
+      <div class="row" style="margin-top:12px">
+        <a class="btn btn-li" href="https://www.linkedin.com/in/ravinfredico" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="li"/></svg>LinkedIn</a>
+        <a class="btn" href="https://github.com/ravinfredico" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="gh"/></svg>GitHub</a>
+        <a class="btn" href="#"><svg class="stroke" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0 4.5-4.5M12 15l-4.5-4.5M4 20h16"/></svg>Download CV</a>
+      </div>
     </div>
+
+    <h3 style="margin-top:56px">Work with me</h3>
+    <div class="grid g2">
+      <div class="panel"><h3>Websites</h3><p class="lede" style="margin-top:8px">Sites built from your Figma file or from a written brief, for phone and desktop.</p></div>
+      <div class="panel"><h3>AI agents</h3><p class="lede" style="margin-top:8px">Agents that use your tools, ask a person before risky actions, and keep a log of what they did.</p></div>
+    </div>
+    <p class="note">No "Proof:" lines. The lead-in sentence is gone too.</p>
 
     <h3 style="margin-top:56px">Tech stack: in colour</h3>
     <p class="lede">Real brand colours. The "Also: …" lines are gone. Logos that are black by brand (Next.js, GitHub, Flask, Java, OpenAI) use light ink so they show on dark.</p>
@@ -276,7 +295,7 @@ const mediaHTML = (p, cls = '') => {
   if (!p.media) return `<div class="ph ${cls}">Screenshot coming once Aivion approves</div>`;
   if (p.media === 'video') return `<video class="${cls}" src="media/agent-orchestra.mp4" poster="media/agent-orchestra.webp" muted loop playsinline ${reduce ? '' : 'autoplay'} aria-label="Agent Orchestra demo"></video>`;
   const img = `<img class="${cls}" src="media/${p.media}.webp" alt="${esc(p.t)} screenshot" loading="lazy">`;
-  return p.wip ? `<div class="${cls}" style="position:absolute;inset:0" ><div class="wip" style="position:absolute;inset:0">${img.replace(cls, '')}</div><div class="wip-label"><strong>In progress</strong><span>Launching soon</span></div></div>` : img;
+  return p.wip ? `<div class="${cls}" style="position:absolute;inset:0" ><div class="wip" style="position:absolute;inset:0">${img.replace(cls, '')}</div><div class="wip-label"><strong>In progress</strong><span>Still being built</span></div></div>` : img;
 };
 const info = (p, on) => `<div class="pinfo${on ? ' on' : ''}"><div class="pi-a"><p class="pmeta">${esc(p.meta)}</p><h3>${esc(p.t)}</h3><p class="blurb">${esc(p.blurb)}</p></div>
   <div class="pi-b"><ul class="hl">${p.hl.map((h) => `<li>${esc(h)}</li>`).join('')}</ul>
@@ -346,6 +365,7 @@ const swipe = (el, fn) => { let x0 = null; el.addEventListener('pointerdown', (e
 /* LinkedIn icon from simple-icons isn't in the stack set: drawn path */
 const LI = 'M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z';
 document.querySelectorAll('#li-path,.li').forEach((p) => p.setAttribute('d', LI));
+document.querySelectorAll('.gh').forEach((p) => p.setAttribute('d', window.ICONS.github.path));
 
 /* Stack bento in colour */
 const lum = (h) => { const c = [1, 3, 5].map((k) => parseInt(h.slice(k, k + 2), 16) / 255).map((v) => v <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4); return .2126 * c[0] + .7152 * c[1] + .0722 * c[2]; };

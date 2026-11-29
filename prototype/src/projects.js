@@ -3,7 +3,7 @@
 window.PROJECTS = [
   { slug: 'agentcx', t: 'AgentCX', meta: 'Aivion Technologies · Jun–Aug 2026', url: 'agentcx · client platform', st: ['Private', ''], media: null,
     blurb: 'Multi-tenant AI-agent customer operations platform: CRM, customer data platform, an omnichannel inbox and a bulk file loader. Now in client UAT.',
-    hl: ['Primary developer: 473 of 556 commits (85%)', '1,657 automated tests, 11,800+ assertions', 'High-risk agent actions queue for human approval'],
+    hl: ['Identity-resolution graph with merge audit', 'AND/OR segment builder: 22 fields, 18 operators', 'Bulk loader re-imports the client\'s real 1,687-row file with zero duplicates'],
     tags: ['PHP 8.3', 'Laravel', 'MySQL', 'OpenRouter'], links: [['Private (company)']] },
   { slug: 'agent-orchestra', t: 'Agent Orchestra', meta: 'Personal project', url: 'agent-orchestra · demo mode', st: ['Demo', 'st-demo'], media: 'video',
     blurb: 'Give it any task: an orchestrator agent plans it, creates its own specialist agents, and keeps looping until an independent checker verifies every piece.',

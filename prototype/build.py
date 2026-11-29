@@ -51,10 +51,17 @@ def main():
         return "\n".join(parts)
 
     html = re.sub(r"<!-- build:inline -->(.*?)<!-- /build:inline -->", inline_block, html, flags=re.S)
-    html = html.replace("../media/", "media/")
+    html = html.replace("../media/", "media/").replace("../assets/private/Ravin_Fredico_CV.pdf", "Ravin_Fredico_CV.pdf")
     DIST.mkdir(exist_ok=True)
     (DIST / "index.html").write_text(html)
     shutil.copytree(ROOT / "media", DIST / "media", dirs_exist_ok=True)   # project screenshots and demo loop
+    # The CV holds a phone number, so it is never committed: it lives in assets/private/ (gitignored)
+    # and is copied to the VPS at deploy. The build includes it only when it is present.
+    cv = ROOT / "assets/private/Ravin_Fredico_CV.pdf"
+    if cv.exists():
+        shutil.copy(cv, DIST / "Ravin_Fredico_CV.pdf")
+    else:
+        print("note: assets/private/Ravin_Fredico_CV.pdf missing; the Download CV links will 404")
     print(f"dist/index.html {len(html) / 1024:.0f} KB")
 
 

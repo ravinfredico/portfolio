@@ -68,3 +68,24 @@ Run note: Assessment A (the design review) ran in this session rather than as a 
   the carousel drags at every size. Fixed: the name now wraps on tiny phones; the hero goes side-by-side only on
   wide landscape screens; the brain no longer overlaps the copy at 1024×768; short phones get a smaller shape and
   a shorter "LinkedIn" label.
+
+## Round 4 (2026-11-29): slop review and contact buttons
+
+Copy, checked against the humanizer patterns and the Taste/Impeccable rules:
+
+| Where | Problem | Fix |
+|---|---|---|
+| About heading "From analysis to shipped agents" | Slogan | "About" |
+| About "I study…" | Contradicted "graduate" | Graduate wording |
+| AgentCX numbers | Same facts in four places | Hero + Experience only; the card uses other CV facts |
+| CGPA / Dean's List | Shown twice | Education only |
+| "I take on freelance builds… Two kinds:" | Staged run-up | Cut |
+| "Fast, responsive sites… motion where it helps" | Sales language | Plain description |
+| "Proof:" lines | Ravin has none yet | Removed |
+| "Let's talk" + rhetorical question | Cliché | "Contact" + plain sentence |
+| "Launching soon" | Invented | "Still being built" |
+| Text links repeating the buttons | Duplicate | Logo buttons only |
+
+Buttons: LinkedIn in LinkedIn blue, once; GitHub and Download CV with logos; the CV is back but never committed
+(`prototype/assets/private/`, gitignored; copied to the VPS at deploy). Tiny phones (320): nav name no longer wraps,
+hero buttons fit, the email box shows a copy icon.

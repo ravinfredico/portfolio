@@ -45,22 +45,28 @@ input,button{font:inherit;color:inherit;caret-color:var(--accent)}
 .skip:focus{top:12px}
 
 /* Buttons (M12 press) */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:var(--r-btn);font:600 15px/1 var(--f-body);border:1px solid var(--line-strong);background:transparent;color:var(--text);cursor:pointer;
+.btn{white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:var(--r-btn);font:600 15px/1 var(--f-body);border:1px solid var(--line-strong);background:transparent;color:var(--text);cursor:pointer;
   transition:transform var(--dur-hover) var(--ease-out),background-color var(--dur-hover) ease,border-color var(--dur-hover) ease}
 .btn:active{transform:scale(.97);transition-duration:var(--dur-press)}
 .btn .ico{width:16px;height:16px;fill:currentColor;flex:none}
+.btn .ico-stroke{fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.btn-icon{width:40px;padding:0}
+.btn-li{background:#0A66C2;border-color:#0A66C2;color:#fff}
+.btn-li-icon{color:#3B8EEA}
+.nav-act{display:flex;gap:8px;align-items:center}
 .btn-sm{min-height:40px;padding:0 14px;font-size:14px}
 .btn-primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
 @media (hover:hover) and (pointer:fine){
   .btn-ghost:hover{border-color:var(--text-2);background:var(--surface)}
   .btn-primary:hover{background:#6BE597;border-color:#6BE597}
+  .btn-li:hover{background:#004182;border-color:#004182}
 }
 
 /* Nav (M14) */
 .nav{position:fixed;inset:0 0 auto;z-index:50;border-bottom:1px solid transparent;transition:border-color var(--dur-hover) ease,background-color var(--dur-hover) ease}
 .nav.is-scrolled{background:rgba(6,8,7,.86);border-bottom-color:var(--line);backdrop-filter:saturate(140%) blur(10px);-webkit-backdrop-filter:saturate(140%) blur(10px)}
 .nav-in{display:flex;align-items:center;justify-content:space-between;height:68px;gap:24px}
-.brand{font:600 16px/1 var(--f-head);letter-spacing:-.01em}
+.brand{font:600 16px/1 var(--f-head);letter-spacing:-.01em;white-space:nowrap}
 .nav-links{display:flex;gap:28px;font-size:14px;color:var(--text-2)}
 .nav-links a{position:relative;padding:8px 0;transition:color var(--dur-hover) ease}
 .nav-links a::after{content:"";position:absolute;left:0;right:0;bottom:2px;height:1px;background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform var(--dur-ui) var(--ease-out)}
@@ -97,9 +103,6 @@ input,button{font:inherit;color:inherit;caret-color:var(--accent)}
 .about-copy p{margin-top:20px;color:var(--text-2);font-size:17px}
 h2{font:600 clamp(32px,4vw,48px)/1.05 var(--f-head);letter-spacing:-.03em;text-wrap:balance}
 h3{font:600 24px/1.15 var(--f-head);letter-spacing:-.02em}
-.facts{display:flex;gap:40px;margin-top:36px;padding-top:24px;border-top:1px solid var(--line)}
-.facts dt{font-size:13px;color:var(--text-3)}
-.facts dd{margin-top:4px;font:500 15px/1.3 var(--f-mono);color:var(--text)}
 
 /* Stacked hero (phones, portrait tablets, narrow windows): canvas owns the top, copy the bottom.
    Keep in sync with STACKED_QUERY in app.js and particles.js. */
@@ -113,9 +116,9 @@ h3{font:600 24px/1.15 var(--f-head);letter-spacing:-.02em}
   .scroll-hint{display:none}
 }
 @media (max-width:479px){.display{white-space:normal;line-height:1}}
-@media (max-width:379px){.ctas .btn{padding:0 12px;font-size:14px}.lead{font-size:16px}.ctas .lbl-more{display:none}}
+@media (max-width:379px){.ctas{gap:8px}.ctas .btn{padding:0 10px;font-size:14px}.lead{font-size:16px}.nav-in{gap:12px}.nav-act{gap:6px}}
 @media (min-width:860px) and (max-width:1199px){.hero-copy{max-width:470px}.display{font-size:clamp(56px,7vw,80px)}}
-@media (max-width:767px){.role{font-size:15px}.ctas .btn{flex:1}.facts{gap:24px}.about-copy p{font-size:16px;margin-top:14px}.about{padding-top:34svh}}
+@media (max-width:767px){.role{font-size:15px}.ctas .btn{flex:1}.about-copy p{font-size:16px;margin-top:14px}.about{padding-top:34svh}}
 
 /* Static mode (reduced motion or no WebGL) */
 .is-static .hero{height:auto}
@@ -223,13 +226,11 @@ h3{font:600 24px/1.15 var(--f-head);letter-spacing:-.02em}
 .email{display:inline-flex;align-items:center;gap:16px;min-height:48px;padding:0 8px 0 18px;border:1px solid var(--line-strong);border-radius:var(--r-btn);background:var(--surface);cursor:pointer;
   transition:transform var(--dur-hover) var(--ease-out),border-color var(--dur-hover) ease}
 .email .mono{color:var(--text);font-size:14px}
-.email-act{font-size:13px;font-weight:600;padding:8px 12px;border-radius:8px;background:var(--surface-2);color:var(--text)}
+.email-act{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;padding:8px 12px;border-radius:8px;background:var(--surface-2);color:var(--text)}
 .email:active{transform:scale(.97);transition-duration:var(--dur-press)}
 @media (hover:hover) and (pointer:fine){.email:hover{border-color:var(--text-2)}}
-.socials{display:flex;flex-wrap:wrap;gap:28px;margin-top:40px;font-weight:500}
-.socials a{color:var(--text-2);transition:color var(--dur-hover) ease}
-.socials a:hover{color:var(--accent)}
-@media (max-width:767px){.email{width:100%;justify-content:space-between}.contact-row .btn{width:100%}}
+.contact-links{margin-top:12px}
+@media (max-width:767px){.email{width:100%;justify-content:space-between}.contact-links .btn{flex:1 1 auto}}
 
 .toast{position:fixed;left:50%;bottom:max(24px,env(safe-area-inset-bottom));z-index:60;transform:translate(-50%,calc(100% + 32px));opacity:0;
   background:var(--surface-2);border:1px solid var(--line-strong);color:var(--text);font-size:14px;font-weight:500;padding:12px 16px 12px 14px;border-radius:12px;display:flex;align-items:center;gap:10px;
@@ -248,6 +249,9 @@ h3{font:600 24px/1.15 var(--f-head);letter-spacing:-.02em}
   .js-anim [data-enter],.js-anim [data-reveal]{transform:none}
   .toast{transform:translate(-50%,0)}
 }
+.ico-copy{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linejoin:round}
+/* Tiny phones (after the base rules so they win) */
+@media (max-width:379px){.email{padding-left:12px;gap:8px}.email .mono{font-size:12px}.email-act{padding:7px}.email-act .t{display:none}}
 </style>
 </head>
 <body>
@@ -265,10 +269,11 @@ h3{font:600 24px/1.15 var(--f-head);letter-spacing:-.02em}
         <li><a href="#contact">Contact</a></li>
       </ul>
     </nav>
-    <a class="btn btn-sm btn-ghost" href="https://www.linkedin.com/in/ravinfredico" target="_blank" rel="noopener">
-      <svg viewBox="0 0 24 24" aria-hidden="true" class="ico"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>
-      LinkedIn
-    </a>
+    <div class="nav-act">
+      <a class="btn btn-sm btn-ghost btn-icon" href="https://github.com/ravinfredico" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true" class="ico"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a>
+      <a class="btn btn-sm btn-ghost btn-icon btn-li-icon" href="https://www.linkedin.com/in/ravinfredico" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true" class="ico"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></a>
+      <a class="btn btn-sm btn-ghost" href="Ravin_Fredico_CV.pdf" download><svg viewBox="0 0 24 24" aria-hidden="true" class="ico ico-stroke"><path d="M12 3v12m0 0 4.5-4.5M12 15l-4.5-4.5M4 20h16"/></svg>CV</a>
+    </div>
   </div>
 </header>
 
@@ -292,7 +297,7 @@ h3{font:600 24px/1.15 var(--f-head);letter-spacing:-.02em}
             <p class="lead" data-enter>I build AI agents and the software around them. At Aivion Technologies I was the primary developer of <strong>AgentCX</strong>, an AI-agent customer operations platform: <strong>85% of commits</strong> and <strong>1,657 automated tests</strong>.</p>
             <div class="ctas" data-enter>
               <a class="btn btn-primary" href="#projects">View projects</a>
-              <a class="btn btn-ghost" href="https://www.linkedin.com/in/ravinfredico" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" class="ico"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>LinkedIn<span class="lbl-more"> profile</span></a>
+              <a class="btn btn-ghost" href="Ravin_Fredico_CV.pdf" download><svg viewBox="0 0 24 24" aria-hidden="true" class="ico ico-stroke"><path d="M12 3v12m0 0 4.5-4.5M12 15l-4.5-4.5M4 20h16"/></svg>Download CV</a>
             </div>
           </div>
         </div>
@@ -303,14 +308,8 @@ h3{font:600 24px/1.15 var(--f-head);letter-spacing:-.02em}
     <section class="about" id="about" aria-labelledby="about-h">
       <div class="wrap">
         <div class="about-copy" data-reveal>
-          <h2 id="about-h">From analysis to shipped agents</h2>
-          <p>I study Computer Science with a specialisation in AI and a minor in Fintech at Taylor's University, Malaysia. My internship began on the analysis side, mapping a client's warehouse workflows and writing requirements, and ended with me building the platform they fed into.</p>
-          <p>On AgentCX, every AI agent ran under graduated autonomy: high-risk actions queued for human approval, a QC gate screened every draft before sending, and each agent action was audit-trailed.</p>
-          <dl class="facts">
-            <div><dt>CGPA</dt><dd>3.56 / 4.00</dd></div>
-            <div><dt>Dean's List</dt><dd>5 semesters</dd></div>
-            <div><dt>Convocation</dt><dd>Feb 2027</dd></div>
-          </dl>
+          <h2 id="about-h">About</h2>
+          <p>Computer Science graduate from Taylor's University, Malaysia, with a specialisation in AI and a minor in Fintech. At Aivion Technologies I started as an analyst, mapping a client's warehouse workflows and writing the requirements, then became the main developer of the platform those requirements were for.</p>
         </div>
       </div>
     </section>
@@ -320,7 +319,7 @@ h3{font:600 24px/1.15 var(--f-head);letter-spacing:-.02em}
     <div class="wrap">
       <div class="projects-head">
         <h2 id="projects-h" data-reveal>Projects</h2>
-        <p class="projects-hint" data-reveal><span class="count" id="car-count" aria-live="polite"></span><span class="hint-text">Drag or swipe to explore</span></p>
+        <p class="projects-hint" data-reveal><span class="count" id="car-count" aria-live="polite"></span><span class="hint-text">Drag or swipe</span></p>
       </div>
       <div class="car" role="region" aria-roledescription="carousel" aria-label="Projects">
         <div class="car-track" id="car-track" tabindex="0" aria-label="Project screens. Use the left and right arrow keys to move."></div>
@@ -401,17 +400,14 @@ h3{font:600 24px/1.15 var(--f-head);letter-spacing:-.02em}
   <section class="work section" id="work" aria-labelledby="work-h">
     <div class="wrap">
       <h2 id="work-h" data-reveal>Work with me</h2>
-      <p class="section-lead" data-reveal>I take on freelance builds alongside job applications. Two kinds:</p>
       <div class="offers">
         <article class="offer" data-reveal>
           <h3>Websites</h3>
-          <p>Fast, responsive sites from your Figma file or from scratch, with motion where it helps.</p>
-          <p class="proof">Proof: <a href="#p-komando">Komando'45 website</a>, and 7 client pages built from Figma at Aivion.</p>
+          <p>Sites built from your Figma file or from a written brief, for phone and desktop.</p>
         </article>
         <article class="offer" data-reveal>
           <h3>AI agents</h3>
-          <p>Agents that use tools, with human approval for risky actions and an audit trail you can check.</p>
-          <p class="proof">Proof: <a href="#p-agentcx">AgentCX</a> and <a href="#p-agent-orchestra">Agent Orchestra</a>.</p>
+          <p>Agents that use your tools, ask a person before risky actions, and keep a log of what they did.</p>
         </article>
       </div>
     </div>
@@ -419,20 +415,19 @@ h3{font:600 24px/1.15 var(--f-head);letter-spacing:-.02em}
 
   <section class="contact section" id="contact" aria-labelledby="contact-h">
     <div class="wrap contact-in">
-      <h2 id="contact-h" data-reveal>Let's talk</h2>
-      <p class="section-lead" data-reveal>Hiring for an AI or software role, or need something built? Email is fastest.</p>
+      <h2 id="contact-h" data-reveal>Contact</h2>
+      <p class="section-lead" data-reveal>Email is the fastest way to reach me, for roles or freelance work.</p>
       <div class="contact-row" data-reveal>
         <button class="email" id="copy-email" type="button" data-email="ravinfredico1005@gmail.com">
           <span class="mono">ravinfredico1005@gmail.com</span>
-          <span class="email-act">Copy</span>
+          <span class="email-act"><svg viewBox="0 0 24 24" aria-hidden="true" class="ico-copy"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span class="t">Copy</span></span>
         </button>
-        <a class="btn btn-primary" href="https://www.linkedin.com/in/ravinfredico" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" class="ico"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>LinkedIn<span class="lbl-more"> profile</span></a>
       </div>
-      <ul class="socials" data-reveal>
-        <li><a href="https://www.linkedin.com/in/ravinfredico" target="_blank" rel="noopener">LinkedIn ↗</a></li>
-        <li><a href="https://github.com/ravinfredico" target="_blank" rel="noopener">GitHub ↗</a></li>
-        <li><a href="mailto:ravinfredico1005@gmail.com">Send an email ↗</a></li>
-      </ul>
+      <div class="contact-row contact-links" data-reveal>
+        <a class="btn btn-li" href="https://www.linkedin.com/in/ravinfredico" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" class="ico"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>LinkedIn</a>
+        <a class="btn btn-ghost" href="https://github.com/ravinfredico" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" class="ico"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>GitHub</a>
+        <a class="btn btn-ghost" href="Ravin_Fredico_CV.pdf" download><svg viewBox="0 0 24 24" aria-hidden="true" class="ico ico-stroke"><path d="M12 3v12m0 0 4.5-4.5M12 15l-4.5-4.5M4 20h16"/></svg>Download CV</a>
+      </div>
     </div>
   </section>
 </main>
@@ -488,7 +483,7 @@ window.ICONS = {"python":{"name":"Python","path":"M14.25.18l.9.2.73.26.59.3.45.3
 window.PROJECTS = [
   { slug: 'agentcx', t: 'AgentCX', meta: 'Aivion Technologies · Jun–Aug 2026', url: 'agentcx · client platform', st: ['Private', ''], media: null,
     blurb: 'Multi-tenant AI-agent customer operations platform: CRM, customer data platform, an omnichannel inbox and a bulk file loader. Now in client UAT.',
-    hl: ['Primary developer: 473 of 556 commits (85%)', '1,657 automated tests, 11,800+ assertions', 'High-risk agent actions queue for human approval'],
+    hl: ['Identity-resolution graph with merge audit', 'AND/OR segment builder: 22 fields, 18 operators', 'Bulk loader re-imports the client\'s real 1,687-row file with zero duplicates'],
     tags: ['PHP 8.3', 'Laravel', 'MySQL', 'OpenRouter'], links: [['Private (company)']] },
   { slug: 'agent-orchestra', t: 'Agent Orchestra', meta: 'Personal project', url: 'agent-orchestra · demo mode', st: ['Demo', 'st-demo'], media: 'video',
     blurb: 'Give it any task: an orchestrator agent plans it, creates its own specialist agents, and keeps looping until an independent checker verifies every piece.',
@@ -809,7 +804,7 @@ window.PROJECTS = [
       if (!p.media) return '<div class="ph">Screenshot coming once Aivion approves</div>';
       if (p.media === 'video') return `<video src="media/agent-orchestra.mp4" poster="media/agent-orchestra.webp" muted loop playsinline preload="none" aria-label="Agent Orchestra demo: the orchestrator plans a task and creates its own agents"></video>`;
       const img = `<img src="media/${p.media}.webp" alt="${esc(p.t)} screenshot" width="1280" height="800" loading="lazy" decoding="async">`;
-      return p.wip ? `<div class="wip">${img}</div><div class="wip-label"><strong>In progress</strong><span>Launching soon</span></div>` : img;
+      return p.wip ? `<div class="wip">${img}</div><div class="wip-label"><strong>In progress</strong><span>Still being built</span></div>` : img;
     };
     const info = (p) => `<div class="pinfo" id="pi-${p.slug}" role="tabpanel"><div class="pi-a"><p class="pmeta">${esc(p.meta)}</p><h3>${esc(p.t)}</h3><p class="blurb">${esc(p.blurb)}</p></div>
       <div class="pi-b"><ul class="hl">${p.hl.map((x) => `<li>${esc(x)}</li>`).join('')}</ul><ul class="tags">${p.tags.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>

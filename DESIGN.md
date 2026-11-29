@@ -21,6 +21,7 @@ Source of truth for the prototype (`prototype/src/styles.css` `:root`) and later
 | `--accent-ink` | `#04210F` | Text on an accent fill | 9.8:1 on accent |
 | `--accent-dim` | `rgba(74,222,128,.14)` | Selection, tag tint, spotlight | — |
 | `--warn` | `#E9B44C` | `Placeholder` tags only (to be removed before launch) | 10.6:1 |
+| LinkedIn blue | `#0A66C2` (hover `#004182`; nav icon `#3B8EEA`) | The LinkedIn button only, white text 5.7:1 | — |
 
 Rules: use the accent for one thing per view (primary action or the particles). Don't use gradient text.
 Text selection, caret, scrollbar and focus ring all come from these tokens.
@@ -101,8 +102,9 @@ What's ruled out: cursor tilt or parallax on the face, a scroll-linked marquee, 
 
 ## 7. Components
 
-- **Button:** primary (accent fill, `--accent-ink` text), secondary (border). 44px minimum height. "LinkedIn profile"
-  replaces the CV download everywhere.
+- **Button:** primary (accent fill, `--accent-ink` text), secondary (border), LinkedIn (LinkedIn blue). 44px minimum height.
+  Logos on LinkedIn, GitHub and Download CV. Nav: GitHub and LinkedIn icons plus a CV button. Hero: View projects +
+  Download CV. Contact: copy email, then LinkedIn, GitHub, Download CV. LinkedIn appears once as a full button.
   Press M12.
 - **Tag:** mono 12px, border `--line`, radius 999px. `Placeholder` tags use a dashed `--warn` border.
 - **Carousel slide:** a screen frame (browser chrome, URL, status light) around a 16:10 real capture; details below

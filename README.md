@@ -52,3 +52,8 @@ Every card shows a real capture of the project running locally (`scripts/capture
 - TEDD and IHSG: TEDD shows its sign-in screen (the inbox needs Google sign-in and the ML services);
   IHSG shows its dashboard before any pipeline run. Better captures need Ravin's own runs.
 - AgentCX: no screenshot until Aivion agrees (it's a client platform).
+
+## CV
+
+The CV holds a phone number, so it is never committed. Put it at `prototype/assets/private/Ravin_Fredico_CV.pdf`
+(gitignored); `build.py` copies it into `dist/` when present. Copy it to the VPS separately at deploy.
