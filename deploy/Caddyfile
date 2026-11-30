@@ -1,0 +1,25 @@
+# Caddy: the front door for everything on this server (HTTP now, automatic HTTPS once SITE_ADDRESS is a domain).
+# SITE_ADDRESS comes from deploy/.env:  ":80" for the bare IP, or "ravinfredico.com, www.ravinfredico.com" later.
+{$SITE_ADDRESS::80} {
+	encode zstd gzip
+
+	# Agent Orchestra: static replay of a recorded demo run (no server, no model calls)
+	redir /orchestra /orchestra/
+	handle_path /orchestra/* {
+		reverse_proxy orchestra:80
+	}
+
+	# Scribe & Critic demo (only when COMPOSE_PROFILES includes "scribe"; rate-limited, see deploy/README.md)
+	redir /scribe /scribe/
+	handle_path /scribe/* {
+		reverse_proxy scribe:3000
+	}
+
+	# The portfolio
+	handle {
+		reverse_proxy web:3000
+	}
+}
+
+# Extra sites on their own subdomains later (one file each in sites/)
+import /etc/caddy/sites/*.caddy

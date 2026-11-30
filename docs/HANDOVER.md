@@ -51,12 +51,15 @@ first, then in `web/`.
 - Commit as Ravin, push to `main`. Check at 320–1920 px before calling UI done.
 
 ## Waiting on Ravin
-0. Deploy on the VPS (`deploy/README.md`), then a domain for HTTPS; optional GITHUB_TOKEN for the live calendar.
+0. Server: Tencent Cloud Lighthouse, 2 GB, Singapore/Jakarta, Ubuntu 24.04 (Ravin buying 2026-11-30). Guide:
+   `deploy/README.md` (setup-server.sh, Caddy, CV upload via scp). Domain next; optional GITHUB_TOKEN.
+   Demos: Agent Orchestra replay at /orchestra/ (always), Scribe & Critic at /scribe/ (needs merge of
+   scribe-and-critic branch `claude/public-hosting` + a free-tier Gemini key). TEDD needs 4 GB + teammate's OK.
 1. Leadership photos (4–6, OK to show publicly) for the blank frames: `web/public/leadership/` + `PHOTOS` in
    `web/components/PhotoStrip.tsx`. Kept visible as blank frames for launch (Ravin's choice).
-2. TEDD inbox and IHSG dashboard screenshots; AgentCX screenshots only if Aivion agrees (the company repo is off
-   limits from this session).
-3. Text for the amber "FOR RAVIN TO WRITE" boxes on the case pages (what he'd do differently; his part in TEDD).
+2. AgentCX screenshots (Ravin: OK to show, it's his project; he needs to send them, the company repo is off limits),
+   TEDD inbox and IHSG dashboard screenshots. Placeholder now reads "Screenshots coming soon".
+3. TEDD "My part" text (amber box). "What I'd do differently" was removed everywhere (Ravin, 2026-11-30).
 4. Amber "FOR RAVIN TO WRITE" boxes stay visible at launch (Ravin's choice) until he sends the text.
 
 ## Phase 2 notes (done unless marked)

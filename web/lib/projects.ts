@@ -46,3 +46,15 @@ export const PROJECTS: Project[] = [
     hl: ['30+ high-fidelity screens', '10+ interactive learning modules'],
     tags: ['Figma', 'React', 'TypeScript'], links: [['Code ↗', 'https://github.com/ravinfredico/react-Signify']] },
 ];
+
+// Demo links that depend on the server: the Agent Orchestra replay is always deployed with the site
+// (deploy/docker-compose.yml); the Scribe & Critic demo only when SCRIBE_DEMO_URL is set.
+export function withDemos(list: Project[]): Project[] {
+  const replay = process.env.ORCHESTRA_REPLAY_URL ?? '/orchestra/';
+  const scribe = process.env.SCRIBE_DEMO_URL || '';
+  return list.map((p) => {
+    if (p.slug === 'agent-orchestra' && replay) return { ...p, links: [['Watch the replay ↗', replay], ...p.links] };
+    if (p.slug === 'scribe-and-critic' && scribe) return { ...p, st: ['Demo', 'st-demo'], links: [['Live demo ↗', scribe], ...p.links] };
+    return p;
+  });
+}

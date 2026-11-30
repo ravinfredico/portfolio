@@ -51,7 +51,7 @@ export default async function CasePage({ params }: { params: Promise<{ slug: str
             <div className="screen">
               <div className="chrome"><div className="dots"><i /><i /><i /></div><div className="url">{c.url}</div><span className={`status ${c.status[1]}`}><i />{c.status[0]}</span></div>
               <div className="view">
-                {!c.media ? <div className="ph">Screenshot coming once Aivion approves</div>
+                {!c.media ? <div className="ph">Screenshots coming soon</div>
                   : c.media === 'video' ? <CaseVideo />
                   : <img src={`/media/${c.media}.webp`} alt={`${c.title} screenshot`} width={1280} height={800} />}
               </div>
@@ -75,7 +75,6 @@ export default async function CasePage({ params }: { params: Promise<{ slug: str
             <h2>What was built</h2><div className="txt"><ul>{c.built.map((b) => <li key={b}>{b}</li>)}</ul></div>
             <h2>Results</h2><div className="nums">{c.nums.map(([a, b]) => <div key={b}><b>{a}</b><span>{b}</span></div>)}</div>
             {c.decisions.length > 0 && <><h2>Decisions</h2><div className="txt"><ul>{c.decisions.map((d) => <li key={d}>{d}</li>)}</ul></div></>}
-            <h2>What I&apos;d do differently</h2><PhBox>One or two honest sentences. Recruiters read this part closely, so it should be yours.</PhBox>
           </div>
         </article>
         <p className="case-back"><Link className="btn btn-ghost" href="/#projects">← All projects</Link></p>

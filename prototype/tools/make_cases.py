@@ -124,7 +124,6 @@ PAGE = """<!doctype html>
     <h2>What was built</h2><div class="txt"><ul>{built}</ul></div>
     <h2>Results</h2><div class="nums">{nums}</div>
     {decisions}
-    <h2>What I'd do differently</h2><div class="ph-box"><b>FOR RAVIN TO WRITE</b><p>One or two honest sentences. Recruiters read this part closely, so it should be yours.</p></div>
   </div>
 </article>
 <p class="case-back"><a class="btn btn-ghost" href="../index.html#projects">← All projects</a></p>
@@ -139,7 +138,7 @@ PAGE = """<!doctype html>
 
 def media_html(m, title):
     if not m:
-        return '<div class="ph">Screenshot coming once Aivion approves</div>'
+        return '<div class="ph">Screenshots coming soon</div>'
     if m == "video":
         return '<video src="../../media/agent-orchestra.mp4" poster="../../media/agent-orchestra.webp" muted loop playsinline preload="metadata" data-autoplay aria-label="Agent Orchestra demo"></video>'
     return f'<img src="../../media/{m}.webp" alt="{e(title)} screenshot" width="1280" height="800">'

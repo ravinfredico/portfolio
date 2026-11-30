@@ -310,7 +310,7 @@ h3{font:600 20px/1.2 var(--f-head);letter-spacing:-.02em}
 <section class="band">
   <div class="in">
     <h2>Case study page (template)</h2>
-    <p class="lede">One page per top project: AgentCX, Agent Orchestra, TEDD. Opened from a "Read the case study" link on its carousel slide. Example below uses only facts from your CV; the amber box is for you to write.</p>
+    <p class="lede">One page per top project: AgentCX, Agent Orchestra, TEDD. Opened from a "Read the case study" link on its carousel slide. Example below uses only facts from your CV.</p>
     <article class="cs">
       <div class="cs-hero">
         <div>
@@ -319,7 +319,7 @@ h3{font:600 20px/1.2 var(--f-head);letter-spacing:-.02em}
           <p>A multi-tenant platform where AI agents handle customer operations: CRM, a customer data platform, an omnichannel inbox and a bulk file loader. Now in client UAT.</p>
           <dl class="cs-meta"><div><dt>Role</dt><dd>Primary developer (85% of commits)</dd></div><div><dt>Stack</dt><dd>PHP 8.3, Laravel, MySQL</dd></div><div><dt>AI</dt><dd>OpenRouter, Gemini, OpenAI</dd></div><div><dt>Status</dt><dd>Client UAT</dd></div></dl>
         </div>
-        <div class="screen"><div class="chrome"><div class="dots"><i></i><i></i><i></i></div><div class="url">agentcx · client platform</div><span class="status"><i></i>Private</span></div><div class="view"><div class="ph">Screenshot coming once Aivion approves</div></div></div>
+        <div class="screen"><div class="chrome"><div class="dots"><i></i><i></i><i></i></div><div class="url">agentcx · client platform</div><span class="status"><i></i>Private</span></div><div class="view"><div class="ph">Screenshots coming soon</div></div></div>
       </div>
       <div class="cs-body">
         <h5>The problem</h5>
@@ -353,8 +353,6 @@ h3{font:600 20px/1.2 var(--f-head);letter-spacing:-.02em}
           <li>Hardened against failures a green test suite can hide, including a gateway bug that silently disabled live AI.</li>
           <li>Spec first: day-zero blueprints and build plans, then implementation with Claude Code.</li>
         </ul></div>
-        <h5>What I'd do differently</h5>
-        <div class="ph-box"><b>FOR RAVIN TO WRITE</b><p style="margin-top:8px">One or two honest sentences. Recruiters read this part closely; I won't invent it.</p></div>
       </div>
     </article>
   </div>
@@ -487,7 +485,7 @@ const P = [
 const N = P.length;
 const status = (p) => `<span class="status ${p.st[1]}"><i></i>${esc(p.st[0])}</span>`;
 const mediaHTML = (p, cls = '') => {
-  if (!p.media) return `<div class="ph ${cls}">Screenshot coming once Aivion approves</div>`;
+  if (!p.media) return `<div class="ph ${cls}">Screenshots coming soon</div>`;
   if (p.media === 'video') return `<video class="${cls}" src="media/agent-orchestra.mp4" poster="media/agent-orchestra.webp" muted loop playsinline ${reduce ? '' : 'autoplay'} aria-label="Agent Orchestra demo"></video>`;
   const img = `<img class="${cls}" src="media/${p.media}.webp" alt="${esc(p.t)} screenshot" loading="lazy">`;
   return p.wip ? `<div class="${cls}" style="position:absolute;inset:0" ><div class="wip" style="position:absolute;inset:0">${img.replace(cls, '')}</div><div class="wip-label"><strong>In progress</strong><span>Still being built</span></div></div>` : img;

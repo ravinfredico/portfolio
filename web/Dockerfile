@@ -8,7 +8,8 @@ RUN npm ci --no-audit --no-fund
 FROM node:22-alpine AS build
 WORKDIR /app
 ARG SITE_URL=http://localhost
-ENV SITE_URL=$SITE_URL NEXT_TELEMETRY_DISABLED=1
+ARG SCRIBE_DEMO_URL=
+ENV SITE_URL=$SITE_URL SCRIBE_DEMO_URL=$SCRIBE_DEMO_URL NEXT_TELEMETRY_DISABLED=1
 COPY --from=deps /app/node_modules ./node_modules
 COPY . .
 RUN npm run build

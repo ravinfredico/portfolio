@@ -7,7 +7,7 @@ import type { Project } from '@/lib/projects';
 import { prefersReduced } from '@/lib/env';
 
 function Media({ p }: { p: Project }) {
-  if (!p.media) return <div className="ph">Screenshot coming once Aivion approves</div>;
+  if (!p.media) return <div className="ph">Screenshots coming soon</div>;
   if (p.media === 'video') return <video src="/media/agent-orchestra.mp4" poster="/media/agent-orchestra.webp" muted loop playsInline preload="none" aria-label="Agent Orchestra demo: the orchestrator plans a task and creates its own agents" />;
   const img = <img src={`/media/${p.media}.webp`} alt={`${p.t} screenshot`} width={1280} height={800} loading="lazy" decoding="async" />;
   return p.wip ? <><div className="wip">{img}</div><div className="wip-label"><strong>In progress</strong><span>Still being built</span></div></> : img;

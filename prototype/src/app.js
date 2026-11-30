@@ -38,7 +38,7 @@
     const esc = (v) => String(v).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
     const status = (p) => `<span class="status ${p.st[1]}"><i></i>${esc(p.st[0])}</span>`;
     const media = (p) => {
-      if (!p.media) return '<div class="ph">Screenshot coming once Aivion approves</div>';
+      if (!p.media) return '<div class="ph">Screenshots coming soon</div>';
       if (p.media === 'video') return `<video src="../media/agent-orchestra.mp4" poster="../media/agent-orchestra.webp" muted loop playsinline preload="none" aria-label="Agent Orchestra demo: the orchestrator plans a task and creates its own agents"></video>`;
       const img = `<img src="../media/${p.media}.webp" alt="${esc(p.t)} screenshot" width="1280" height="800" loading="lazy" decoding="async">`;
       return p.wip ? `<div class="wip">${img}</div><div class="wip-label"><strong>In progress</strong><span>Still being built</span></div>` : img;

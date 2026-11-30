@@ -8,7 +8,7 @@ import StackRows from '@/components/StackRows';
 import PhotoStrip from '@/components/PhotoStrip';
 import CopyEmail from '@/components/Contact';
 import { DownloadIcon, GitHubIcon, LinkedInIcon, LINKS } from '@/components/icons';
-import { PROJECTS } from '@/lib/projects';
+import { PROJECTS, withDemos } from '@/lib/projects';
 import { getGitHub } from '@/lib/github';
 
 export const revalidate = 3600;   // the GitHub calendar refreshes hourly
@@ -51,7 +51,7 @@ export default async function Home() {
         </div>
 
         <section className="projects section" id="projects" aria-labelledby="projects-h">
-          <div className="wrap"><Carousel projects={PROJECTS} /></div>
+          <div className="wrap"><Carousel projects={withDemos(PROJECTS)} /></div>
         </section>
 
         <ShippingRecord gh={gh} />

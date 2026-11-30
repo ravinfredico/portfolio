@@ -136,3 +136,15 @@ Found and fixed during the port: particles invisible (R3F `<shaderMaterial>` pro
 constructed ShaderMaterial), particle green too dark (THREE.Color converts to linear; now raw sRGB), 510 KB HTML
 (logo paths repeated in four marquee copies plus the React payload; now an SVG sprite file and a compact calendar,
 35 KB gzipped), toast stuck mid-page (a transformed ancestor trapped `position: fixed`; now a portal).
+
+## Round 9 (2026-11-30): launch prep
+
+- Removed "What I'd do differently" from the case pages, the prototype and the component sheet (Ravin's call).
+- AgentCX placeholder: "Screenshots coming soon" (Ravin will send screenshots; no Aivion sign-off needed).
+- Deploy moved from Nginx to Caddy (automatic HTTPS once a domain is set). `setup-server.sh` for a fresh Ubuntu
+  server: updates, unattended upgrades, 2 GB swap, ufw (22/80/443), fail2ban, Docker, password logins off when a
+  key is present. Not run here (no systemd in this container); syntax-checked only.
+- Demos: Agent Orchestra replay page (static, no model calls; the app's real server stays private per its own
+  rules) at `/orchestra/`; Scribe & Critic at `/scribe/` with a per-visitor limit, daily cap and optional
+  password (tested: 429 after the limit, daily cap message, 401 without the password, oversized body refused).
+- 9 sizes: no overflow, no errors.
