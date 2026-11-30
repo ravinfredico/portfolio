@@ -51,10 +51,11 @@ first, then in `web/`.
 - Commit as Ravin, push to `main`. Check at 320–1920 px before calling UI done.
 
 ## Waiting on Ravin
-0. Server: Tencent Cloud Lighthouse, 2 GB, Singapore/Jakarta, Ubuntu 24.04 (Ravin buying 2026-11-30). Guide:
+0. Server BOUGHT 2026-11-30: Tencent Cloud Lighthouse, 2 vCPU / 2 GB, Singapore, Ubuntu 24.04. Domain BOUGHT:
+   ravinfredico.dev (name.com, free first year, free Domain Safe; .dev is HTTPS-only, Caddy handles it).
+   Next (Ravin, planned 2026-12-01): SSH key, Lighthouse firewall, setup-server.sh, then .env/CV/compose up. Guide:
    `deploy/README.md` (setup-server.sh, Caddy, CV upload via scp). Domain next; optional GITHUB_TOKEN.
-   Demos: Agent Orchestra replay at /orchestra/ (always), Scribe & Critic at /scribe/ (needs merge of
-   scribe-and-critic branch `claude/public-hosting` + a free-tier Gemini key). TEDD needs 4 GB + teammate's OK.
+   Demos: Agent Orchestra replay at /orchestra/ (always), Scribe & Critic at /scribe/ (merged to its main 2026-11-30; needs a free-tier Gemini key). TEDD needs 4 GB + teammate's OK.
 1. Leadership photos (4–6, OK to show publicly) for the blank frames: `web/public/leadership/` + `PHOTOS` in
    `web/components/PhotoStrip.tsx`. Kept visible as blank frames for launch (Ravin's choice).
 2. AgentCX screenshots (Ravin: OK to show, it's his project; he needs to send them, the company repo is off limits),
