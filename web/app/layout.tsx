@@ -22,6 +22,9 @@ export const metadata: Metadata = {
   icons: { icon: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23060807'/%3E%3Ccircle cx='10' cy='16' r='2.4' fill='%234ADE80'/%3E%3Ccircle cx='16' cy='10' r='2.4' fill='%234ADE80'/%3E%3Ccircle cx='22' cy='16' r='2.4' fill='%234ADE80'/%3E%3Ccircle cx='16' cy='22' r='2.4' fill='%234ADE80'/%3E%3C/svg%3E" },
 };
 
+const UMAMI_SRC = process.env.UMAMI_SRC || '';
+const UMAMI_ID = process.env.UMAMI_WEBSITE_ID || '';
+
 export const viewport: Viewport = { themeColor: '#060807', width: 'device-width', initialScale: 1, viewportFit: 'cover' };
 
 // Entrance styles only when motion may run; MotionRoot confirms or drops them, and the timer un-hides the page
@@ -31,7 +34,11 @@ const EARLY = "(function(){var d=document.documentElement;if(matchMedia('(prefer
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className={`${head.variable} ${body.variable} ${mono.variable}`} suppressHydrationWarning>
-      <head><script dangerouslySetInnerHTML={{ __html: EARLY }} /></head>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: EARLY }} />
+        {/* Self-hosted Umami analytics (no cookies). Only when both are set at build time (deploy/.env). */}
+        {UMAMI_SRC && UMAMI_ID && <script defer src={UMAMI_SRC} data-website-id={UMAMI_ID} data-do-not-track="true" />}
+      </head>
       <body>{children}</body>
     </html>
   );

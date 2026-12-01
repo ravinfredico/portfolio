@@ -33,7 +33,7 @@ export default async function Home() {
                   <p className="lead" data-enter>I build AI agents and the software around them. At Aivion Technologies I was the primary developer of <strong>AgentCX</strong>, an AI-agent customer operations platform: <strong>85% of commits</strong> and <strong>1,657 automated tests</strong>.</p>
                   <div className="ctas" data-enter>
                     <a className="btn btn-primary" href="#projects">View projects</a>
-                    <a className="btn btn-ghost" href={LINKS.cv} download><DownloadIcon />Download CV</a>
+                    <a className="btn btn-ghost" href={LINKS.cv} download data-umami-event="cv-download" data-umami-event-from="hero"><DownloadIcon />Download CV</a>
                   </div>
                 </div>
               </div>
@@ -125,9 +125,9 @@ export default async function Home() {
             <p className="section-lead" data-reveal>Email is the fastest way to reach me, for roles or freelance work.</p>
             <div className="contact-row" data-reveal><CopyEmail /></div>
             <div className="contact-row contact-links" data-reveal>
-              <a className="btn btn-li" href={LINKS.linkedin} target="_blank" rel="noopener"><LinkedInIcon />LinkedIn</a>
-              <a className="btn btn-ghost" href={LINKS.github} target="_blank" rel="noopener"><GitHubIcon />GitHub</a>
-              <a className="btn btn-ghost" href={LINKS.cv} download><DownloadIcon />Download CV</a>
+              <a className="btn btn-li" href={LINKS.linkedin} target="_blank" rel="noopener" data-umami-event="outbound" data-umami-event-to="linkedin" data-umami-event-from="contact"><LinkedInIcon />LinkedIn</a>
+              <a className="btn btn-ghost" href={LINKS.github} target="_blank" rel="noopener" data-umami-event="outbound" data-umami-event-to="github" data-umami-event-from="contact"><GitHubIcon />GitHub</a>
+              <a className="btn btn-ghost" href={LINKS.cv} download data-umami-event="cv-download" data-umami-event-from="contact"><DownloadIcon />Download CV</a>
             </div>
           </div>
         </section>

@@ -25,9 +25,9 @@ export default function Nav() {
           </ul>
         </nav>
         <div className="nav-act">
-          <a className="btn btn-sm btn-ghost btn-icon" href={LINKS.github} target="_blank" rel="noopener" aria-label="GitHub"><GitHubIcon /></a>
-          <a className="btn btn-sm btn-ghost btn-icon btn-li-icon" href={LINKS.linkedin} target="_blank" rel="noopener" aria-label="LinkedIn"><LinkedInIcon /></a>
-          <a className="btn btn-sm btn-ghost" href={LINKS.cv} download><DownloadIcon />CV</a>
+          <a className="btn btn-sm btn-ghost btn-icon" href={LINKS.github} target="_blank" rel="noopener" aria-label="GitHub" data-umami-event="outbound" data-umami-event-to="github" data-umami-event-from="nav"><GitHubIcon /></a>
+          <a className="btn btn-sm btn-ghost btn-icon btn-li-icon" href={LINKS.linkedin} target="_blank" rel="noopener" aria-label="LinkedIn" data-umami-event="outbound" data-umami-event-to="linkedin" data-umami-event-from="nav"><LinkedInIcon /></a>
+          <a className="btn btn-sm btn-ghost" href={LINKS.cv} download data-umami-event="cv-download" data-umami-event-from="nav"><DownloadIcon />CV</a>
         </div>
       </div>
     </header>

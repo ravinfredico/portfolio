@@ -46,7 +46,7 @@ export default async function CasePage({ params }: { params: Promise<{ slug: str
               <h1 className="cs-title">{c.title}</h1>
               <p className="cs-lead">{c.lead}</p>
               <dl className="cs-meta">{c.facts.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
-              {c.links.length > 0 && <p className="plinks">{c.links.map(([l, u]) => <a key={u} href={u} target="_blank" rel="noopener">{l} ↗</a>)}</p>}
+              {c.links.length > 0 && <p className="plinks">{c.links.map(([l, u]) => <a key={u} href={u} target="_blank" rel="noopener" data-umami-event="project-link" data-umami-event-project={c.slug} data-umami-event-link={l}>{l} ↗</a>)}</p>}
             </div>
             <div className="screen">
               <div className="chrome"><div className="dots"><i /><i /><i /></div><div className="url">{c.url}</div><span className={`status ${c.status[1]}`}><i />{c.status[0]}</span></div>

@@ -118,6 +118,21 @@ cd ~/portfolio/deploy && ./update.sh
    ```
 3. `docker compose up -d --build`. Caddy gets the certificate by itself and renews it. Open `https://your-domain.com`.
 
+## Analytics (Umami, self-hosted)
+
+Visits per page (each case study, `/orchestra/`, `/scribe/`), where visitors came from, and clicks on Download CV,
+LinkedIn/GitHub and project links. No cookies, so no cookie banner. Dashboard: `https://stats.<your-domain>`.
+
+1. [server] In `.env`, create the two secrets (random, never typed by hand):
+   `echo "UMAMI_DB_PASSWORD=$(openssl rand -hex 24)" >> .env && echo "UMAMI_APP_SECRET=$(openssl rand -hex 32)" >> .env`
+2. [server] `docker compose up -d umami` (Umami is only on the server's 127.0.0.1:3001 at this point).
+3. [your computer] `ssh -N -L 3001:127.0.0.1:3001 ubuntu@YOUR_SERVER_IP`, open http://localhost:3001 and log in with
+   **admin / umami**. Change the password straight away (Settings → Profile), then Settings → Websites → Add website
+   (domain `your-domain.com`) and copy its **Website ID**. Stop the tunnel with Ctrl+C.
+4. DNS: an A record `stats` → the server IP. Then `sites/umami.caddy` serves the dashboard at `stats.<DOMAIN>`.
+5. [server] In `.env`: `UMAMI_SRC=https://stats.your-domain.com/script.js` and `UMAMI_WEBSITE_ID=<the ID>`, then
+   `docker compose up -d --build`.
+
 ## Live GitHub calendar (optional)
 
 Without a token the Shipping record shows the 29 Nov 2026 snapshot. For hourly live data: github.com → Settings →

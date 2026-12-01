@@ -29,7 +29,7 @@ export default function ShippingRecord({ gh }: { gh: GitHubData }) {
           <div className="heat" data-reveal>
             <div className="heat-head">
               <h3 id="gh-total">{total} contributions in the last year<span>, including private work</span></h3>
-              <a className="btn btn-sm btn-ghost" href={LINKS.github} target="_blank" rel="noopener"><GitHubIcon />github.com/ravinfredico</a>
+              <a className="btn btn-sm btn-ghost" href={LINKS.github} target="_blank" rel="noopener" data-umami-event="outbound" data-umami-event-to="github" data-umami-event-from="shipping-record"><GitHubIcon />github.com/ravinfredico</a>
             </div>
             <ScrollToEnd className="heat-scroll">
               {/* one compact HTML string: 365 cells as React elements would be sent twice (HTML + RSC payload) */}

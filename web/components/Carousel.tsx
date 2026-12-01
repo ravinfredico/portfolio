@@ -123,7 +123,7 @@ export default function Carousel({ projects }: { projects: Project[] }) {
                 <ul className="tags">{p.tags.map((x) => <li key={x}>{x}</li>)}</ul>
                 <p className="plinks">
                   {p.cs && <Link className="cs-link" href={`/case/${p.slug}`}>Read the case study →</Link>}
-                  {p.links.map(([l, u]) => u ? <a key={l} href={u} target="_blank" rel="noopener">{l}</a> : <span key={l}>{l}</span>)}
+                  {p.links.map(([l, u]) => u ? <a key={l} href={u} target="_blank" rel="noopener" data-umami-event="project-link" data-umami-event-project={p.slug} data-umami-event-link={l.replace(/\s*↗$/, '')}>{l}</a> : <span key={l}>{l}</span>)}
                 </p>
               </div>
             </div>

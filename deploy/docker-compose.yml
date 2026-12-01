@@ -7,6 +7,8 @@ services:
       args:
         SITE_URL: ${SITE_URL:-http://localhost}
         SCRIBE_DEMO_URL: ${SCRIBE_DEMO_URL:-}    # pages are pre-built, so links are set at build time
+        UMAMI_SRC: ${UMAMI_SRC:-}                # analytics script tag only when both are set
+        UMAMI_WEBSITE_ID: ${UMAMI_WEBSITE_ID:-}
     restart: unless-stopped
     environment:
       SITE_URL: ${SITE_URL:-http://localhost}
@@ -50,6 +52,38 @@ services:
     expose:
       - "3000"
 
+  # Umami analytics (self-hosted, no cookies). Dashboard at stats.<DOMAIN> via sites/umami.caddy, and on the
+  # server only at 127.0.0.1:3001 (reach it from your laptop with an SSH tunnel). See deploy/README.md.
+  umami:
+    image: ghcr.io/umami-software/umami:3.5.0
+    restart: unless-stopped
+    environment:
+      DATABASE_URL: postgresql://umami:${UMAMI_DB_PASSWORD:?set UMAMI_DB_PASSWORD in .env}@umami-db:5432/umami
+      APP_SECRET: ${UMAMI_APP_SECRET:?set UMAMI_APP_SECRET in .env}
+      DISABLE_TELEMETRY: "1"
+    depends_on:
+      umami-db:
+        condition: service_healthy
+    expose:
+      - "3000"
+    ports:
+      - "127.0.0.1:3001:3000"                  # server-local only (the firewall never sees it)
+
+  umami-db:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: umami
+      POSTGRES_USER: umami
+      POSTGRES_PASSWORD: ${UMAMI_DB_PASSWORD:?set UMAMI_DB_PASSWORD in .env}
+    volumes:
+      - umami_db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U umami -d umami"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
   caddy:
     image: caddy:2.8-alpine
     restart: unless-stopped
@@ -72,3 +106,4 @@ services:
 volumes:
   caddy_data:
   caddy_config:
+  umami_db:                                    # analytics data (back it up with the Lighthouse snapshot)
