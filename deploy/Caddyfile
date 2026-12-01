@@ -23,9 +23,9 @@
 	# A demo that is switched off (e.g. Scribe without COMPOSE_PROFILES=scribe) has no container to proxy to:
 	# send visitors to the homepage instead of showing a 502. Temporary redirect, so it works again once it's on.
 	handle_errors {
-		@demo_off expression `{http.request.orig_uri.path}.startsWith("/scribe") && {err.status_code} in [502, 503, 504]`
+		@demo_off expression `{http.request.orig_uri.path}.startsWith("/scribe")`
 		handle @demo_off {
-			redir / 302
+			redir * / 302
 		}
 	}
 }
