@@ -66,7 +66,9 @@ first, then in `web/`.
 ## Waiting on Ravin
 0. Optional: GITHUB_TOKEN for the live calendar; Gemini key to turn on Scribe & Critic at /scribe/ (free tier).
    TEDD demo needs 4 GB + teammate's OK. Take a Lighthouse snapshot now that it works.
-1. Leadership photos: DONE 2026-12-01 (6 photos from Ravin, cropped 4:3, metadata stripped) in
+1. Analytics: DONE 2026-12-01, Umami at https://stats.ravinfredico.dev (admin password changed by Ravin).
+   Events: cv-download, outbound (linkedin/github), project-link.
+1b. Leadership photos: DONE 2026-12-01 (6 photos from Ravin, cropped 4:3, metadata stripped) in
    `web/public/leadership/` + `PHOTOS` in `web/components/PhotoStrip.tsx`.
 2. AgentCX screenshots (Ravin: OK to show, it's his project; he needs to send them, the company repo is off limits),
    TEDD inbox and IHSG dashboard screenshots. Placeholder now reads "Screenshots coming soon".
@@ -79,4 +81,4 @@ first, then in `web/`.
 - Sitemap, robots, 404, canonical, og:image from SITE_URL: done (absolute once SITE_URL is the domain).
 - 3D after first paint, reduced-motion still face, mobile particle budget: done.
 - HTTPS on ravinfredico.dev: done (Caddy, 2026-12-01).
-- TODO: analytics (Umami or Plausible, self-hosted).
+- Analytics: Umami self-hosted at stats.ravinfredico.dev (done 2026-12-01).

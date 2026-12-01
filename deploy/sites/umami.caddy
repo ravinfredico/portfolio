@@ -1,0 +1,6 @@
+# Umami analytics dashboard and tracking script at stats.<DOMAIN> (DOMAIN from deploy/.env). Needs an A record `stats`.
+# Change the default admin password through the SSH tunnel BEFORE this goes live (deploy/README.md, Analytics).
+stats.{$DOMAIN} {
+	encode zstd gzip
+	reverse_proxy umami:3000
+}
