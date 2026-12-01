@@ -1,6 +1,13 @@
-// Leadership photo strip (M10). Frames stay blank until Ravin's photos arrive: put files in public/leadership/
-// and list them in PHOTOS (src + alt); empty slots keep the placeholder.
-const PHOTOS: { src: string; alt: string }[] = [];
+// Leadership photo strip (M10). Photos live in public/leadership/ (800x600 WebP, 4:3, metadata stripped);
+// list them in PHOTOS (src + alt). Empty slots keep the placeholder.
+const PHOTOS: { src: string; alt: string }[] = [
+  { src: '/leadership/komando-cup.webp', alt: 'Komando Cup group photo at night on an outdoor court' },
+  { src: '/leadership/angkringan.webp', alt: "Komando'45 members and guests at the Angkringan 2026 booth" },
+  { src: '/leadership/awarding-night.webp', alt: "Komando'45 Awarding Night: Archery's Night, The Last Arrow of Abimanyu Sakhyabandha" },
+  { src: '/leadership/night-pace.webp', alt: 'Night Pace 5.5 km run group photo in front of the event banner' },
+  { src: '/leadership/batik-committee.webp', alt: "Komando'45 members in matching batik" },
+  { src: '/leadership/badminton.webp', alt: 'Badminton session at PJS Sports Centre' },
+];
 
 function Frame({ k, hide }: { k: number; hide?: boolean }) {
   const p = PHOTOS[k];

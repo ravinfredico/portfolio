@@ -66,8 +66,8 @@ first, then in `web/`.
 ## Waiting on Ravin
 0. Optional: GITHUB_TOKEN for the live calendar; Gemini key to turn on Scribe & Critic at /scribe/ (free tier).
    TEDD demo needs 4 GB + teammate's OK. Take a Lighthouse snapshot now that it works.
-1. Leadership photos (4–6, OK to show publicly) for the blank frames: `web/public/leadership/` + `PHOTOS` in
-   `web/components/PhotoStrip.tsx`. Kept visible as blank frames for launch (Ravin's choice).
+1. Leadership photos: DONE 2026-12-01 (6 photos from Ravin, cropped 4:3, metadata stripped) in
+   `web/public/leadership/` + `PHOTOS` in `web/components/PhotoStrip.tsx`.
 2. AgentCX screenshots (Ravin: OK to show, it's his project; he needs to send them, the company repo is off limits),
    TEDD inbox and IHSG dashboard screenshots. Placeholder now reads "Screenshots coming soon".
 3. TEDD "My part" text (amber box). "What I'd do differently" was removed everywhere (Ravin, 2026-11-30).
